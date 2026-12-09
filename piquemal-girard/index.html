@@ -254,7 +254,7 @@ svg.call(zoom);
 function restyle(){
  gCoast.selectAll('path').attr('stroke-width',function(){return (+this.dataset.w)/k});
  gLand.selectAll('path').attr('stroke-width',.8/k);
- gGrat.selectAll('path').attr('stroke-width',.5/k).attr('stroke-dasharray',`${3/k} ${3/k}`);
+ gGrat.selectAll('path').attr('stroke-width',.5/k);
  gCty.selectAll('text').attr('font-size',function(){return (this.dataset.small?12:15)/k});
  gRef.selectAll('circle').attr('r',1.8/k);gRef.selectAll('text').attr('font-size',12/k).attr('dx',5/k).attr('dy',4/k);
  gFront.select('.fb').attr('stroke-width',10/k);gFront.select('.fl').attr('stroke-width',1.8/k).attr('stroke-dasharray',`${7/k} ${3/k}`);
@@ -277,7 +277,7 @@ function size(){const b=svg.node().getBoundingClientRect();W=b.width;H=b.height;
  gRef.selectAll('g').attr('transform',d=>`translate(${proj([d[1],d[2]])})`);
  const c=document.getElementById('compass'),mb=mapBox();c.style.top=(mb.y1-100)+'px';
  per=null;period(false);draw(false);frame(false)}
-gGrat.append('path').datum(d3.geoGraticule().step([2,2])()).attr('fill','none').attr('stroke','var(--grat)').attr('opacity',.5);
+gGrat.append('path').datum(d3.geoGraticule().extent([[-14,34],[28,62]]).step([2,2])()).attr('fill','none').attr('stroke','var(--grat)').attr('opacity',.5);
 gFront.attr('opacity',0);
 gFront.append('path').attr('class','fb').datum({type:'LineString',coordinates:FRONT}).attr('fill','none').attr('stroke','var(--front)').attr('stroke-opacity',.16).attr('stroke-linejoin','round').attr('stroke-linecap','round');
 gFront.append('path').attr('class','fl').datum({type:'LineString',coordinates:FRONT}).attr('fill','none').attr('stroke','var(--front)').attr('stroke-linejoin','round');
