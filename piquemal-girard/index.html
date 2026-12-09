@@ -81,6 +81,8 @@ button{font:inherit;color:inherit}
  .card.two .col.docs figure img{position:absolute;inset:0;width:100%;height:100%;max-height:none}
  .card.one .col.txt{max-width:780px}
 }
+/* middle-sized panel (tablets): give the text column, and the family tree in it, the larger share */
+@container (min-width:760px) and (max-width:1000px){.card.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px}}
 @container (max-width:759px){.card{overflow-y:auto;display:block}.col.txt{overflow:visible}}
 
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -171,6 +173,8 @@ details.tree p.dnote,.dnote{font-size:13px;line-height:1.45;color:var(--mute);ma
 .halo{animation:halo 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes halo{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
 
+/* tablets and small laptops: give the story panel more room, the map a little less */
+@media(min-width:821px) and (max-width:1400px){:root{--pw:max(62vw,calc(100vw - 390px))}.lang{right:auto;left:18px;top:66px}}
 @media(max-width:820px){
  :root{--pw:100vw}
  .brand{left:8px;top:8px;padding:6px 12px}
@@ -390,7 +394,7 @@ function sv(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.set
 const MC=document.createElement('canvas').getContext('2d');
 /* wrap to a pixel width, measured with the real font (bold names, regular dates) */
 function wrapText(t,px,bold){MC.font=(bold?'600 14px':'13px')+' Inter, sans-serif';const w=t.split(' '),L=[];let c='';
- w.forEach(x=>{const n=(c+' '+x).trim();if(MC.measureText(n).width>px&&c){L.push(c);c=x}else c=n});if(c)L.push(c);return L}
+ w.forEach(x=>{const n=(c+' '+x).trim();if(MC.measureText(n).width*1.08>px&&c){L.push(c);c=x}else c=n});if(c)L.push(c);return L}
 function famTree(on,nw,Wd,join,opt){
  const OV=(opt&&opt.ov)||{}, NN=n=>OV[n.id]?T(OV[n.id].n):n.n, ND=n=>OV[n.id]?T(OV[n.id].d):T(n.d);
  const mid=22, hw=(Wd-mid)/2, gy=26, gap=12, cg=22, lh=16, col={p:'var(--p)',l:'var(--l)'};
@@ -399,7 +403,7 @@ function famTree(on,nw,Wd,join,opt){
  const s=sv('svg',{});
  // heights per row: enough for the longest wrapped box on that row
  const layout={}, rowH={};
- const wordW=t=>{MC.font='600 14px Inter, sans-serif';return Math.max(...t.split(' ').map(x=>MC.measureText(x).width))};
+ const wordW=t=>{MC.font='600 14px Inter, sans-serif';return 1.08*Math.max(...t.split(' ').map(x=>MC.measureText(x).width))};
  const kidW=sd=>{const n=(TREE[sd][3]||[]).length;return (hw-gap*(n-1))/n};
  /* children side by side only if every word fits; otherwise list them one under the other */
  const STACK=!!join||['p','l'].some(sd=>(TREE[sd][3]||[]).some(n=>on.has(n.id)&&Math.max(wordW(n.n),wordW(T(n.d)||'x')*.93)+18>kidW(sd))), SI=14, sgap=6;
@@ -502,7 +506,7 @@ function render(anim){
  /* the family tree always sits in the text column, under the text; that column may scroll down */
  if(s.tree&&window.TREE){const on=new Set(),nw=new Set(s.fam||[]);for(let q=0;q<=i;q++)(S[q].fam||[]).forEach(x=>on.add(x));
   const d=el('details','tree');d.open=true;const sm=el('summary');sm.append(lang==='fr'?'Les deux familles':'The two families');d.append(sm);add(d,TX);
-  const Wd=Math.max(340,Math.min(680,TX.clientWidth-4));
+  const Wd=Math.max(500,Math.min(680,TX.clientWidth-4));
   const t=famTree(on,nw,Wd,s.join,s.desc?{gk:window.DESC.kids,ov:window.DESC.ov}:null);if(t)d.append(t);
   if(s.descNote)d.append(el('p','dnote',T(s.descNote)))}
  if(!anim)card.querySelectorAll('.col>*').forEach(e=>e.style.animation='none');
@@ -596,6 +600,8 @@ lbi.onclick=e=>{e.stopPropagation();lb.classList.toggle('zoom')};
 document.getElementById('lbx').onclick=closeLb;lb.querySelector('.wrap').onclick=e=>{if(e.target===e.currentTarget)closeLb()};
 document.addEventListener('keydown',e=>{if(srcs.classList.contains('on'))return;if(lb.classList.contains('on')){if(e.key==='Escape')closeLb();return}if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft'&&i>0)go(-1)});
 setLang(lang,0);
+/* the tree is laid out with measured text: lay it out again once the web fonts have arrived (Safari measures with a fallback until then) */
+if(document.fonts&&document.fonts.load)Promise.all(['600 14px Inter','13px Inter'].map(f=>document.fonts.load(f))).then(()=>{per=null;render(false)}).catch(()=>{});
 window.addEventListener('hashchange',()=>{const h=readHash();if(!h)return;const ln=h.l!==lang;i=h.n;if(ln)setLang(h.l,0);else render(true)});
 }
 </script>
