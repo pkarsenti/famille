@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histoires de famille · Family stories</title>
+<meta name="description" content="Histoires de la famille Karsenti : Raymond Piquemal et Louis Girard, deux arrière-grands-pères dans la Grande Guerre.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d232a; --mute:#5b6570; --paper:#ffffff; --bg:#f6f7f8; --rule:#e1e4e6; --p:#a61e1e; --l:#1f4e8c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 Inter, system-ui, sans-serif; }
+  .lang { position:absolute; top:20px; right:24px; z-index:2; display:flex; background:rgba(255,255,255,.92); border-radius:999px; padding:3px; }
+  .lang button { font:600 14px Inter, sans-serif; border:0; background:none; color:var(--ink); padding:7px 15px; border-radius:999px; cursor:pointer; }
+  .lang button.on { background:var(--ink); color:#fff; }
+  .hero { position:relative; min-height:min(78vh,720px); display:flex; align-items:flex-end; color:#fff;
+          background:#222 url("piquemal-girard/img/soldiers-group.jpg") center 30%/cover no-repeat; }
+  .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,14,20,.25) 0%,rgba(10,14,20,.55) 45%,rgba(10,14,20,.88) 100%); }
+  .hero .in { position:relative; max-width:1080px; width:100%; margin:0 auto; padding:0 28px 56px; }
+  .kicker { font:600 13px Inter, sans-serif; letter-spacing:.24em; text-transform:uppercase; opacity:.85; margin:0 0 14px; }
+  h1 { font:600 clamp(40px,6vw,76px)/1.02 "Playfair Display", serif; margin:0 0 16px; max-width:14ch; }
+  .lede { font-size:clamp(18px,1.6vw,21px); max-width:46ch; margin:0; opacity:.92; }
+  .credit { position:absolute; right:16px; bottom:10px; font-size:12px; opacity:.75; max-width:60ch; text-align:right; }
+  main { max-width:1080px; margin:0 auto; padding:56px 28px 72px; }
+  h2.sec { font:600 13px Inter, sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mute); margin:0 0 20px; }
+  a.story { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); background:var(--paper); border:1px solid var(--rule);
+            color:inherit; text-decoration:none; box-shadow:0 2px 14px rgba(20,30,40,.08); transition:box-shadow .2s, transform .2s; }
+  a.story:hover { box-shadow:0 10px 30px rgba(20,30,40,.16); transform:translateY(-2px); }
+  a.story img { width:100%; height:100%; min-height:320px; object-fit:cover; object-position:30% 100%; display:block; }
+  .body { padding:34px 36px; display:flex; flex-direction:column; justify-content:center; }
+  .dates { font:600 13px Inter, sans-serif; letter-spacing:.16em; color:var(--mute); margin:0 0 10px; }
+  .body h3 { font:600 clamp(28px,3vw,38px)/1.1 "Playfair Display", serif; margin:0 0 14px; }
+  .body p { margin:0 0 22px; color:#3a434d; }
+  .who { display:flex; gap:16px; flex-wrap:wrap; font-size:15px; color:var(--mute); margin-bottom:24px; }
+  .who i { display:inline-block; width:22px; height:3px; vertical-align:middle; margin-right:7px; }
+  .go { align-self:flex-start; font:600 16px Inter, sans-serif; background:var(--ink); color:#fff; padding:12px 22px; border-radius:4px; }
+  footer { text-align:center; color:var(--mute); font-size:14px; padding:0 24px 40px; }
+  @media (max-width:760px){ a.story { grid-template-columns:1fr; } a.story img { min-height:240px; height:260px; } .body { padding:24px 22px; } .credit { left:16px; } }
+  [data-en] { display:none; } html[lang=en] [data-fr] { display:none; } html[lang=en] [data-en] { display:revert; }
+</style>
+</head>
+<body>
+<div class="lang"><button data-l="fr">FR</button><button data-l="en">EN</button></div>
+<header class="hero">
+  <div class="in">
+    <p class="kicker"><span data-fr>Famille Karsenti · Piquemal · Girard</span><span data-en>The Karsenti · Piquemal · Girard family</span></p>
+    <h1><span data-fr>Histoires de famille</span><span data-en>Family stories</span></h1>
+    <p class="lede"><span data-fr>Ce que les registres, les lettres et les souvenirs écrits nous apprennent de ceux qui nous ont précédés.</span><span data-en>What registers, letters and written memories tell us about those who came before us.</span></p>
+  </div>
+  <span class="credit"><span data-fr>Raymond « Pounet » Piquemal et des camarades de son régiment, vers 1914. Collection familiale.</span><span data-en>Raymond “Pounet” Piquemal and comrades from his regiment, around 1914. Family collection.</span></span>
+</header>
+<main>
+  <h2 class="sec"><span data-fr>Première histoire</span><span data-en>First story</span></h2>
+  <a class="story" href="piquemal-girard/">
+    <img src="piquemal-girard/img/carte-deux-routes.jpg" alt="Carte des deux routes, de Céret et Avignon aux camps allemands">
+    <div class="body">
+      <p class="dates">1882 – 1974</p>
+      <h3><span data-fr>Raymond et Louis, deux vies croisées</span><span data-en>Raymond and Louis, two lives that met</span></h3>
+      <p><span data-fr>Un boucher catalan et un pâtissier provençal, faits prisonniers en Flandre à trois semaines d'intervalle en 1914. Quatre ans de camps allemands, le retour, puis le mariage de leurs enfants à Perpignan.</span><span data-en>A Catalan butcher and a pastry cook from Provence, taken prisoner in Flanders three weeks apart in 1914. Four years in German camps, the return home, then their children's wedding in Perpignan.</span></p>
+      <div class="who"><span><i style="background:var(--p)"></i>Raymond « Pounet » Piquemal</span><span><i style="background:var(--l)"></i>Louis « Pépé Girard »</span></div>
+      <span class="go"><span data-fr>Suivre les deux routes →</span><span data-en>Follow the two routes →</span></span>
+    </div>
+  </a>
+</main>
+<footer>Famille Karsenti · Piquemal · Girard</footer>
+<script>
+  function setLang(l,save){ document.documentElement.lang=l;
+    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+    if(save){ try{ localStorage.setItem('gp-lang',l); }catch(e){} } }
+  /* French unless the reader chose English on this site */
+  var saved='fr'; try{ saved=localStorage.getItem('gp-lang')||'fr'; }catch(e){}
+  setLang(saved==='en'?'en':'fr',false);
+  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l,true));
+</script>
+</body>
+</html>

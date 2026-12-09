@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://famille.karsenti.fr/sitemap.xml
