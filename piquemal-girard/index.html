@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deux arrière‑grands‑pères dans la Grande Guerre</title>
-<meta name="description" content="Raymond Piquemal (1883–1974) et Louis Girard (1882–1973) : deux arrière-grands-pères, de leur enfance à la Grande Guerre et au mariage de leurs enfants en 1932. Carte interactive, documents et sources.">
+<title>Raymond et Louis, deux vies croisées (1882–1974)</title>
+<meta name="description" content="Raymond « Pounet » Piquemal (1883–1974) et Louis « Pépé Girard » Girard (1882–1973) : deux arrière-grands-pères, de leur enfance à leur vieillesse, en passant par la Grande Guerre et le mariage de leurs enfants. Carte interactive, documents et sources.">
 <link rel="alternate" hreflang="fr" href="texte.html" title="Version texte">
 <link rel="alternate" hreflang="en" href="text.html" title="Text version">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -222,11 +222,12 @@ try{const l=localStorage.getItem('gp-lang');if(l==='en')lang='en';}catch(e){}
 function readHash(){const m=location.hash.match(/^#(\d+)(?:-(fr|en))?$/);if(!m)return null;const n=+m[1];return n>=1&&n<=S.length?{n:n-1,l:m[2]||'fr'}:null}
 {const h=readHash();if(h){i=h.n;lang=h.l}}
 
-const CHN=[null,{n:{fr:'Premier chapitre',en:'Chapter one'},t:{fr:'Avant la guerre',en:'Before the war'},d:'1882 – 1914'},
- {n:{fr:'Deuxième chapitre',en:'Chapter two'},t:{fr:'La guerre et la captivité',en:'War and captivity'},d:'1914 – 1918'},
- {n:{fr:'Troisième chapitre',en:'Chapter three'},t:{fr:'Le retour',en:'Coming home'},d:'1918 – 1932'},
- {n:{fr:'Épilogue',en:'Epilogue'},t:{fr:'La fin de leurs vies',en:'The end of their lives'},d:'1932 – 1974'}];
-const C2=S.findIndex(s=>s.chap===2), C3=S.findIndex(s=>s.chap===3);
+const CHN=[null,{n:{fr:'Premier chapitre',en:'Chapter one'},t:{fr:'Enfances',en:'Childhoods'},d:'1882 – 1903'},
+ {n:{fr:'Deuxième chapitre',en:'Chapter two'},t:{fr:'Jeunesse et mariages',en:'Youth and marriage'},d:'1903 – 1914'},
+ {n:{fr:'Troisième chapitre',en:'Chapter three'},t:{fr:'La guerre et la captivité',en:'War and captivity'},d:'1914 – 1918'},
+ {n:{fr:'Quatrième chapitre',en:'Chapter four'},t:{fr:"Le retour et l'entre-deux-guerres",en:'Home, and the years between the wars'},d:'1918 – 1939'},
+ {n:{fr:'Cinquième chapitre',en:'Chapter five'},t:{fr:'Une autre guerre, puis la vieillesse',en:'Another war, then old age'},d:'1940 – 1974'}];
+const C2=S.findIndex(s=>s.chap===3), C3=S.findIndex(s=>s.chap===4);
 const LEFT=new Set(['gardelegen','stuttgart','ypres','giessen','avignon']);
 const FRONT_FROM=C2+1, FRONT_TO=C3-1;
 const FRONT=[[2.73,51.15],[2.86,50.98],[2.92,50.86],[2.95,50.72],[2.82,50.47],[2.78,50.29],[2.86,50.05],[2.95,49.78],[3.0,49.58],[3.3,49.44],[3.6,49.4],[4.03,49.28],[4.5,49.2],[5.0,49.2],[5.38,49.22],[5.5,49.0],[5.6,48.9],[6.0,48.92],[6.5,48.7],[6.9,48.45],[7.05,48.15],[7.05,47.85],[7.15,47.6],[7.17,47.47]];
@@ -396,6 +397,7 @@ const MC=document.createElement('canvas').getContext('2d');
 function wrapText(t,px,bold){MC.font=(bold?'600 14px':'13px')+' Inter, sans-serif';const w=t.split(' '),L=[];let c='';
  w.forEach(x=>{const n=(c+' '+x).trim();if(MC.measureText(n).width*1.08>px&&c){L.push(c);c=x}else c=n});if(c)L.push(c);return L}
 function famTree(on,nw,Wd,join,opt){
+ const TREE=(opt&&opt.tree)||window.TREE;
  const OV=(opt&&opt.ov)||{}, NN=n=>OV[n.id]?T(OV[n.id].n):n.n, ND=n=>OV[n.id]?T(OV[n.id].d):T(n.d);
  const mid=22, hw=(Wd-mid)/2, gy=26, gap=12, cg=22, lh=16, col={p:'var(--p)',l:'var(--l)'};
  const rowsOn=[0,1,2,3].filter(ri=>['p','l'].some(sd=>(TREE[sd][ri]||[]).some(n=>on.has(n.id))));
@@ -435,7 +437,7 @@ function famTree(on,nw,Wd,join,opt){
   y+=bh+gy});
  // descent lines
  ['p','l'].forEach(sd=>{const R=TREE[sd],P=pos[sd],x0=sd==='p'?0:hw+mid;
-  for(let ri=1;ri<4;ri++){const prev=(R[ri-1]||[]).filter(n=>P[n.id]), cur=(R[ri]||[]).filter(n=>P[n.id]);if(!prev.length||!cur.length)continue;
+  for(let ri=1;ri<4;ri++){let pr=ri-1;while(pr>0&&!(R[pr]||[]).some(n=>P[n.id]))pr--;const prev=(R[pr]||[]).filter(n=>P[n.id]), cur=(R[ri]||[]).filter(n=>P[n.id]);if(!prev.length||!cur.length)continue;
    if(ri===1&&sd==='l'){ // each grandparent couple above its own child
     cur.forEach((n,j)=>{const a=P[(R[0][j]||{}).id];if(a)sv('path',{d:`M${a.cx},${a.bot}V${P[n.id].top}`,class:'ln'},s)});continue}
    const kids=ri===3, targets=kids?cur:[cur.find(n=>!n.sp)].filter(Boolean);if(!targets.length)continue;
@@ -504,10 +506,11 @@ function render(anim){
   b.dataset.hint=lang==='fr'?'⤢ Agrandir':'⤢ Enlarge';b.setAttribute('aria-label',lang==='fr'?'Agrandir le document':'Enlarge document');b.onclick=()=>openLb(im.full?'img/'+im.full:g.src,T(im.c));f.append(b,el('figcaption','',T(im.c)));add(f,DC)});
  if(s.ctx){const c=el('div','ctx');c.append(el('b','',s.ctxh?T(s.ctxh):(lang==='fr'?'Pendant ce temps':'Meanwhile')),el('span','',T(s.ctx)));add(c)}
  /* the family tree always sits in the text column, under the text; that column may scroll down */
- if(s.tree&&window.TREE){const on=new Set(),nw=new Set(s.fam||[]);for(let q=0;q<=i;q++)(S[q].fam||[]).forEach(x=>on.add(x));
-  const d=el('details','tree');d.open=true;const sm=el('summary');sm.append(lang==='fr'?'Les deux familles':'The two families');d.append(sm);add(d,TX);
+ if(s.tree&&window.TREE){const E=!!s.early,key=E?'fam0':'fam',on=new Set(),nw=new Set(s[key]||[]);for(let q=0;q<=i;q++)if(!!S[q].early===E)(S[q][key]||[]).forEach(x=>on.add(x));
+  const d=el('details','tree');d.open=true;const sm=el('summary');sm.append(E?(lang==='fr'?"Leurs familles d'origine":'The families they came from'):(lang==='fr'?'Les deux familles':'The two families'));d.append(sm);add(d,TX);
   const Wd=Math.max(500,Math.min(680,TX.clientWidth-4));
-  const t=famTree(on,nw,Wd,s.join,s.desc?{gk:window.DESC.kids,ov:window.DESC.ov}:null);if(t)d.append(t);
+  const o=s.desc?{gk:window.DESC.kids,ov:window.DESC.ov}:{};if(E)o.tree=window.TREE0;
+  const t=famTree(on,nw,Wd,s.join,o);if(t)d.append(t);
   if(s.descNote)d.append(el('p','dnote',T(s.descNote)))}
  if(!anim)card.querySelectorAll('.col>*').forEach(e=>e.style.animation='none');
  card.scrollTop=0;TX.scrollTop=0;
@@ -529,6 +532,11 @@ const BIB={fr:`<h2>Sources</h2><p>Site réalisé par Pascal Karsenti, arrière-p
 <li>Films amateurs de la famille : « Saute-mouton », Vaison, vers 1934 ; repas et jardin, vers 1957–1959 ; cour de la maison, fin des années 1950. Numérisés par Emmanuel Piquemal.</li>
 <li>Photographies de famille (1906 – années 1950), dont le portrait de Raymond I en 1906, le groupe de son régiment vers 1914 et la photographie de Schwäbisch Gmünd ; carte de captivité de Raymond I (1917–1918).</li>
 <li>Faire-part de décès de Marthe Girard, née Breton (paroisse de Vaison, mars 1963) ; testament de Joseph Pierre Girard (Vaison) ; extrait de baptême de Camille Louis Lyon (Vaison, 1858). Collection familiale.</li>
+<li>René Pejoan, fils de Rose Piquemal, entretien filmé avec Henriette Piquemal, Mifa et Jean-Louis (date à préciser) ; transcription de Pascal Karsenti (début) et transcription automatique revue (2026).</li>
+<li>Dominique Karsenti, entretien filmé par Emmanuel Piquemal, Corneilla-del-Vercol, 29 juin 2025 ; courriels à Pascal Karsenti, décembre 2026.</li>
+<li>Papiers de Raymond I : ordres d'appel de 1910 et 1912, permission de retour et certificat de services de décembre 1918, diplôme de la médaille des évadés (1928), carte de l'Automobile-Club du Roussillon, carte délivrée par la préfecture (1940), portrait. Collection Dominique Karsenti.</li>
+<li>Lettre de Marie et Camille Lyon à leur cousin, Gattières, 4 juin 1942. Collection Dominique Karsenti.</li>
+<li>Acte de décès de Jean Piquemal, père de Raymond I, Las Illas, 5 septembre 1906 (copie intégrale de 2022). Collection Emmanuel Piquemal.</li>
 <li>Identification des personnes sur les photographies et les films, souvenirs de famille, date de décès de Louis Girard (27 avril 1973) et date de naissance d'Alain Piquemal (16 novembre 1954) : Dominique Karsenti, fille de Raymond II, 2026.</li></ul>
 <h3>Archives publiques</h3><ul>
 <li>Archives départementales de Vaucluse, registres matricules du recrutement d'Avignon, 1 R 1263, classe 1902, n° 778 (Louis Pierre Marie Girard).</li>
@@ -545,7 +553,8 @@ const BIB={fr:`<h2>Sources</h2><p>Site réalisé par Pascal Karsenti, arrière-p
 <h3>Contexte historique</h3><ul>
 <li>Ministère des Armées, Chemins de mémoire, « Les prisonniers de guerre français 1914-1918 ».</li>
 <li>Heather Jones et Uta Hinz, « Prisoners of War (Germany) », <i>1914-1918-online. International Encyclopedia of the First World War</i>, 2014 : nombre de prisonniers, réseau des camps, détachements de travail.</li>
-<li><i>1914-1918-online. International Encyclopedia of the First World War</i>, articles « Women's Mobilization for War (France) » et « Private Life (France) » : mobilisation, allocation aux familles des mobilisés.</li></ul>
+<li><i>1914-1918-online. International Encyclopedia of the First World War</i>, articles « Women's Mobilization for War (France) » et « Private Life (France) » : mobilisation, allocation aux familles des mobilisés.</li>
+<li>Lois du 3 octobre 1940 et du 2 juin 1941 portant statut des Juifs (<i>Journal officiel de l'État français</i>) ; Encyclopædia Universalis, « Statuts des Juifs (1940-1944), France ».</li></ul>
 <h3>Cartes et images</h3><ul>
 <li>Frontières historiques : André Ourednik, <i>historical-basemaps</i> (1880, 1914, 1920), GitHub.</li>
 <li>Cartes postales, photographies et tableaux d'époque : Wikimedia Commons (dont des fonds du musée Carnavalet et des Archives départementales de l'Hérault) ; carte postale de Vaison : Geneanet. Auteur et licence indiqués dans chaque légende.</li>
@@ -558,6 +567,11 @@ en:`<h2>Sources</h2><p>Website by Pascal Karsenti, great-grandson of Raymond I a
 <li>Family home movies: “Leapfrog”, Vaison, around 1934; a meal and a garden, around 1957–1959; the courtyard of the house, late 1950s. Digitised by Emmanuel Piquemal.</li>
 <li>Family photographs (1906 – 1950s), including Raymond I's portrait in 1906, his regiment group around 1914 and the Schwäbisch Gmünd photograph; Raymond I's captivity postcard (1917–1918).</li>
 <li>Death notice of Marthe Girard, née Breton (parish of Vaison, March 1963); will of Joseph Pierre Girard (Vaison); baptism certificate of Camille Louis Lyon (Vaison, 1858). Family collection.</li>
+<li>René Pejoan, son of Rose Piquemal, filmed interview with Henriette Piquemal, Mifa and Jean-Louis (date unknown); transcribed by Pascal Karsenti (opening) and by machine, then reviewed (2026).</li>
+<li>Dominique Karsenti, filmed interview by Emmanuel Piquemal, Corneilla-del-Vercol, 29 June 2025; emails to Pascal Karsenti, December 2026.</li>
+<li>Raymond I's papers: call-up orders of 1910 and 1912, home leave and certificate of service of December 1918, Escapees' Medal certificate (1928), Automobile-Club du Roussillon card, prefecture card (1940), portrait. Dominique Karsenti's collection.</li>
+<li>Letter from Marie and Camille Lyon to their cousin, Gattières, 4 June 1942. Dominique Karsenti's collection.</li>
+<li>Death record of Jean Piquemal, Raymond I's father, Las Illas, 5 September 1906 (full copy issued 2022). Emmanuel Piquemal's collection.</li>
 <li>Identification of people in the photographs and films, family memories, Louis Girard's date of death (27 April 1973) and Alain Piquemal's date of birth (16 November 1954): Dominique Karsenti, daughter of Raymond II, 2026.</li></ul>
 <h3>Public archives</h3><ul>
 <li>Archives départementales de Vaucluse, military registers, Avignon recruiting office, 1 R 1263, class of 1902, no. 778 (Louis Pierre Marie Girard).</li>
@@ -574,7 +588,8 @@ en:`<h2>Sources</h2><p>Website by Pascal Karsenti, great-grandson of Raymond I a
 <h3>Historical background</h3><ul>
 <li>French Ministry of the Armed Forces, Chemins de mémoire, “Les prisonniers de guerre français 1914-1918”.</li>
 <li>Heather Jones and Uta Hinz, “Prisoners of War (Germany)”, <i>1914-1918-online. International Encyclopedia of the First World War</i>, 2014: numbers of prisoners, the camp network, work details.</li>
-<li><i>1914-1918-online. International Encyclopedia of the First World War</i>, “Women's Mobilization for War (France)” and “Private Life (France)”: mobilisation, allowances for soldiers' families.</li></ul>
+<li><i>1914-1918-online. International Encyclopedia of the First World War</i>, “Women's Mobilization for War (France)” and “Private Life (France)”: mobilisation, allowances for soldiers' families.</li>
+<li>Vichy laws of 3 October 1940 and 2 June 1941 on the status of Jews (<i>Journal officiel de l'État français</i>); Encyclopædia Universalis, “Statuts des Juifs (1940-1944), France”.</li></ul>
 <h3>Maps and images</h3><ul>
 <li>Historical borders: André Ourednik, <i>historical-basemaps</i> (1880, 1914, 1920), GitHub.</li>
 <li>Period postcards, photographs and paintings: Wikimedia Commons (including collections of the musée Carnavalet and the Hérault departmental archives); Vaison postcard: Geneanet. Author and licence given in each caption.</li>
