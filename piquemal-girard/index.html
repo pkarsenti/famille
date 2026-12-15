@@ -216,8 +216,8 @@ details.tree p.dnote,.dnote{font-size:13px;line-height:1.45;color:var(--mute);ma
 {
 const S=window.STORY, PL=window.PLACES;
 let lang='fr', i=0, k=1, chapShown=-1;
-/* French unless the reader chose English during this visit (sessionStorage) */
-try{const l=sessionStorage.getItem('gp-lang');if(l==='en')lang='en';}catch(e){}
+/* French unless the reader chose English on this site */
+try{const l=localStorage.getItem('gp-lang');if(l==='en')lang='en';}catch(e){}
 /* each page has its own address: #18 (French) or #18-en (English) */
 function readHash(){const m=location.hash.match(/^#(\d+)(?:-(fr|en))?$/);if(!m)return null;const n=+m[1];return n>=1&&n<=S.length?{n:n-1,l:m[2]||'fr'}:null}
 {const h=readHash();if(h){i=h.n;lang=h.l}}
@@ -608,7 +608,7 @@ function setLang(l,save){lang=l;document.documentElement.lang=l;document.getElem
  document.title=document.getElementById('ttl').textContent;
  document.getElementById('lbo').textContent=l==='fr'?'Ouvrir en grand ↗':'Open full size ↗';
  document.getElementById('lbh').textContent=l==='fr'?'Cliquer sur l’image pour zoomer':'Click the image to zoom';
- if(save)try{sessionStorage.setItem('gp-lang',l)}catch(e){};per=null;render(false)}
+ if(save)try{localStorage.setItem('gp-lang',l)}catch(e){};per=null;render(false)}
 function go(d){const n=i+d;if(n<0)return;i=n>=S.length?0:n;render(true)}
 document.getElementById('next').onclick=()=>go(1);document.getElementById('prev').onclick=()=>go(-1);
 document.getElementById('bfr').onclick=()=>setLang('fr',1);document.getElementById('ben').onclick=()=>setLang('en',1);

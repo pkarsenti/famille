@@ -103,9 +103,9 @@
 <script>
   function setLang(l,save){ document.documentElement.lang=l;
     document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
-    if(save){ try{ sessionStorage.setItem('gp-lang',l); }catch(e){} } }
+    if(save){ try{ localStorage.setItem('gp-lang',l); }catch(e){} } }
   /* French unless the reader chose English on this site */
-  var saved='fr'; try{ saved=sessionStorage.getItem('gp-lang')||'fr'; }catch(e){}
+  var saved='fr'; try{ saved=localStorage.getItem('gp-lang')||'fr'; }catch(e){}
   setLang(saved==='en'?'en':'fr',false);
   document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l,true));
 </script>
