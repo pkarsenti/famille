@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hilarion, enfant trouvé, 1776</title><meta name="description" content="Sept générations, d&#x27;un bébé abandonné à Carpentras jusqu&#x27;à Dominique, avec les actes originaux en latin et en français."><meta property="og:type" content="article"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://famille.karsenti.fr/hilarion/"><meta property="og:title" content="Hilarion, enfant trouvé, 1776"><meta property="og:description" content="Sept générations, d&#x27;un bébé abandonné à Carpentras jusqu&#x27;à Dominique, avec les actes originaux en latin et en français."><meta property="og:image" content="https://famille.karsenti.fr/hilarion/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Acte de baptême de Hilarion, en latin, 23 octobre 1776"><style>.controles>:not(#btn-legende),.bascule,#btn-options,#barre .recherche,#z-plus,#z-moins{display:none!important}#barre .titre{display:flex!important;flex:1}#barre .titre a{font-size:14px;color:var(--accent)}#barre{gap:8px 14px}</style>
+<style>
+:root {
+  --fond: #f6f4ef;
+  --papier: #ffffff;
+  --encre: #22262b;
+  --gris: #6b7078;
+  --trait: #d9d5cc;
+  --accent: #2459a8;
+  --ligne-directe: #b8860b;
+  --homme: #5b7fb8;
+  --femme: #b8608a;
+  --inconnu: #9a9a9a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--encre); background: var(--fond); }
+body { display: flex; flex-direction: column; }
+button, select, input { font: inherit; }
+button { cursor: pointer; border: 1px solid var(--trait); background: var(--papier); border-radius: 6px; padding: 4px 10px; }
+button:hover { border-color: var(--accent); }
+
+#barre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 8px 14px; background: var(--papier); border-bottom: 1px solid var(--trait); }
+.titre { display: flex; align-items: baseline; gap: 10px; }
+.prive { font-size: 12px; color: #8a3b12; background: #fbeee3; border-radius: 10px; padding: 2px 8px; }
+.recherche { position: relative; flex: 1 1 240px; max-width: 360px; }
+#q { width: 100%; padding: 6px 10px; border: 1px solid var(--trait); border-radius: 6px; }
+#suggestions { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 0; list-style: none; background: var(--papier); border: 1px solid var(--trait); border-radius: 6px; max-height: 60vh; overflow: auto; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+#suggestions li { padding: 6px 10px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+#suggestions li[aria-selected="true"], #suggestions li:hover { background: #eef3fb; }
+#suggestions .ans { color: var(--gris); font-size: 12px; white-space: nowrap; }
+.controles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px; }
+.controles label { display: flex; align-items: center; gap: 6px; }
+
+main { flex: 1; display: flex; min-height: 0; }
+#vue { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+#svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; user-select: none; }
+#svg.glisse { cursor: grabbing; }
+.zoom { position: absolute; left: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+.zoom button { width: 34px; height: 34px; padding: 0; font-size: 18px; }
+#aide { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: var(--gris); background: rgba(255,255,255,.85); padding: 4px 8px; border-radius: 6px; max-width: 60%; }
+#legende { position: absolute; top: 10px; left: 12px; background: var(--papier); border: 1px solid var(--trait); border-radius: 8px; padding: 10px 12px; font-size: 13px; box-shadow: 0 6px 18px rgba(0,0,0,.08); max-width: 420px; }
+#legende h3 { margin: 0 0 6px; font-size: 14px; }
+#legende .ligne { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 8px; margin: 4px 0; }
+#legende small { color: var(--gris); display: block; }
+
+/* Boîtes */
+.boite rect.fond { fill: var(--papier); stroke: var(--trait); stroke-width: 1; }
+.boite.directe rect.fond { stroke: var(--ligne-directe); stroke-width: 1.6; }
+.boite.choisie rect.fond { stroke: var(--accent); stroke-width: 3; }
+.boite.focus rect.fond { fill: #fffbea; }
+.boite.vivant rect.fond { fill: #fbfaf7; }
+.boite .bande-M { fill: var(--homme); }
+.boite .bande-F { fill: var(--femme); }
+.boite .bande-U { fill: var(--inconnu); }
+.boite text { font-size: 12.5px; fill: var(--encre); pointer-events: none; }
+.boite text.nom { font-weight: 600; }
+.boite text.ans { fill: var(--gris); font-size: 11.5px; }
+.boite text.sosa { fill: var(--ligne-directe); font-size: 10.5px; font-weight: 600; }
+.boite text.privee { fill: #8a3b12; font-size: 10.5px; }
+.boite { cursor: pointer; }
+.bascule { cursor: pointer; }
+.bascule circle { fill: var(--papier); stroke: var(--gris); }
+.bascule text { font-size: 13px; font-weight: 700; fill: var(--gris); pointer-events: none; }
+.bascule:hover circle { stroke: var(--accent); }
+.lien { fill: none; stroke-width: 2; }
+.lien.pointille { stroke-dasharray: 1.5 5; stroke-linecap: round; stroke-width: 2.2; }
+.union { fill: none; stroke-width: 2.4; }
+.union.pointille { stroke-dasharray: 1.5 5; stroke-linecap: round; }
+
+/* Fiche */
+#panneau { width: 440px; max-width: 45vw; display: flex; flex-direction: column; background: var(--papier); border-left: 1px solid var(--trait); }
+#nav-page { display: none; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--trait); }
+#nav-page.utile { display: flex; }
+#nav-titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-weight: 600; }
+#btn-arbre, #carte { display: none; }
+#fiche { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px 40px; font-size: 14px; line-height: 1.45; }
+#fiche .vide { color: var(--gris); }
+#fiche h2 { margin: 0 0 4px; font-size: 20px; }
+#fiche h3 { margin: 18px 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--gris); }
+#fiche .sous { color: var(--gris); margin: 0 0 8px; }
+#fiche .pastilles { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.pastille { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 10px; background: #eee; color: #333; white-space: nowrap; }
+.pastille.vivant { background: #fbeee3; color: #8a3b12; }
+.pastille.sosa { background: #f7eed2; color: #7a5a00; }
+.niv { display: inline-block; font-size: 11px; padding: 0 7px; border-radius: 9px; color: #fff; white-space: nowrap; vertical-align: 1px; }
+#fiche ul { margin: 4px 0; padding-left: 18px; }
+#fiche li { margin: 3px 0; }
+#fiche .fait { margin: 6px 0; }
+#fiche .fait .quoi { font-weight: 600; }
+#fiche .note { color: #444; font-size: 13px; }
+#fiche .srcs { font-size: 12.5px; color: var(--gris); }
+#fiche a { color: var(--accent); }
+#fiche a.personne { cursor: pointer; text-decoration: none; border-bottom: 1px dotted var(--accent); }
+#fiche .lien-par { margin: 6px 0; }
+#fiche .piste { background: #fff7e6; border-left: 3px solid #e0a000; padding: 6px 8px; margin: 6px 0; font-size: 13px; }
+#fiche .vignettes { display: flex; flex-wrap: wrap; gap: 8px; }
+#fiche .vignette { width: 118px; font-size: 11.5px; color: var(--gris); text-decoration: none; }
+#fiche .vignette img { width: 118px; height: 90px; object-fit: cover; border-radius: 4px; background: #eee; display: block; }
+#fiche .vignette .sans-image { width: 118px; height: 90px; border-radius: 4px; background: #eee; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px; }
+#fiche details { margin-top: 8px; }
+#fiche summary { cursor: pointer; color: var(--accent); }
+#fiche .centrer { margin: 6px 0 4px; }
+#fiche pre { white-space: pre-wrap; font: inherit; font-size: 13px; color: #444; margin: 4px 0; }
+
+#fiche .preuve { display: flex; gap: 8px; align-items: flex-start; margin: 5px 0; padding: 5px 7px; border-left: 3px solid #5a8a5a; background: rgba(90,138,90,.07); }
+#fiche .preuve .titre-acte { color: inherit; }
+#fiche .acte-img img { width: 84px; height: 64px; object-fit: cover; object-position: top; border-radius: 3px; display: block; border: 1px solid rgba(0,0,0,.2); }
+#fiche .fantome { background: #f6effa; border-left: 3px dashed #7b3fa0; padding: 6px 8px; margin: 6px 0; font-size: 13px; }
+#fiche .fantome.ecarte { opacity: .6; }
+#monde .fantome-trait { stroke: #7b3fa0; stroke-width: 2; stroke-dasharray: 5 4; opacity: .85; fill: none; }
+#monde .fantome-trait.fusion { stroke-dasharray: 2 6; }
+#monde .boite-fantome { opacity: 1; }
+#monde .boite-fantome .fond { fill: #f1e6f8; stroke: #7b3fa0; stroke-width: 1.5; stroke-dasharray: 5 4; }
+#monde .boite-fantome .nom, #monde .boite-fantome .sosa { fill: #4d2468; }
+#monde .fantome-trait.ecarte, #monde .boite-fantome.ecarte { opacity: .3; }
+
+/* Visionneuse (version en ligne) */
+.voir { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; text-align: left; }
+#fiche .histoire { display: block; width: fit-content; margin: 8px 0; padding: 10px 14px; background: var(--accent); color: #fff; border-radius: 6px; text-decoration: none; }
+#fiche .vie { font: 17px/1.5 Georgia, serif; margin: 8px 0 10px; }
+.boite.racontee rect.fond { stroke: #b7791f; stroke-width: 2.4; }
+.boite.racontee.choisie rect.fond { stroke: var(--accent); stroke-width: 3; }
+.marque-histoire rect { fill: #b7791f; }
+.boite .marque-histoire text { fill: #fff; font-size: 11px; font-weight: 600; }
+#visio { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1d1b18; }
+#visio[open] { display: flex; flex-direction: column; }
+#visio .outils { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 10px; }
+#visio .outils .retour { margin-right: auto; }
+#visio .outils button { min-width: 44px; min-height: 40px; }
+#visio .cadre { flex: 1; min-height: 0; overflow: auto; }
+#visio .cadre img { width: 100%; display: block; }
+#visio .legende-image { background: var(--papier); padding: 10px 14px 14px; max-height: 34dvh; overflow: auto; font-size: 15px; }
+#visio pre { white-space: pre-wrap; font: inherit; }
+#fiche:has(> .lecture) { padding: 0; background: #f6f2ea; }
+#fiche .attente { padding: 20px 20px 0; }
+#fiche .dossier { margin: 0; padding: 0 20px 40px; border-top: 1px solid var(--trait); background: var(--papier); }
+#fiche .dossier > summary { min-height: 56px; display: flex; align-items: center; font-weight: 600; font-size: 16px; }
+#fiche .lire-acte { display: block; margin: 6px 0; padding: 8px 14px; background: var(--accent); color: #fff; border-color: var(--accent); font-size: 15px; }
+#btn-options { display: none; }
+@media (max-width: 860px), (max-height: 500px) {
+  button, select { min-height: 44px; }
+  .voir { min-height: 0; }
+  #barre { gap: 8px; padding: 6px 10px; }
+  #barre .titre, #aide, #z-plus, #z-moins, #fiche .centrer { display: none; }
+  #barre .recherche { max-width: none; flex: 1 1 0; }
+  #btn-options { display: block; }
+  #barre .controles { display: none; flex: 1 1 100%; }
+  #barre.ouverte .controles { display: flex; }
+  #q { font-size: 16px; min-height: 44px; }
+  .zoom { left: 10px; bottom: 10px; } .zoom button { width: 44px; height: 44px; }
+  main { flex-direction: column; }
+  #panneau { flex: 1; min-height: 0; width: auto; max-width: none; border: 0; }
+  #nav-page { display: flex; } #btn-arbre { display: block; }
+  body[data-ecran="arbre"] #panneau, body[data-ecran="page"] #barre, body[data-ecran="page"] #vue, body[data-ecran="page"] #carte { display: none; }
+  #carte { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--papier); border-top: 1px solid var(--trait); }
+  #carte div { flex: 1; min-width: 0; } #carte strong, #carte span { display: block; } #carte span { color: var(--gris); font-size: 14px; }
+  #carte button { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; padding: 0 16px; }
+  #fiche { font-size: 16px; }
+  #fiche .note, #fiche .srcs, #fiche pre { font-size: 15px; }
+}
+
+</style>
+</head>
+<body>
+<header id="barre">
+  <div class="titre">
+    <strong>De Hilarion à Dominique</strong>
+    <a href="../">Histoires de famille</a>
+  </div>
+  <div class="recherche">
+    <input id="q" type="search" placeholder="Chercher un nom…" autocomplete="off" aria-label="Chercher un nom">
+    <ul id="suggestions" role="listbox" hidden></ul>
+  </div>
+  <button id="btn-options" aria-expanded="false">Options</button>
+  <div class="controles">
+    <button id="btn-k" title="Arbre du côté Karsenti et Amgar">Karsenti · Amgar</button>
+    <button id="btn-p" title="Arbre du côté Piquemal et Girard">Piquemal · Girard</button>
+    <button id="btn-ouvrir" title="Ouvrir toutes les branches">Tout ouvrir</button>
+    <button id="btn-fermer" title="Fermer les branches (parents seulement)">Tout fermer</button>
+    <label>Ascendants
+      <select id="gen-up">
+        <option>2</option><option>3</option><option>4</option><option>5</option>
+        <option>6</option><option>8</option><option value="99" selected>toutes</option>
+      </select>
+    </label>
+    <label>Descendants
+      <select id="gen-down">
+        <option value="0">0</option><option>1</option><option>2</option><option>3</option><option value="99" selected>toutes</option>
+      </select>
+    </label>
+    <button id="btn-legende" aria-expanded="false">Légende</button>
+  </div>
+</header>
+
+<main>
+  <div id="vue">
+    <svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arbre généalogique">
+      <g id="monde"></g>
+    </svg>
+    <div class="zoom">
+      <button id="z-plus" title="Agrandir">+</button>
+      <button id="z-moins" title="Réduire">−</button>
+      <button id="z-ajuster" title="Tout voir">⤢</button>
+    </div>
+    <div id="legende" hidden></div>
+    <div id="aide">Cliquez sur une personne pour ouvrir sa page.</div>
+  </div>
+  <div id="carte"></div>
+  <section id="panneau">
+  <div id="nav-page"><button id="btn-retour">← Retour</button><span id="nav-titre"></span><button id="btn-arbre">Arbre</button></div>
+  <aside id="fiche">
+    <p class="vide">Cliquez une personne pour afficher ses dates, ses lieux, le niveau de preuve de chaque fait et ses documents.</p>
+  </aside>
+  </section>
+</main>
+<template id="lecteur"><style>
+:root,:host{--encre:#25221d;--doux:#6b6358;--fond:#f6f2ea;--carte:#fffdf8;--trait:#d9d0c0;--accent:#8a3b24;--p:#a84a00;--d:#1d4e89;--l:#25683f;--zp:#ff9d3b;--zd:#6fb1ee;--zl:#79cc8b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}:host{display:block}body,:host{margin:0;background:var(--fond);color:var(--encre);font:18px/1.6 Georgia,"Iowan Old Style",serif}
+header,.ch,footer{max-width:680px;margin:auto;padding:0 20px}header{padding-top:44px}h1{font-size:40px;line-height:1.1;margin:.1em 0;font-weight:500}h2{font-size:27px;line-height:1.2;margin:0 0 .3em;font-weight:500}h3{font-size:20px;margin:1.6em 0 .4em}h4{margin:1em 0 .2em}
+p{margin:.7em 0}a{color:var(--accent)}small,.fam,.an,.dates,.su,.aide,footer,summary,button,.lang,table{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.fam,.dates{color:var(--doux);font-size:15px;margin:0}.sous{font-size:21px;line-height:1.35;margin:.3em 0}.chap{font-size:20px;margin-top:1.4em}.cert{border-left:3px solid var(--accent);padding-left:14px}
+.recit{font-size:19px;line-height:1.6;margin-top:1.4em}.recit p{margin:.9em 0}.epoque{margin-top:2.2em;padding:18px 20px;background:var(--carte);border-left:3px solid var(--accent);font-size:17px}.epoque h2{font-size:22px}.actes{max-width:680px;margin:56px auto 0;padding:28px 20px 0;border-top:1px solid rgba(128,128,128,.35)}.actes+.ch{margin-top:28px}.ch{margin-top:56px}.ch>.an{color:var(--accent);font:600 24px/1.2 Georgia,serif;margin:0}.rem{font-size:17px;line-height:1.5;margin:.6em 0}.su{font-size:14px;margin:0;color:#2f6040;font-weight:600}.su.tres-probable{color:#8a5a00}
+.doc{margin:24px 0;background:var(--carte);border:1px solid var(--trait);border-radius:10px;overflow:hidden}.tete{padding:14px 16px 10px}.tete b{display:block;line-height:1.3}.tete small{color:var(--doux)}.lang{float:right;font-size:13px;border:1px solid var(--trait);border-radius:4px;padding:1px 7px;color:var(--doux);margin-left:10px}
+.vue{display:block;width:100%;border:0;padding:0;background:#222;cursor:zoom-in}.acte{display:block;width:100%;height:auto;max-height:78vh}.sur{mix-blend-mode:multiply}.sur polygon{opacity:.5}.sur .p{fill:var(--zp);background:none}.sur .d{fill:var(--zd)}.sur .l{fill:var(--zl)}.sans .sur{display:none}
+.act{display:flex;gap:10px;padding:12px 16px}.act button,#v button{min-height:44px;border-radius:8px;font-size:16px;padding:0 16px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer}.act .lire,#v .suiv{background:var(--accent);color:#fff}.cal[aria-pressed=false]{border-color:var(--trait)!important;color:var(--doux)!important;text-decoration:line-through}
+details{border-top:1px solid var(--trait);padding:0 16px}.ch>details{padding:0}summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:16px;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;font-weight:400;color:var(--accent)}details[open]>summary:after{content:"–"}details>:last-child{margin-bottom:18px}
+b.p{color:var(--p)}b.d{color:var(--d)}b.l{color:var(--l)}.cle{font:600 14px system-ui,sans-serif;margin:0;padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:8px}.cle b{padding:3px 9px;border-radius:4px}.cle .p{background:#ffd9b3}.cle .d{background:#cbe2f8}.cle .l{background:#cdebd3}.texte{border-top:1px solid var(--trait);padding:2px 16px 16px}.texte h4{font:600 16px system-ui,sans-serif;margin:1em 0 .4em}.clair{margin:0}.tr{font-size:17px;line-height:1.5;list-style:none;counter-reset:n;margin:0;padding:0}.tr li{counter-increment:n;position:relative;padding-left:30px}.tr li:before{content:counter(n);position:absolute;left:0;width:20px;text-align:right;font:12px/26px system-ui,sans-serif;color:var(--doux)}.tr .hors{counter-increment:none}.tr .hors:before{content:none}.tr.long{max-height:15em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.tout{min-height:44px;font-size:16px;font-weight:600;border:0;background:none;color:var(--accent);padding:0;text-decoration:underline;cursor:pointer}span.p{cursor:pointer}.qui{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.fami{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}.fami dt{font:600 15px/1.9 system-ui,sans-serif;color:var(--doux)}.fami dd{margin:0}.fami .qui{color:var(--accent)}.bout{display:inline-flex;align-items:center;min-height:44px;font:600 16px system-ui,sans-serif}.plein{display:block;width:100%;height:auto}.leg{font:14px/1.5 system-ui,sans-serif;color:var(--doux);padding:10px 16px;margin:0}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+.tab{overflow-x:auto;container-type:inline-size}table{border-collapse:collapse;font-size:14px;line-height:1.4;width:100%}th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--trait);min-width:92px}th{font-weight:600}
+.lig{list-style:none;padding:0}.lig li{padding:6px 0 6px 18px;border-left:2px solid var(--accent)}.verdict{font-size:23px;color:#8a5a00;margin:.2em 0}.arg{padding-left:20px}.arg li{margin:.7em 0}.arg small{white-space:nowrap}footer{color:var(--doux);font-size:14px;margin:56px auto 40px}
+#v{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#1b1916;color:#fff}#v[open]{display:flex;flex-direction:column}#scene{flex:1;min-height:0;touch-action:none;overflow:hidden;position:relative}#scene svg{width:100%;height:100%;display:block}#scene .sur polygon{opacity:.22;transition:opacity .3s}#scene .sur polygon.on{opacity:.8}
+#bas{background:var(--carte);color:var(--encre);padding:14px 18px calc(14px + env(safe-area-inset-bottom));max-height:46%;overflow:auto}#mots{font-style:italic;margin:0;font-size:18px;line-height:1.4}#sens{margin:.4em 0 .8em;line-height:1.45}.nav{display:flex;gap:8px;align-items:center;font-family:system-ui}.nav span{flex:1;text-align:center;font-size:15px;color:var(--doux)}
+.haut{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;z-index:2;display:flex;gap:8px}#fer{margin-right:auto}#v .haut button{background:#fffdf8;border-color:#fffdf8;font-size:15px;padding:0 12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@container(max-width:560px){.pr thead{display:none}.pr tr{display:block;padding:10px 0;border-bottom:1px solid var(--trait)}.pr th,.pr td{display:block;border:0;padding:1px 0;font-size:15px}.pr td[data-l]:before{content:attr(data-l)" : ";color:var(--doux)}}@media print{.act,#v{display:none}}
+:host header{padding-top:18px}:host .ch{margin-top:44px}:host footer{margin:40px auto 24px}
+.gen>div>:first-child{margin-top:.4em}.gen{border-bottom:1px solid var(--trait)}
+</style><main></main><dialog id="v" aria-label="Original agrandi"><div class="haut"><button id="fer">← Retour</button><button id="page">Page entière</button><button id="voile">Surlignage</button></div><div id="scene"></div><div id="bas"><p id="mots"></p><p id="sens" aria-live="polite"></p><div class="nav"><button class="prec">Avant</button><span id="cpt"></span><button class="suiv">Suite</button></div></div></dialog>
+</template>
+<script>
+// R : la page, ou la racine isolée où l'arbre l'affiche. D : les documents. vers(id, arbre) : ouvre une personne (version en ligne).
+function lecteur(R,D,vers){const arret=new AbortController(),tant={signal:arret.signal};
+const $=s=>R.querySelector(s),v=$('#v'),sc=$('#scene');let d,id,i=0,j=0,s,vb,anim;
+const set=b=>{vb=b;s.setAttribute('viewBox',b.join(' '))};
+const cadre=(l,t,r,b)=>{const W=(r-l)*d.w,H=(b-t)*d.h,R=sc.clientWidth/sc.clientHeight;let w=W,h=H;if(w/h>R)h=w/R;else w=h*R;const y=t*d.h-(h-H)/2;return[l*d.w-(w-W)/2,H<h&&h<d.h?Math.max(y,-70*w/sc.clientWidth):y,w,h]};
+const va=c=>{cancelAnimationFrame(anim);if(!vb||matchMedia('(prefers-reduced-motion:reduce)').matches)return set(c);const a=vb,t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/450)),q=1-(1-k)**3;set(a.map((x,j)=>x+(c[j]-x)*q));if(k<1)anim=requestAnimationFrame(f)})(t0)};
+function montre(n,k=0){i=n;j=k;const p=d.p[i],a=p.z[j],m=.012,l=a[0]-m,r=a[2]+m,t=Math.min(a[1],a[3])-a[4]-.03,b=Math.max(a[1],a[3])+a[4]+.03;
+s.querySelectorAll('polygon').forEach(g=>g.classList.toggle('on',g.dataset.n==p.n));$('#mots').textContent='«\u00a0'+p.m+'\u00a0»';$('#sens').textContent=p.s;$('#cpt').textContent=(i+1)+' / '+d.p.length+(p.z.length>1?' · ligne '+(j+1):'');$('.prec').style.visibility=i||j?'visible':'hidden';$('.suiv').textContent=fin()?'Fermer':'Suite';requestAnimationFrame(()=>va(cadre(l,t,r,b)))}
+const fin=()=>i==d.p.length-1&&j==d.p[i].z.length-1,av1=()=>i>=0&&j<d.p[i].z.length-1?montre(i,j+1):montre(i+1),ar1=()=>j?montre(i,j-1):i>0&&montre(i-1,d.p[i-1].z.length-1);
+function ouvre(x,n){id=x;d=D[x];vb=null;s=R.getElementById('img-'+x).cloneNode(true);s.removeAttribute('id');s.setAttribute('preserveAspectRatio','xMidYMid meet');sc.replaceChildren(s);v.classList.remove('sans');v.showModal();document.body.style.overflow='hidden';
+if(n==null){$('#mots').textContent=d.t;$('#sens').textContent="Écartez deux doigts pour agrandir.";$('#cpt').textContent='';$('.prec').style.visibility='hidden';$('.suiv').textContent='Lire pas à pas';i=-1;set(cadre(...d.c))}else montre(n)}
+R.addEventListener('click',e=>{const a=e.target.closest('a');if(a){if(a.dataset.p&&vers){e.preventDefault();vers(a.dataset.p,a.matches('.bout'))}else if(a.getAttribute('href')[0]=='#'){e.preventDefault();const c=R.getElementById(a.getAttribute('href').slice(1));for(let x=c;x=x?.parentElement?.closest('details');)x.open=true;c?.scrollIntoView({behavior:'smooth'})}return}const b=e.target.closest('button,span.p');if(!b)return;if(b.matches('.tout')){b.previousElementSibling.classList.remove('long');b.remove();return}if(b.matches('.lire'))ouvre(b.dataset.d,0);else if(b.matches('.vue'))ouvre(b.dataset.d);else if(b.matches('span.p'))ouvre(b.dataset.d,D[b.dataset.d].p.findIndex(p=>p.n==b.dataset.n));else if(b.matches('.cal')){const f=b.closest('.doc'),o=f.classList.toggle('sans');b.setAttribute('aria-pressed',!o)}});
+$('.suiv').onclick=()=>i>=0&&fin()?v.close():av1();$('.prec').onclick=ar1;$('#fer').onclick=()=>v.close();$('#voile').onclick=()=>v.classList.toggle('sans');$('#page').onclick=()=>va(cadre(0,0,1,1));v.onclose=()=>{if(v.open)return;document.body.style.overflow='';sc.replaceChildren()};
+addEventListener('resize',()=>{if(v.open)i<0?set(cadre(...d.c)):montre(i,j)},tant);
+const T=new Map;let av;const mes=()=>{const a=[...T.values()];return a.length>1?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,e:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}:{x:a[0].x,y:a[0].y,e:0}};
+const zoom=(x,y,k)=>{const r=sc.getBoundingClientRect(),w=Math.min(d.w*3,Math.max(d.w*.05,vb[2]*k)),q=w/vb[2],fx=(x-r.left)/r.width,fy=(y-r.top)/r.height;set([vb[0]+vb[2]*fx*(1-q),vb[1]+vb[3]*fy*(1-q),w,vb[3]*q])};
+sc.onpointerdown=e=>{cancelAnimationFrame(anim);sc.setPointerCapture(e.pointerId);T.set(e.pointerId,{x:e.clientX,y:e.clientY});av=mes()};
+sc.onpointermove=e=>{if(!T.has(e.pointerId))return;T.set(e.pointerId,{x:e.clientX,y:e.clientY});const m=mes(),k=vb[2]/sc.clientWidth;set([vb[0]-(m.x-av.x)*k,vb[1]-(m.y-av.y)*k,vb[2],vb[3]]);if(m.e&&av.e)zoom(m.x,m.y,av.e/m.e);av=m};
+sc.onpointerup=sc.onpointercancel=e=>{T.delete(e.pointerId);if(T.size)av=mes()};sc.onwheel=e=>{e.preventDefault();zoom(e.clientX,e.clientY,e.deltaY>0?1.15:.87)};
+addEventListener('keydown',e=>{if(!v.open)return;if(e.key=='ArrowRight'&&!(i>=0&&fin()))av1();if(e.key=='ArrowLeft'&&i>=0)ar1()},tant);
+return()=>{arret.abort();document.body.style.overflow=''}}
+</script>
+<dialog id="visio" aria-label="Document original"></dialog>
+
+<script>
+window.ARBRE = {"meta":{"titre":"De Hilarion à Dominique","date":"2026-12-25","racine":"@I6000000005945285917@","racine2":"@I6000000005945285917@","lignee":true,"accueil":"G08-page"},"niveaux":{"acte":{"rang":7,"plein":true,"libelle":"Acte officiel","detail":"Acte d'état civil ou paroissial, registre matricule, livret de famille (niveau 1 du registre)"},"officiel":{"rang":6,"plein":true,"libelle":"Document officiel ou notarié","detail":"Journal officiel, Bulletin officiel, acte notarié, index d'un registre officiel, pierre tombale (niveau 1.5)"},"document":{"rang":5,"plein":true,"libelle":"Document familial d'époque","detail":"Faire-part, projet de testament, lettre de l'époque qui énonce le lien"},"deduit":{"rang":4,"plein":false,"libelle":"Déduit de documents","detail":"Plusieurs documents concordent, mais aucun n'énonce directement le lien"},"relire":{"rang":3,"plein":false,"libelle":"Acte cité, filiation à relire","detail":"Un acte est cité pour la personne, mais personne n'a encore vérifié qu'il nomme ces parents"},"temoignage":{"rang":2,"plein":false,"libelle":"Mémoire familiale, presse ou relevé","detail":"Mémoires, annexe de Dominique, courriels de famille, journaux, relevés privés (niveau 2)"},"arbre":{"rang":1,"plein":false,"libelle":"Arbre seulement","detail":"Geni, MyHeritage, Geneanet, sans source (niveau 3)"}},"sources":{"S01":{"id":"S01","abbr":"GENI","titre":"Arbre collaboratif de la famille sur Geni.com (plusieurs contributeurs), état du 3 août 2026","niveau":"arbre","url":null,"fichiers":[],"montrer":true},"S02":{"id":"S02","abbr":"MH","titre":"Emmanuel Piquemal, arbre MyHeritage, 2019","niveau":"arbre","url":null,"fichiers":[],"montrer":true},"S03":{"id":"S03","abbr":"V1","titre":"Emmanuel Piquemal, arbre MyHeritage V1 du 20 juillet 2025 (EP-DOC-11 p4)","niveau":"arbre","url":null,"fichiers":[],"montrer":true},"S11":{"id":"S11","abbr":"ANX","titre":"Dominique Karsenti, Souvenirs de famille, annexe : arbre de la famille, décembre 2026","niveau":"temoignage","url":null,"fichiers":[],"montrer":true},"S14":{"id":"S14","abbr":"PK-DOC-27","titre":"Acte de mariage n° 5, Vaison, 6 avril 1910, Girard-Breton (PK-DOC-27)","niveau":"acte","url":null,"fichiers":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true},"S15":{"id":"S15","abbr":"PK-DOC-26","titre":"Registre matricule de Louis Girard (PK-DOC-26)","niveau":"acte","url":null,"fichiers":[{"titre":"Louis Girard - Registre matricule, Vaucluse, classe 1902, n° 778","fichier":"d002.jpg","img":"img/d002.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true},"S22":{"id":"S22","abbr":"DK-DOC-21","titre":"Faire-part de décès de Marthe Girard, 1963 (DK-DOC-21)","niveau":"document","url":null,"fichiers":[{"titre":"Faire-part de décès de Madame Louis Girard, née Marthe Breton","fichier":"d008.jpg","img":"img/d008.jpg","credit":"Archives familiales. Tous droits réservés.","photo":false,"piste":false}],"montrer":true},"S23":{"id":"S23","abbr":"DK-DOC-23","titre":"Projet de testament-partage de Joseph Pierre Girard (DK-DOC-23)","niveau":"document","url":null,"fichiers":[],"montrer":false},"S26":{"id":"S26","abbr":"Dominique Karsenti","titre":"Dominique Karsenti, courriel du 9 décembre 2026","niveau":"temoignage","url":null,"fichiers":[],"montrer":true},"S31":{"id":"S31","abbr":"Ludovic Piquemal","titre":"Ludovic Piquemal, courriel du 9 décembre 2026","niveau":"temoignage","url":null,"fichiers":[],"montrer":true},"S33":{"id":"S33","abbr":"GENI2","titre":"Arbre collaboratif de la famille sur Geni.com (plusieurs contributeurs), état du 21 décembre 2026","niveau":"arbre","url":null,"fichiers":[],"montrer":true},"S34":{"id":"S34","abbr":"MH14","titre":"Emmanuel Piquemal, arbre MyHeritage du 17 mai 2019","niveau":"arbre","url":null,"fichiers":[],"montrer":true},"S49":{"id":"S49","abbr":"EP-DOC-23","titre":"Livret de famille Piquemal-Giran, naissance des enfants, 1910-1913 (EP-DOC-23)","niveau":"acte","url":null,"fichiers":[],"montrer":true},"S51":{"id":"S51","abbr":"AD84-1852M","titre":"Acte de mariage n° 204, Joseph Pierre Girard et Émilie Hilarion, Vaison, 10 novembre 1852 (Archives départementales de Vaucluse, état civil de Vaison, image AD084_1E137_012_0229)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24522?levelDescription=FRAD084_paroissiaux_Vaison-la-Romaine_de-133","fichiers":[{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true},"S57":{"id":"S57","abbr":"AD84-1901A","titre":"Acte de décès n° 35 d'Émilie Hilarion, Vaison, 7 juillet 1901 (Archives départementales de Vaucluse, état civil de Vaison, image AD084_1E137_022_0281)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24600?levelDescription=FRAD084_paroissiaux_Vaison-la-Romaine_de-170","fichiers":[{"titre":"Actes de décès - Émilie Hilarion (n° 35) et Célina Tussac (n° 36), 7 juillet 1901, Vaison","fichier":"d016.jpg","img":"img/d016.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true},"R45":{"id":"R45","abbr":"R45","titre":"Fichier INSEE des décès (relevé acte-deces.fr) : Marie Louise Céline Adeline Girard, née à Paris 5e le 30 avril 1912, morte à Saint-Estève le 21 décembre 1993, acte n° 73","niveau":"temoignage","url":"https://www.acte-deces.fr/recherche-deces-famille-girard-1993","fichiers":[],"montrer":true},"R46":{"id":"R46","abbr":"R46","titre":"Fichier INSEE des décès (relevé acte-deces.fr) : Raymond Piquemal, né à Estagel le 3 juillet 1911, mort à Perpignan le 30 janvier 1991, acte n° 238","niveau":"temoignage","url":"https://www.acte-deces.fr/recherche-deces-famille-piquemal","fichiers":[],"montrer":true},"R48":{"id":"R48","abbr":"R48","titre":"Fichier INSEE des personnes décédées (data.gouv.fr, copie officielle du 22 décembre 2026) : extraits pour la famille, avec les numéros d'acte","niveau":"temoignage","url":"https://www.data.gouv.fr/fr/datasets/fichier-des-personnes-decedees/","fichiers":[],"montrer":true},"R61":{"id":"R61","abbr":"R61","titre":"Acte de mariage n° 65, Vaison, 30 avril 1834 : Joseph Hilarion et Marie Rose Joséphine Gautier (AD84)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24479","fichiers":[{"titre":"Acte de mariage - Joseph Hilarion et Marie Rose Joséphine Gautier, 30 avril 1834, Vaison","fichier":"d022.jpg","img":"img/d022.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"lecture":"actes/R61.json"},"R139":{"id":"R139","abbr":"Louis Girard, mémoires","titre":"Louis Girard, « Histoire d'un Pépé », mémoires écrits vers 1967, transcrits par Dominique Karsenti","niveau":"temoignage","url":"https://famille.karsenti.fr/piquemal-girard/memoires/histoire-d-un-pepe.html","fichiers":[],"montrer":true},"R140":{"id":"R140","abbr":"Raymond II Piquemal, mémoires","titre":"Raymond II Piquemal, « Souvenirs d'enfance », mémoires commencés en 1982, transcrits par Ludovic Piquemal","niveau":"temoignage","url":"https://famille.karsenti.fr/piquemal-girard/memoires/souvenirs-d-enfance.html","fichiers":[],"montrer":true},"R143":{"id":"R143","abbr":"R143","titre":"Acte de mariage - Hilarion et Marie Thérèse Bastardy, 10 janvier 1800, Vaison (Archives départementales de Vaucluse, mariages an VI-an X, vue 39)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24190","fichiers":[{"titre":"Acte de mariage - Hilarion et Marie Thérèse Bastardy, 10 janvier 1800, Vaison (Archives départementales de Vaucluse, mariages an VI-an X, vue 39)","fichier":"Acte de mariage - Hilarion et Marie Thérèse Bastardy, 10 janvier 1800, Vaison.jpg","img":"img/R143_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"20 nivôse an VIII (10 janvier 1800). « Le citoyen Hilarion », garçon cordonnier, 22 ans, natif de Carpentras, domicilié à Vaison depuis environ sa naissance ; acte de naissance du 8 octobre 1777. Ni nom de famille, ni parents. Marie Thérèse Bastardy, 19 ans, née le 23 mai 1780, fille de Dominique Bastardy et de Marie Rose Argensy. Témoins : Philippe Quenin Sueil, 35 ans ; Justin Robert Bouchet, 35 ans ; Joseph Brieve [?], 45 ans ; Joseph André Donatien Rapin, 36 ans.","lecture":"actes/R143.json"},"R148":{"id":"R148","abbr":"R148","titre":"Mariage - Dominique Bastardy et Rose Argensy, 6 janvier 1763, Vaison (Archives départementales de Vaucluse, mariages 1759-1770, p. 45-46, vues 23 et 24)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/V359","fichiers":[{"titre":"Mariage - Dominique Bastardy et Rose Argensy, 6 janvier 1763, Vaison (Archives départementales de Vaucluse, mariages 1759-1770, p. 45-46, vues 23 et 24)","fichier":"Mariage - Dominique Bastardy et Rose Argensy, 6 janvier 1763, Vaison p1.jpg","img":"img/R148_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Mariage - Dominique Bastardy et Rose Argensy, 6 janvier 1763, Vaison (Archives départementales de Vaucluse, mariages 1759-1770, p. 45-46, vues 23 et 24)","fichier":"Mariage - Dominique Bastardy et Rose Argensy, 6 janvier 1763, Vaison p2.jpg","img":"img/R148_2.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"6 janvier 1763. Dominique Bastardy, fils d'un autre Dominique Bastardy, présent, et de Marguerite Gaud, de Buis-les-Baronnies. Rose Argensy, fille d'André Argensy et de « Clara Bertrand » [sic], de Vaison. Témoins : Joseph Berbiguier, de Carpentras, et Antoine Gely, de Vaison."},"R188":{"id":"R188","abbr":"R188","titre":"Baptême - Hilarion, enfant trouvé, 23 octobre 1776, Carpentras (Archives départementales de Vaucluse, baptêmes 1775-1789, f. 37, vue 37)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/carpentras/C834","fichiers":[{"titre":"Baptême - Hilarion, enfant trouvé, 23 octobre 1776, Carpentras (Archives départementales de Vaucluse, baptêmes 1775-1789, f. 37, vue 37)","fichier":"Baptême - Hilarion, enfant trouvé, 23 octobre 1776, Carpentras.jpg","img":"img/R188_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"23 octobre 1776. « Hilario Naturalis ». Hilarion, « dont les parents sont inconnus », apporté la veille aux portes de l'hôpital. Parrain : frère Laurent Lauram [?] ; marraine Rosa Penne. Audin, curé.","lecture":"actes/R188.json"},"R242":{"id":"R242","abbr":"R242","titre":"Décès - Joseph Hilarion, 27 mai 1841, Vaison (Archives départementales de Vaucluse, décès 1841, n° 86, vue 62)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24507","fichiers":[{"titre":"Décès - Joseph Hilarion, 27 mai 1841, Vaison (Archives départementales de Vaucluse, décès 1841, n° 86, vue 62)","fichier":"Décès - Joseph Hilarion, 27 mai 1841, Vaison.jpg","img":"img/R242_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"27 mai 1841. Joseph Hilarion, agriculteur, soixante-six ans, « né à Vaison », époux de Thérèse Bastardy, est décédé rue Neuve de la haute ville. L'acte ne nomme pas ses parents.","lecture":"actes/R242.json"},"R244":{"id":"R244","abbr":"R244","titre":"Décès - Marie Thérèse Bastardy, 8 octobre 1846, Vaison (Archives départementales de Vaucluse, décès 1846, n° 133, vue 25)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24516","fichiers":[{"titre":"Décès - Marie Thérèse Bastardy, 8 octobre 1846, Vaison (Archives départementales de Vaucluse, décès 1846, n° 133, vue 25)","fichier":"Décès - Marie Thérèse Bastardy, 8 octobre 1846, Vaison.jpg","img":"img/R244_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"9 octobre 1846. Marie Thérèse Bastardy, veuve de Joseph Hilarion, soixante-six ans, née à Vaison, fille de feu Dominique Bastardy et de Marie Rose Argency, est décédée la veille rue Neuve de la haute ville.","lecture":"actes/R244.json"},"R348":{"id":"R348","abbr":"R348","titre":"Naissance - Joseph Hilarion, 10 février 1804, Vaison (Archives départementales de Vaucluse, naissances an XI-1806, an XII, 9e feuillet, vue 29)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24192","fichiers":[{"titre":"Naissance - Joseph Hilarion, 10 février 1804, Vaison (Archives départementales de Vaucluse, naissances an XI-1806, an XII, 9e feuillet, vue 29)","fichier":"Naissance - Joseph Hilarion, 10 février 1804, Vaison.jpg","img":"img/R348_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"21 pluviôse an XII (11 février 1804). Joseph Hilarion, né la veille à midi, fils de « Joseph Hilarion, cordonier », et de Thérèse Bastardy, mariés, de Vaison. Déclaré par le père, qui ne sait pas signer. Témoins : Joseph François Siffrein Mazen, propriétaire, 39 ans ; Alexandre François Goutard [?], notaire, 63 ans. Boulard, maire.","lecture":"actes/R348.json"},"R349":{"id":"R349","abbr":"R349","titre":"Registre des baptêmes - octobre 1777, Carpentras (aucun Hilarion) (Archives départementales de Vaucluse, baptêmes 1775-1789, f. 64, vue 64)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/carpentras/C834","fichiers":[{"titre":"Registre des baptêmes - octobre 1777, Carpentras (aucun Hilarion) (Archives départementales de Vaucluse, baptêmes 1775-1789, f. 64, vue 64)","fichier":"Registre des baptêmes - octobre 1777, Carpentras (aucun Hilarion).jpg","img":"img/R349_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Le mariage de 1800 cite un acte de naissance du 8 octobre 1777. Ce jour-là, le registre ne porte qu'un baptême : une fille, Ludovica Margarita Ricard, enfant légitime. Aucun Hilarion ni garçon de parents inconnus en octobre 1777 (vues 63 à 65).","lecture":"actes/R349.json"},"R350":{"id":"R350","abbr":"R350","titre":"Naissance - Dominique Hilarion, 19 avril 1800, Vaison (Archives départementales de Vaucluse, naissances an VI-an X, an VIII, vue 45)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24182","fichiers":[{"titre":"Naissance - Dominique Hilarion, 19 avril 1800, Vaison (Archives départementales de Vaucluse, naissances an VI-an X, an VIII, vue 45)","fichier":"Naissance - Dominique Hilarion, 19 avril 1800, Vaison.jpg","img":"img/R350_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"29 germinal an VIII (19 avril 1800). Dominique, né le jour même à trois heures du matin, fils d'« estienne hilarion », cordonnier, vingt-trois ans, et de Thérèse Bastardy, vingt ans. Devant « estienne », l'agent municipal avait d'abord écrit « hilarion », qu'il a rayé. Déclaré par le père, qui ne sait pas signer. Témoins : Joseph Marie Roland, notaire, 68 ans ; Justin Robert Bouchet, cultivateur, 34 ans.","lecture":"actes/R350.json"},"R351":{"id":"R351","abbr":"R351","titre":"Décès - Dominique Hilarion, 29 avril 1800, Vaison (Archives départementales de Vaucluse, décès an V-an X, an VIII, vue 44)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24177","fichiers":[{"titre":"Décès - Dominique Hilarion, 29 avril 1800, Vaison (Archives départementales de Vaucluse, décès an V-an X, an VIII, vue 44)","fichier":"Décès - Dominique Hilarion, 29 avril 1800, Vaison.jpg","img":"img/R351_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"9 floréal an VIII (29 avril 1800). Dominique Hilarion, onze jours, est mort dans la maison de son père vers quatre heures de l'après-midi. Déclaré par le père, « estienne hilarion », cordonnier, vingt-trois ans, qui ne sait pas signer. Témoins : Justin Robert Bouchet et Joseph Marie Roland."},"R352":{"id":"R352","abbr":"R352","titre":"Naissance - Joseph Hilarion, 11 juin 1801, Vaison (Archives départementales de Vaucluse, naissances an VI-an X, an IX, vue 61)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24182","fichiers":[{"titre":"Naissance - Joseph Hilarion, 11 juin 1801, Vaison (Archives départementales de Vaucluse, naissances an VI-an X, an IX, vue 61)","fichier":"Naissance - Joseph Hilarion, 11 juin 1801, Vaison.jpg","img":"img/R352_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"24 prairial an IX (13 juin 1801). Joseph Hilarion, né le 22 à sept heures du matin, fils du « citoyen joseph hilarion, cordonier », et de Thérèse Bastardy, son épouse. Déclaré par le père, qui ne sait pas signer. Témoins : Philippe Quenin Sueil, marchand, 34 ans ; Alexis Duffrène, cultivateur, 59 ans. François Sueil, maire.","lecture":"actes/R352.json"},"R353":{"id":"R353","abbr":"R353","titre":"Naissance - Marie Rose Hilarion, 12 février 1806, Vaison (Archives départementales de Vaucluse, naissances an XI-1806, 1806, n° 35 [?], vue 72)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24192","fichiers":[{"titre":"Naissance - Marie Rose Hilarion, 12 février 1806, Vaison (Archives départementales de Vaucluse, naissances an XI-1806, 1806, n° 35 [?], vue 72)","fichier":"Naissance - Marie Rose Hilarion, 12 février 1806, Vaison.jpg","img":"img/R353_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"14 février 1806. Marie Rose, née le 12 à neuf heures du matin, fille de Joseph Hilarion, cordonnier, vingt-neuf ans, et de Marie Thérèse Bastardy. Déclaré par le père, qui ne sait pas signer. Témoins : Alexandre François Goutard, notaire, 64 ans ; Alexis Duffrène, propriétaire, 62 ans."},"R354":{"id":"R354","abbr":"R354","titre":"Naissance - Fleurie Rose Thérèse Hilarion, 23 mars 1807, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1807, f. 10, vue 9)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24309","fichiers":[{"titre":"Naissance - Fleurie Rose Thérèse Hilarion, 23 mars 1807, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1807, f. 10, vue 9)","fichier":"Naissance - Fleurie Rose Thérèse Hilarion, 23 mars 1807, Vaison.jpg","img":"img/R354_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"24 mars 1807. Fleurie Rose Thérèse, née la veille à onze heures du soir, fille de Joseph Hilarion, cordonnier, trente ans, et de Thérèse Bastardy. Déclaré par le père, qui ne sait pas signer. Témoins : Jean Joseph Duffrène, cultivateur, 56 ans ; François Gerbaud, marchand, 30 ans."},"R355":{"id":"R355","abbr":"R355","titre":"Décès - Marie Thérèse Fleurie Hilarion, 25 septembre 1808, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1808, f. 37, vue 35)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24311","fichiers":[{"titre":"Décès - Marie Thérèse Fleurie Hilarion, 25 septembre 1808, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1808, f. 37, vue 35)","fichier":"Décès - Marie Thérèse Fleurie Hilarion, 25 septembre 1808, Vaison.jpg","img":"img/R355_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"25 septembre 1808. Marie Thérèse Fleurie Hilarion, dix-huit mois, fille de Joseph Hilarion et de Marie Thérèse Bastardy, est morte le jour même à huit heures du matin. Déclarants : Philippe Mely, serrurier, et Dominique Taravelle, cordonnier."},"R356":{"id":"R356","abbr":"R356","titre":"Naissance - Joseph Victor Auguste Hilarion, 26 juin 1809, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1809, f. 22, vue 23)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24315","fichiers":[{"titre":"Naissance - Joseph Victor Auguste Hilarion, 26 juin 1809, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1809, f. 22, vue 23)","fichier":"Naissance - Joseph Victor Auguste Hilarion, 26 juin 1809, Vaison.jpg","img":"img/R356_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"27 juin 1809. Joseph Victor Auguste, né la veille à sept heures du matin, fils de Joseph Hilarion, cordonnier, trente-trois ans, et de Marie Thérèse Bastardy. Déclaré par le père, qui ne sait pas signer. Témoins : Jean Baptiste Gleyse, cultivateur, 23 ans ; Dominique Taravelle, cordonnier, 53 ans."},"R357":{"id":"R357","abbr":"R357","titre":"Décès - Auguste Hilarion, 26 août 1811, Vaison (Archives départementales de Vaucluse, décès 1811-1814, 1811, vue 9)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24335","fichiers":[{"titre":"Décès - Auguste Hilarion, 26 août 1811, Vaison (Archives départementales de Vaucluse, décès 1811-1814, 1811, vue 9)","fichier":"Décès - Auguste Hilarion, 26 août 1811, Vaison.jpg","img":"img/R357_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"27 août 1811. Auguste Hilarion, deux ans, fils de Joseph Hilarion, trente-cinq ans, et de Marie Thérèse Bastardy, est mort la veille à trois heures de l'après-midi. Déclarants : Quenin Lagier, cordonnier, et Jean Giraud, cultivateur, qui ne savent pas signer."},"R358":{"id":"R358","abbr":"R358","titre":"Naissance - Auguste Barthélemy Hilarion, mai 1812, Vaison (Archives départementales de Vaucluse, naissances 1811-1814, 1812, n° 30, vue 29)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24332","fichiers":[{"titre":"Naissance - Auguste Barthélemy Hilarion, mai 1812, Vaison (Archives départementales de Vaucluse, naissances 1811-1814, 1812, n° 30, vue 29)","fichier":"Naissance - Auguste Barthélemy Hilarion, mai 1812, Vaison.jpg","img":"img/R358_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"« Le dous may » 1812 [2 ou 12 : lecture incertaine]. Auguste Barthélemy, né la veille à midi, fils de Joseph Hilarion, cordonnier, trente-trois ans, et de Marie Thérèse Bastardy. Déclaré par le père, qui ne sait pas signer. Témoins, tous deux cordonniers : François Alexis Vache, 35 ans, et François Xavier Magnan, 42 ans."},"R359":{"id":"R359","abbr":"R359","titre":"Décès - Barthélemy Auguste Hilarion, 21 septembre 1812, Vaison (Archives départementales de Vaucluse, décès 1811-1814, 1812, n° 87, vue 43)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24335","fichiers":[{"titre":"Décès - Barthélemy Auguste Hilarion, 21 septembre 1812, Vaison (Archives départementales de Vaucluse, décès 1811-1814, 1812, n° 87, vue 43)","fichier":"Décès - Barthélemy Auguste Hilarion, 21 septembre 1812, Vaison.jpg","img":"img/R359_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"22 septembre 1812. Barthélemy Auguste Hilarion, quatre mois, est mort la veille à six heures du soir. L'acte ne nomme pas ses parents. Déclarants : Alexis Duffrène, cultivateur, 68 ans, et Dominique Taravelle, cordonnier, 58 ans."},"R360":{"id":"R360","abbr":"R360","titre":"Naissance - Sabas Auguste Eugène Hilarion, 5 décembre 1813, Vaison (Archives départementales de Vaucluse, naissances 1811-1814, 1813, n° 67, vue 58)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24332","fichiers":[{"titre":"Naissance - Sabas Auguste Eugène Hilarion, 5 décembre 1813, Vaison (Archives départementales de Vaucluse, naissances 1811-1814, 1813, n° 67, vue 58)","fichier":"Naissance - Sabas Auguste Eugène Hilarion, 5 décembre 1813, Vaison.jpg","img":"img/R360_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"5 décembre 1813. Sabas Auguste Eugène, né le jour même à cinq heures du matin, fils de Joseph Hilarion, cordonnier, trente-sept ans, et de Marie Thérèse Bastardy. Témoins : Quenin Lagier, cordonnier, 45 ans, et Jean Giraud, cultivateur, 48 ans. Ni le père ni les témoins ne savent signer."},"R361":{"id":"R361","abbr":"R361","titre":"Décès - Sabas Auguste Eugène Hilarion, 19 août 1814, Vaison (Archives départementales de Vaucluse, décès 1811-1814, 1814, n° 48, vue 88)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24335","fichiers":[{"titre":"Décès - Sabas Auguste Eugène Hilarion, 19 août 1814, Vaison (Archives départementales de Vaucluse, décès 1811-1814, 1814, n° 48, vue 88)","fichier":"Décès - Sabas Auguste Eugène Hilarion, 19 août 1814, Vaison.jpg","img":"img/R361_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"19 août 1814. Sabas Auguste Eugène Hilarion, huit mois, fils de Joseph et de Marie Thérèse Bastardy, est mort le jour même à sept heures du matin. Déclarants : Jean Giraud, cultivateur, 48 ans, et Quenin Lagier, cordonnier, 47 ans, qui ne savent pas signer."},"R362":{"id":"R362","abbr":"R362","titre":"Naissance - Marie Thérèse Hortense Hilarion, 24 juin 1815, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1815, f. 19, n° 62, vue 18)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24349","fichiers":[{"titre":"Naissance - Marie Thérèse Hortense Hilarion, 24 juin 1815, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1815, f. 19, n° 62, vue 18)","fichier":"Naissance - Marie Thérèse Hortense Hilarion, 24 juin 1815, Vaison.jpg","img":"img/R362_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"« Le vingt quatre may » 1815, pour le 24 juin. Marie Thérèse Hortense, née le jour même à neuf heures, fille de Joseph Hilarion, cordonnier, et de Marie Thérèse Bastardy. Témoins : Jean Pierre Artis [?], tisseur en filoselle, 42 ans ; Dominique Taravelle, cultivateur, 60 ans."},"R363":{"id":"R363","abbr":"R363","titre":"Naissance - Antoine Auguste Sébastien Hilarion, 19 janvier 1818, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1818, n° 11, vues 5 et 6)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24387","fichiers":[{"titre":"Naissance - Antoine Auguste Sébastien Hilarion, 19 janvier 1818, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1818, n° 11, vues 5 et 6)","fichier":"Naissance - Antoine Auguste Sébastien Hilarion, 19 janvier 1818, Vaison p1.jpg","img":"img/R363_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Naissance - Antoine Auguste Sébastien Hilarion, 19 janvier 1818, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1818, n° 11, vues 5 et 6)","fichier":"Naissance - Antoine Auguste Sébastien Hilarion, 19 janvier 1818, Vaison p2.jpg","img":"img/R363_2.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"21 janvier 1818. Antoine Auguste Sébastien, né le 19 à huit heures du matin, fils du « sieur hilarion », cordonnier, et de Marie Thérèse Bastardy. Témoins : Jean Louis Clavel, 40 ans, et Noël Blanc, 41 ans, cultivateurs. Personne ne sait signer."},"R364":{"id":"R364","abbr":"R364","titre":"Décès - Antoine Auguste Sébastien Hilarion, 23 janvier 1818, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1818, n° 12, vue 6)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24387","fichiers":[{"titre":"Décès - Antoine Auguste Sébastien Hilarion, 23 janvier 1818, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1818, n° 12, vue 6)","fichier":"Décès - Antoine Auguste Sébastien Hilarion, 23 janvier 1818, Vaison.jpg","img":"img/R364_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"24 janvier 1818. Antoine Auguste Sébastien Hilarion, quatre jours, fils d'Hilarion et de Marie Thérèse Bastardy, est mort la veille à onze heures du soir. Déclarants : Noël Blanc, 40 ans, et Jean Louis Clavel, 41 ans, cultivateurs, qui ne savent pas signer."},"R365":{"id":"R365","abbr":"R365","titre":"Naissance - Joséphine Angèle Hilarion, 9 octobre 1819, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1819, n° 137, vue 44)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24388","fichiers":[{"titre":"Naissance - Joséphine Angèle Hilarion, 9 octobre 1819, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1819, n° 137, vue 44)","fichier":"Naissance - Joséphine Angèle Hilarion, 9 octobre 1819, Vaison.jpg","img":"img/R365_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"10 octobre 1819. Joséphine Angèle, née la veille à neuf heures du soir, fille de Joseph Hilarion, cordonnier, et de Marie Thérèse Bastardy. Témoins : Jean Louis Clavel, 42 ans, et Jean Fabre, 38 ans, cultivateurs. Personne ne sait signer."},"R366":{"id":"R366","abbr":"R366","titre":"Naissance - Marie Thérèse Hilarion, 26 novembre 1822, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1822-1823, 1822, n° 162, vue 47)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24403","fichiers":[{"titre":"Naissance - Marie Thérèse Hilarion, 26 novembre 1822, Vaison (Archives départementales de Vaucluse, naissances, mariages et décès 1822-1823, 1822, n° 162, vue 47)","fichier":"Naissance - Marie Thérèse Hilarion, 26 novembre 1822, Vaison.jpg","img":"img/R366_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"27 novembre 1822. Marie Thérèse, née la veille à sept heures du soir, fille de Joseph Hilarion, cordonnier, et de Marie Thérèse Bastardy. Témoins : Jean Louis Clavel, 44 ans, et Joseph Fabre, 40 ans, cultivateurs. Personne ne sait signer."}},"personnes":{"@G09@":{"id":"@G09@","nom":"Marie Thérèse Bastardy","prenom":"Marie Thérèse","nomFamille":"Bastardy","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"23 MAY 1780","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R143"],"niveau":"acte","note":""},{"type":"DEAT","date":"8 OCT 1846","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R244"],"niveau":"acte","note":""}],"sources":["R61","R143","R148","R244"],"notes":[],"photos":[],"documents":[{"titre":"Acte de mariage - Joseph Hilarion et Marie Rose Joséphine Gautier, 30 avril 1834, Vaison","fichier":"d022.jpg","img":"img/d022.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":[],"fams":["@GF6@"],"parents":[],"histoire":"histoires/marie-therese-bastardy.json","vie":"Fille de Dominique Bastardy et de Marie Rose Argensy, femme de Joseph Hilarion.","horsArbre":true},"@J310@":{"id":"@J310@","nom":"Joseph Victor Auguste Hilarion","prenom":"Joseph Victor Auguste","nomFamille":"Hilarion","autresNoms":[],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"26 JUN 1809","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R356"],"niveau":"acte","note":""},{"type":"DEAT","date":"26 AUG 1811","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R357"],"niveau":"acte","note":""}],"sources":["R356","R357"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@GF6@"],"fams":[],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R356"],"principale":true,"auto":false}],"horsArbre":false},"@M0741@":{"id":"@M0741@","nom":"Marie Joséphine Gautier","prenom":"Marie Joséphine","nomFamille":"Gautier","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"DEAT","date":"BET 10 NOV 1852 AND 7 JUL 1901","lieu":"","valeur":"","sources":["S57"],"niveau":"acte","note":"dite « défunte »"},{"type":"BIRT","date":"23 APR 1810","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R61"],"niveau":"acte","note":"Marie Rose Joséphine."}],"sources":["S51","S57","R61"],"notes":[],"photos":[],"documents":[{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Actes de décès - Émilie Hilarion (n° 35) et Célina Tussac (n° 36), 7 juillet 1901, Vaison","fichier":"d016.jpg","img":"img/d016.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de mariage - Joseph Hilarion et Marie Rose Joséphine Gautier, 30 avril 1834, Vaison","fichier":"d022.jpg","img":"img/d022.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":[],"fams":["@N0174@"],"parents":[],"horsArbre":true},"@I6000000005946322043@":{"id":"@I6000000005946322043@","nom":"Marie-Louise Girard","prenom":"Marie-Louise","nomFamille":"Girard","autresNoms":["Marie Louise Céline Aveline Girard","Marie-Louise Piquemal","dite « Mutti »"],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"30 APR 1912","lieu":"Paris 5e, France","valeur":"","sources":["R45","R139","R140","S11"],"niveau":"temoignage","note":"Fichier INSEE."},{"type":"DEAT","date":"21 DEC 1993","lieu":"Saint-Estève, Pyrénées-Orientales, France","valeur":"","sources":["R45","S31"],"niveau":"temoignage","note":"Acte n° 73 (fichier de l'INSEE)"}],"sources":["R139","R140","S11","S14","S31","R45","S22"],"notes":[],"photos":[{"titre":"Photo de mariage, Raymond Piquemal II et Marie-Louise Girard","fichier":"d029.jpg","img":"img/d029.jpg","credit":"Archives familiales. Tous droits réservés.","photo":true,"piste":false}],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Faire-part de décès de Madame Louis Girard, née Marthe Breton","fichier":"d008.jpg","img":"img/d008.jpg","credit":"Archives familiales. Tous droits réservés.","photo":false,"piste":false}],"pistes":[],"famc":["@F6000000006114282045@"],"fams":["@F6000000005946322041@"],"parents":[{"famille":"@F6000000006114282045@","pere":"@I6000000006114282040@","mere":"@M0322@","niveauPere":"document","niveauMere":"document","note":"Faire-part de décès de Marthe Breton, 1963 (DK-DOC-21) : « M. Louis GIRARD ; M. et Mme Raymond PIQUEMAL, leurs enfants » ; mémoires de Louis Girard.","sources":["S22"],"principale":true,"auto":false}],"horsArbre":false,"vie":"Fille de Louis Girard et de Marthe Breton. Ses petits-enfants l'appelaient Mutti."},"@J316@":{"id":"@J316@","nom":"Marie Thérèse Hilarion","prenom":"Marie Thérèse","nomFamille":"Hilarion","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"26 NOV 1822","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R366"],"niveau":"acte","note":""}],"sources":["R366"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@GF6@"],"fams":[],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R366"],"principale":true,"auto":false}],"horsArbre":false},"@J315@":{"id":"@J315@","nom":"Joséphine Angèle Hilarion","prenom":"Joséphine Angèle","nomFamille":"Hilarion","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"9 OCT 1819","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R365"],"niveau":"acte","note":""}],"sources":["R365"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@GF6@"],"fams":[],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R365"],"principale":true,"auto":false}],"horsArbre":false},"@J308@":{"id":"@J308@","nom":"Marie Rose Hilarion","prenom":"Marie Rose","nomFamille":"Hilarion","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"12 FEB 1806","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R353"],"niveau":"acte","note":""}],"sources":["R353"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@GF6@"],"fams":[],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R353"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000006114282040@":{"id":"@I6000000006114282040@","nom":"Louis Pierre Marie Girard","prenom":"Louis Pierre Marie","nomFamille":"Girard","autresNoms":["Louis Girard","dit « Pépé »"],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"27 SEP 1882","lieu":"Avignon, Vaucluse, France","valeur":"","sources":["S14","R139"],"niveau":"acte","note":""},{"type":"BIRT","date":"27 DEC 1882","lieu":"Avignon, Vaucluse, France","valeur":"","sources":["S15"],"niveau":"acte","note":"Erreur du greffier : l'acte de mariage donne septembre."},{"type":"DEAT","date":"27 APR 1973","lieu":"Perpignan","valeur":"","sources":["S26"],"niveau":"temoignage","note":""},{"type":"OCCU","date":"","lieu":"","valeur":"confiseur","sources":["S14"],"niveau":"acte","note":""}],"sources":["R139","S14","S15","S26"],"notes":[],"photos":[{"titre":"Marthe Breton et Louis Girard, film de famille","fichier":"d047.jpg","img":"img/d047.jpg","credit":"Archives familiales. Tous droits réservés.","photo":true,"piste":false}],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Louis Girard - Registre matricule, Vaucluse, classe 1902, n° 778","fichier":"d002.jpg","img":"img/d002.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":["@F6000000016250069404@"],"fams":["@F6000000006114282045@"],"parents":[{"famille":"@F6000000016250069404@","pere":"@I6000000016250069400@","mere":"@I6000000016250069752@","niveauPere":"acte","niveauMere":"acte","note":"Registre matricule de Louis Girard, Vaucluse, classe 1902, n° 778 (PK-DOC-26) ; acte de mariage Girard-Breton, Vaison 1910 (PK-DOC-27).","sources":["S15","S14"],"principale":true,"auto":false}],"recit":"https://famille.karsenti.fr/piquemal-girard/","vie":"Né à Avignon, confiseur. Soldat de la Grande Guerre, il est fait prisonnier. Il a écrit ses mémoires vers 1967.","horsArbre":false},"@M0322@":{"id":"@M0322@","nom":"Marthe Marie Louise Breton","prenom":"Marthe Marie Louise","nomFamille":"Breton","autresNoms":["Marthe Breton"],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"6 SEP 1885","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S14","S11"],"niveau":"acte","note":""},{"type":"DEAT","date":"19 MAR 1963","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S22","S26"],"niveau":"document","note":""}],"sources":["R139","S11","S14","S22","S26"],"notes":[],"photos":[{"titre":"Marthe Breton et Louis Girard, film de famille","fichier":"d047.jpg","img":"img/d047.jpg","credit":"Archives familiales. Tous droits réservés.","photo":true,"piste":false},{"titre":"Pounet et Marthe Breton, film de famille 1956","fichier":"d034.jpg","img":"img/d034.jpg","credit":"Archives familiales. Tous droits réservés.","photo":true,"piste":false}],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Faire-part de décès de Madame Louis Girard, née Marthe Breton","fichier":"d008.jpg","img":"img/d008.jpg","credit":"Archives familiales. Tous droits réservés.","photo":false,"piste":false}],"pistes":[],"famc":[],"fams":["@F6000000006114282045@"],"parents":[],"horsArbre":true},"@J312@":{"id":"@J312@","nom":"Sabas Auguste Eugène Hilarion","prenom":"Sabas Auguste Eugène","nomFamille":"Hilarion","autresNoms":[],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"5 DEC 1813","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R360"],"niveau":"acte","note":""},{"type":"DEAT","date":"19 AUG 1814","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R361"],"niveau":"acte","note":""}],"sources":["R360","R361"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@GF6@"],"fams":[],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R360"],"principale":true,"auto":false}],"horsArbre":false},"@J311@":{"id":"@J311@","nom":"Auguste Barthélemy Hilarion","prenom":"Auguste Barthélemy","nomFamille":"Hilarion","autresNoms":[],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"MAY 1812","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R358"],"niveau":"acte","note":""},{"type":"DEAT","date":"21 SEP 1812","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R359"],"niveau":"acte","note":""}],"sources":["R358","R359"],"notes":["Né le 1er ou le 11 mai 1812 : le jour de l'acte se lit mal."],"photos":[],"documents":[],"pistes":[],"famc":["@GF6@"],"fams":[],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R358"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000005945285917@":{"id":"@I6000000005945285917@","nom":"Dominique Piquemal","prenom":"Dominique","nomFamille":"Piquemal","autresNoms":[],"sexe":"F","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":[],"famc":["@F6000000005946322041@"],"parents":[{"famille":"@F6000000005946322041@","pere":"@I6000000005946322036@","mere":"@I6000000005946322043@","niveauPere":"temoignage","niveauMere":"temoignage","note":"","sources":[],"principale":true,"auto":false}],"horsArbre":false},"@J314@":{"id":"@J314@","nom":"Antoine Auguste Sébastien Hilarion","prenom":"Antoine Auguste Sébastien","nomFamille":"Hilarion","autresNoms":[],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"19 JAN 1818","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R363"],"niveau":"acte","note":""},{"type":"DEAT","date":"23 JAN 1818","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R364"],"niveau":"acte","note":""}],"sources":["R363","R364"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@GF6@"],"fams":[],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R363"],"principale":true,"auto":false}],"horsArbre":false},"@G08@":{"id":"@G08@","nom":"Hilarion","prenom":"Hilarion","nomFamille":"","autresNoms":["Joseph Hilarion","Étienne Hilarion"],"sexe":"M","vivant":false,"faits":[{"type":"OCCU","date":"1800","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"Garçon cordonnier","sources":["R143"],"niveau":"acte","note":""},{"type":"DEAT","date":"27 MAY 1841","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R242"],"niveau":"acte","note":"Rue Neuve de la haute ville. L'acte ne nomme pas ses parents."},{"type":"OCCU","date":"1841","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"Agriculteur","sources":["R242"],"niveau":"acte","note":""},{"type":"BIRT","date":"ABT OCT 1776","lieu":"Carpentras, Vaucluse, France","valeur":"","sources":["R188","R143","R349","R242"],"niveau":"deduit","note":"Très probable, non prouvé. Son mariage cite un acte de naissance du 8 octobre 1777, mais ce jour-là le registre de Carpentras ne porte qu'une fille (R349). Le seul Hilarion trouvé est l'enfant baptisé le 23 octobre 1776. Âges déclarés : 22 ans en janvier 1800, 23 en avril 1800, 29 en février 1806, 30 en mars 1807, 37 en décembre 1813 (quatre âges justes pour octobre 1776, faux pour octobre 1777), 66 ans en mai 1841."},{"type":"OCCU","date":"FROM 1800 TO 1822","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"Cordonnier","sources":["R350","R348","R366"],"niveau":"acte","note":"Cordonnier dans tous les actes de naissance de ses enfants. Ne sait jamais signer."}],"sources":["R61","R143","R188","R242","R349","R350","R348","R366","R351","R352"],"notes":["Marié en 1800 sous le seul nom d'Hilarion, sans nom de famille ni parents, « domicilié à Vaison depuis environ sa naissance ». Sans doute un enfant trouvé de Carpentras placé à Vaison : son prénom est devenu le nom de ses enfants.","Un seul Hilarion trouvé à Carpentras : un enfant déposé le 22 octobre 1776 aux portes de l'hôpital, baptisé le lendemain « de parents inconnus ». C'est très probablement lui, mais ce n'est pas prouvé.","Son décès le dit né à Vaison ; le mariage de 1800, fait en sa présence et sur papiers, dit Carpentras. On retient Carpentras.","Appelé « Hilarion » à son mariage (janvier 1800), « Étienne Hilarion » en avril 1800 (R350, R351), « Joseph Hilarion » dès juin 1801 (R352) : le prénom est devenu nom de famille.","Cherché sans succès : un autre Hilarion aux baptêmes de Carpentras, octobre 1774 à 1779, et un décès d'Hilarion dans les sépultures du 13 octobre 1776 au 21 novembre 1777.","Un autre enfant trouvé nommé Hilarion, « dit Mainville », né à Avignon en 1787, se marie à Vaison en 1813, assisté de son père nourricier, un cultivateur de Vaison (R367). Ce n'est pas lui."],"photos":[],"documents":[{"titre":"Acte de mariage - Joseph Hilarion et Marie Rose Joséphine Gautier, 30 avril 1834, Vaison","fichier":"d022.jpg","img":"img/d022.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":[],"fams":["@GF6@"],"parents":[],"histoire":"histoires/joseph-hilarion.json","vie":"Cordonnier, puis agriculteur à Vaison.","horsArbre":false},"@I6000000227016166113@":{"id":"@I6000000227016166113@","nom":"Mélanie Laurence Girard","prenom":"Mélanie Laurence","nomFamille":"Girard","autresNoms":["Melanie Girard","Melanie Signoret"],"sexe":"F","vivant":false,"faits":[{"type":"DEAT","date":"1896","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R139"],"niveau":"temoignage","note":""},{"type":"DEAT","date":"1898","lieu":"","valeur":"","sources":["R139"],"niveau":"temoignage","note":""}],"sources":["R139","S23"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@F6000000227016388909@"],"fams":[],"parents":[{"famille":"@F6000000227016388909@","pere":"@I6000000227016388904@","mere":"@I6000000227016357964@","niveauPere":"relire","niveauMere":"relire","note":"","sources":[],"principale":true,"auto":true}],"horsArbre":false},"@J313@":{"id":"@J313@","nom":"Marie Thérèse Hortense Hilarion","prenom":"Marie Thérèse Hortense","nomFamille":"Hilarion","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"24 JUN 1815","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R362"],"niveau":"acte","note":""}],"sources":["R362"],"notes":["L'acte porte « may » par erreur pour juin."],"photos":[],"documents":[],"pistes":[],"famc":["@GF6@"],"fams":[],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R362"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000016250069752@":{"id":"@I6000000016250069752@","nom":"Marie Aveline Lyon","prenom":"Marie Aveline","nomFamille":"Lyon","autresNoms":["Aveline Lyon","Aveline Girard"],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R139"],"niveau":"temoignage","note":""},{"type":"DEAT","date":"1947","lieu":"","valeur":"","sources":["S01","S33"],"niveau":"arbre","note":""}],"sources":["S01","R139","S14","S33"],"notes":[],"photos":[],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":[],"fams":["@F6000000016250069404@"],"parents":[],"horsArbre":true},"@I6000000005946322036@":{"id":"@I6000000005946322036@","nom":"Raymond Piquemal II","prenom":"Raymond","nomFamille":"Piquemal","autresNoms":["dit « Daddy »"],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"3 JUL 1911","lieu":"Estagel, Pyrénées-Orientales, France","valeur":"","sources":["R46","R140","S49"],"niveau":"acte","note":"à 2 h 30 du matin"},{"type":"DEAT","date":"30 JAN 1991","lieu":"Perpignan, Pyrénées-Orientales, France","valeur":"","sources":["R46"],"niveau":"temoignage","note":"Acte n° 238 (fichier de l'INSEE)."}],"sources":["R140","S11","R46","S49"],"notes":[],"photos":[{"titre":"Photo de mariage, Raymond Piquemal II et Marie-Louise Girard","fichier":"d029.jpg","img":"img/d029.jpg","credit":"Archives familiales. Tous droits réservés.","photo":true,"piste":false}],"documents":[],"pistes":[],"famc":[],"fams":["@F6000000005946322041@"],"parents":[],"horsArbre":true},"@I6000000227016357964@":{"id":"@I6000000227016357964@","nom":"Émilie Monique Joséphine Hilarion","prenom":"Émilie Monique Joséphine","nomFamille":"Hilarion","autresNoms":["Emelie Monique Hilarion"],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"4 MAY 1835","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S51","S57","R139"],"niveau":"acte","note":""},{"type":"DEAT","date":"7 JUL 1901","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S57"],"niveau":"acte","note":"Grande rue du Faubourg, à 8 h du matin"},{"type":"OCCU","date":"","lieu":"","valeur":"modiste","sources":["S51"],"niveau":"acte","note":""}],"sources":["R139","S23","S51","S57"],"notes":[],"photos":[],"documents":[{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Actes de décès - Émilie Hilarion (n° 35) et Célina Tussac (n° 36), 7 juillet 1901, Vaison","fichier":"d016.jpg","img":"img/d016.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":["@N0174@"],"fams":["@F6000000227016388909@"],"parents":[{"famille":"@N0174@","pere":"@M0740@","mere":"@M0741@","niveauPere":"acte","niveauMere":"acte","note":"Acte de mariage n° 204, Vaison, 1852 (AD84).","sources":["S51"],"principale":true,"auto":false}],"horsArbre":false,"vie":"Modiste à Vaison, femme du maçon Joseph Pierre Girard. Elle est la grand-mère de Louis Girard, « Pépé »."},"@J309@":{"id":"@J309@","nom":"Fleurie Rose Thérèse Hilarion","prenom":"Fleurie Rose Thérèse","nomFamille":"Hilarion","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"23 MAR 1807","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R354"],"niveau":"acte","note":""},{"type":"DEAT","date":"25 SEP 1808","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R355"],"niveau":"acte","note":""}],"sources":["R354","R355"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@GF6@"],"fams":[],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R354"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000227016512838@":{"id":"@I6000000227016512838@","nom":"Lucienne Girard","prenom":"Lucienne","nomFamille":"Girard","autresNoms":["dite « Lulu »"],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"10 JUL 1913","lieu":"Paris 17e, France","valeur":"","sources":["R48","R139"],"niveau":"temoignage","note":"Fichier INSEE."},{"type":"DEAT","date":"10 MAY 2003","lieu":"Salon-de-Provence, France","valeur":"","sources":["R48"],"niveau":"temoignage","note":"Acte n° 249 (fichier de l'INSEE)."}],"sources":["R139","S14","S22","R48"],"notes":[],"photos":[],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Faire-part de décès de Madame Louis Girard, née Marthe Breton","fichier":"d008.jpg","img":"img/d008.jpg","credit":"Archives familiales. Tous droits réservés.","photo":false,"piste":false}],"pistes":[],"famc":["@F6000000006114282045@"],"fams":[],"parents":[{"famille":"@F6000000006114282045@","pere":"@I6000000006114282040@","mere":"@M0322@","niveauPere":"relire","niveauMere":"relire","note":"","sources":[],"principale":true,"auto":true}],"horsArbre":false},"@I6000000227016388904@":{"id":"@I6000000227016388904@","nom":"Joseph Pierre Girard","prenom":"Joseph Pierre","nomFamille":"Girard","autresNoms":["Pierre Girard"],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"23 JUN 1829","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S51"],"niveau":"acte","note":""},{"type":"OCCU","date":"","lieu":"","valeur":"maçon","sources":["R139"],"niveau":"temoignage","note":""},{"type":"OCCU","date":"","lieu":"","valeur":"maçon","sources":["S51"],"niveau":"acte","note":""}],"sources":["R139","S23","S51"],"notes":[],"photos":[],"documents":[{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":[],"fams":["@F6000000227016388909@"],"parents":[],"horsArbre":true},"@M0740@":{"id":"@M0740@","nom":"Joseph Eugène Hilarion","prenom":"Joseph Eugène","nomFamille":"Hilarion","autresNoms":[],"sexe":"M","vivant":false,"faits":[{"type":"DEAT","date":"BET 10 NOV 1852 AND 7 JUL 1901","lieu":"","valeur":"","sources":["S57"],"niveau":"acte","note":"dit « feu »"},{"type":"OCCU","date":"","lieu":"","valeur":"facteur rural","sources":["S51"],"niveau":"acte","note":""},{"type":"OCCU","date":"1834","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"Cordonnier","sources":["R61"],"niveau":"acte","note":""},{"type":"BIRT","date":"10 FEB 1804","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R348","R61"],"niveau":"acte","note":""}],"sources":["S51","S57","R61","R348"],"notes":[],"photos":[],"documents":[{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Actes de décès - Émilie Hilarion (n° 35) et Célina Tussac (n° 36), 7 juillet 1901, Vaison","fichier":"d016.jpg","img":"img/d016.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de mariage - Joseph Hilarion et Marie Rose Joséphine Gautier, 30 avril 1834, Vaison","fichier":"d022.jpg","img":"img/d022.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":["@GF6@"],"fams":["@N0174@"],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Acte de mariage n° 65, Vaison, 1834.","sources":["R61"],"principale":true,"auto":false}],"histoire":"histoires/joseph-eugene-hilarion.json","vie":"Cordonnier, puis facteur rural à Vaison.","horsArbre":false},"@J307@":{"id":"@J307@","nom":"Joseph Hilarion","prenom":"Joseph","nomFamille":"Hilarion","autresNoms":[],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"11 JUN 1801","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R352"],"niveau":"acte","note":""}],"sources":["R352"],"notes":["Décès non trouvé. Son frère né en 1804 reçoit le même prénom : il est sans doute mort avant."],"photos":[],"documents":[],"pistes":[],"famc":["@GF6@"],"fams":[],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R352"],"principale":true,"auto":false}],"horsArbre":false},"@J306@":{"id":"@J306@","nom":"Dominique Hilarion","prenom":"Dominique","nomFamille":"Hilarion","autresNoms":[],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"19 APR 1800","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R350"],"niveau":"acte","note":""},{"type":"DEAT","date":"29 APR 1800","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R351"],"niveau":"acte","note":""}],"sources":["R350","R351"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@GF6@"],"fams":[],"parents":[{"famille":"@GF6@","pere":"@G08@","mere":"@G09@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R350"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000016250069400@":{"id":"@I6000000016250069400@","nom":"(Paul) Martial Girard","prenom":"(Paul) Martial","nomFamille":"Girard","autresNoms":["Paul Martial Girard"],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"1854","lieu":"Provence-Alpes-Côte d'Azur, France","valeur":"","sources":["S01","S33"],"niveau":"arbre","note":""},{"type":"DEAT","date":"17 NOV 1927","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R139"],"niveau":"temoignage","note":""},{"type":"OCCU","date":"","lieu":"","valeur":"pâtissier","sources":["R139"],"niveau":"temoignage","note":""}],"sources":["S01","R139","S14","S23","S33","S51"],"notes":[],"photos":[],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":["@F6000000227016388909@"],"fams":["@F6000000016250069404@"],"parents":[{"famille":"@F6000000227016388909@","pere":"@I6000000227016388904@","mere":"@I6000000227016357964@","niveauPere":"document","niveauMere":"document","note":"Projet de testament-partage de Joseph Pierre Girard (DK-DOC-23) ; parents mariés à Vaison en 1852.","sources":["S23","S51"],"principale":true,"auto":false}],"horsArbre":false,"vie":"Pâtissier, installé rue de la République à Avignon. Il est le père de Louis Girard, « Pépé »."}},"familles":{"@GF6@":{"id":"@GF6@","mari":"@G08@","femme":"@G09@","enfants":["@J306@","@J307@","@M0740@","@J308@","@J309@","@J310@","@J311@","@J312@","@J313@","@J314@","@J315@","@J316@"],"mariage":{"type":"MARR","date":"10 JAN 1800","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","niveau":"acte","sources":["R143"],"note":"20 nivôse an VIII."},"divorce":false,"notes":[],"sources":["R61"],"union":{"niveau":"acte","note":"Nommés ensemble comme parents de Joseph Hilarion (1834).","sources":["R61"]}},"@N0174@":{"id":"@N0174@","mari":"@M0740@","femme":"@M0741@","enfants":["@I6000000227016357964@"],"mariage":{"type":"MARR","date":"30 APR 1834","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R61"],"niveau":"acte","note":"Acte de mariage n° 65."},"divorce":false,"notes":[],"sources":["S51","S57"],"union":{"niveau":"acte","note":"","sources":["R61"]}},"@F6000000227016388909@":{"id":"@F6000000227016388909@","mari":"@I6000000227016388904@","femme":"@I6000000227016357964@","enfants":["@I6000000016250069400@","@I6000000227016166113@"],"mariage":{"type":"MARR","date":"10 NOV 1852","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S51"],"niveau":"acte","note":"n° 204"},"divorce":false,"notes":[],"sources":["S01","S03","S33","S23","S51"],"union":{"niveau":"acte","note":"","sources":["S51"]}},"@F6000000016250069404@":{"id":"@F6000000016250069404@","mari":"@I6000000016250069400@","femme":"@I6000000016250069752@","enfants":["@I6000000006114282040@"],"mariage":null,"divorce":false,"notes":[],"sources":["S01","S03","S33","S14"],"union":{"niveau":"acte","note":"Nommés ensemble comme parents de Louis Pierre Marie Girard (Registre matricule de Louis Girard, Vaucluse, classe 1902, n° 778 (PK-DOC-26) ; acte de mariage Girard-Breton, Vaison 1910 (PK-DOC-27)).","sources":["S15","S14"]}},"@F6000000006114282045@":{"id":"@F6000000006114282045@","mari":"@I6000000006114282040@","femme":"@M0322@","enfants":["@I6000000005946322043@","@I6000000227016512838@"],"mariage":{"type":"MARR","date":"6 APR 1910","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S14","R139"],"niveau":"acte","note":"N° 5"},"divorce":false,"notes":[],"sources":["S01","S03","S34","S33","S14","R139"],"union":{"niveau":"acte","note":"Acte de mariage n° 5, Vaison, 6 avril 1910 (PK-DOC-27).","sources":["S14"]}},"@F6000000005946322041@":{"id":"@F6000000005946322041@","mari":"@I6000000005946322036@","femme":"@I6000000005946322043@","enfants":["@I6000000005945285917@"],"mariage":{"type":"MARR","date":"15 AUG 1932","lieu":"Église Saint-Joseph, Perpignan, Pyrénées-Orientales, France","valeur":"","sources":["R140","S11"],"niveau":"temoignage","note":""},"divorce":false,"notes":[],"sources":["S01","S03","S02","S34","S33","S11","R140"],"union":{"niveau":"document","note":"Faire-part de 1963 (DK-DOC-21) : « M. et Mme Raymond PIQUEMAL » ; photo de mariage.","sources":["S22"]}}}};
+</script>
+<script>
+/* Visionneuse de l'arbre familial — version 1.
+   Données : window.ARBRE (site/data.js, généré par scripts/build.py).
+   Aucune dépendance externe : fonctionne en ouvrant index.html directement. */
+(function () {
+  "use strict";
+  const D = window.ARBRE;
+  const P = D.personnes, F = D.familles, NIV = D.niveaux, S = D.sources;
+  const RACINE = D.meta.racine, LIGNEE = D.meta.lignee;   // lignée : petit arbre (scripts/mini.py)
+  const COUL = {
+    acte: "#1f7a3a", officiel: "#3a9d5d", document: "#9a7419", deduit: "#16858a", candidats: "#7b3fa0",
+    relire: "#c27c0e", temoignage: "#3b6fb6", arbre: "#8f8f8f", piste: "#c0392b"
+  };
+  const BW = 176, BH = 58, GAPX = 18, ROW = 120;
+  const SLOT = BW + GAPX;
+  const SVGNS = "http://www.w3.org/2000/svg";
+
+  const etat = {
+    focus: RACINE, choisi: null, genUp: 99, genDown: 99, public: false,
+    bascUp: new Map(), bascDown: new Map(), vue: { k: 1, x: 0, y: 0 }
+  };
+
+  // ------------------------------------------------------------ utilitaires
+  const $ = (s) => document.querySelector(s);
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const k in attrs || {}) {
+      if (k === "class") e.className = attrs[k];
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : String(c));
+    return e;
+  }
+  const sansAccent = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const MOIS = { JAN: "janv.", FEB: "févr.", MAR: "mars", APR: "avr.", MAY: "mai", JUN: "juin", JUL: "juil.", AUG: "août", SEP: "sept.", OCT: "oct.", NOV: "nov.", DEC: "déc." };
+  function dateFr(d) {
+    if (!d) return "";
+    let s = " " + d + " ";
+    s = s.replace(/ BET (.+) AND (.+) /, " entre $1 et $2 ").replace(/ ABT /g, " vers ").replace(/ EST /g, " vers ")
+      .replace(/ CAL /g, " vers ").replace(/ BEF /g, " avant ").replace(/ AFT /g, " après ")
+      .replace(/ FROM /g, " de ").replace(/ TO /g, " à ");
+    s = s.replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/g, (m) => MOIS[m]);
+    return s.trim().replace(/^1 /, "1er ");
+  }
+  const annee = (d) => { const m = (d || "").match(/(\d{3,4})(?!.*\d{3,4})/); return m ? m[1] : ""; };
+  function fait(p, t) { return p.faits.find((f) => f.type === t); }
+  function ans(p) {
+    const b = fait(p, "BIRT"), d = fait(p, "DEAT");
+    const a = annee(b && b.date), z = annee(d && d.date);
+    if (!a && !z) return p.vivant ? "" : "";
+    return (a ? ((b.date.startsWith("ABT") || b.date.startsWith("BET")) ? "v. " : "") + a : "?") + (d || z ? "–" + (z ? (/^(BET|BEF)/.test(d.date) ? "av. " : /^(ABT|EST|CAL)/.test(d.date) ? "v. " : /^AFT/.test(d.date) ? "ap. " : "") + z : "?") : "");
+  }
+  const masque = (id) => etat.public && P[id] && P[id].vivant;
+  const nomAff = (id) => (masque(id) ? "Personne vivante" : P[id].nom);
+  function lienPrincipal(id) { return (P[id].parents || []).find((l) => l.principale) || null; }
+  function enfantsDe(id) {
+    const out = [];
+    for (const fid of P[id].fams) for (const c of F[fid].enfants) out.push(c);
+    return out;
+  }
+  function niv(l) { return l && NIV[l] ? l : "arbre"; }
+  function badge(l, extra) {
+    const n = niv(l);
+    return h("span", { class: "niv", style: "background:" + COUL[n], title: NIV[n].detail }, NIV[n].libelle + (extra || ""));
+  }
+
+  // ------------------------------------------------------------ disposition
+  function montrerParents(id, prof) {
+    if (etat.bascUp.has(id)) return etat.bascUp.get(id);
+    return prof < etat.genUp;
+  }
+  function montrerEnfants(id, prof) {
+    if (etat.bascDown.has(id)) return etat.bascDown.get(id);
+    return prof < etat.genDown;
+  }
+  function arbreHaut(id, prof, chemin) {
+    const n = { id, prof, pere: null, mere: null, lien: lienPrincipal(id) };
+    const vu = chemin.has(id);
+    if (!vu && n.lien && montrerParents(id, prof)) {
+      const c2 = new Set(chemin); c2.add(id);
+      if (n.lien.pere) n.pere = arbreHaut(n.lien.pere, prof + 1, c2);
+      if (n.lien.mere) n.mere = arbreHaut(n.lien.mere, prof + 1, c2);
+    }
+    // branches fantômes : les autres parents possibles, dessinés à droite
+    n.fantomes = [];
+    if ((n.pere || n.mere) && P[id].candidats) for (const c of P[id].candidats.candidats) {
+      if (c.dessine || !c.boites) continue;
+      c.boites.forEach((b, i) => n.fantomes.push({ b, cand: c, tete: i === 0, prof: prof + 1, de: id }));
+    }
+    n.aParentsCaches = !!(n.lien && !n.pere && !n.mere);
+    return n;
+  }
+  function arbreBas(id, prof, chemin) {
+    const u = { id, prof, familles: [] };
+    const vu = chemin.has(id);
+    const c2 = new Set(chemin); c2.add(id);
+    const ouvrir = !vu && montrerEnfants(id, prof);
+    for (const fid of P[id].fams) {
+      const f = F[fid];
+      const conj = f.mari === id ? f.femme : f.mari;
+      const kids = ouvrir ? f.enfants.map((c) => arbreBas(c, prof + 1, c2)) : [];
+      u.familles.push({ fid, conj, kids });
+    }
+    u.aEnfantsCaches = !ouvrir && enfantsDe(id).length > 0;
+    return u;
+  }
+  function decaler(u, dx) {
+    u.x += dx;
+    for (const f of u.familles) { if (f.cx != null) f.cx += dx; for (const k of f.kids) decaler(k, dx); }
+  }
+  let curseur = 0;
+  function placerBas(u) {
+    const nConj = u.familles.filter((f) => f.conj).length;
+    const larg = (1 + nConj) * SLOT;
+    const kids = u.familles.flatMap((f) => f.kids);
+    const debut = curseur;
+    if (!kids.length) {
+      u.x = curseur; curseur += larg;
+    } else {
+      kids.forEach(placerBas);
+      const lk = curseur - debut;
+      if (lk < larg) {
+        const dx = (larg - lk) / 2;
+        kids.forEach((k) => decaler(k, dx));
+        curseur = debut + larg;
+        u.x = debut;
+      } else {
+        u.x = debut + (lk - larg) / 2;
+      }
+    }
+    let k = 1;
+    for (const f of u.familles) f.cx = f.conj ? u.x + SLOT * k++ : null;
+  }
+  // Disposition compacte des ascendants : chaque branche est rapprochée de sa voisine
+  // autant que le permettent les générations qu'elles ont en commun.
+  function placerHaut(n) {
+    const ch = [n.pere, n.mere].filter(Boolean);
+    if (!ch.length) { n.x = 0; n.contour = [[0, 0]]; return; }
+    ch.forEach(placerHaut);
+    const tous = ch.concat(n.fantomes || []);
+    for (const f of n.fantomes || []) { f.x = 0; f.contour = [[0, 0]]; }
+    const cumul = ch[0].contour.map((v) => v.slice());
+    for (const k of tous.slice(1)) {
+      let dx = -Infinity;
+      for (let i = 0; i < Math.min(cumul.length, k.contour.length); i++) dx = Math.max(dx, cumul[i][1] - k.contour[i][0] + SLOT);
+      if (k.b) k.x += dx; else decalerHaut(k, dx);
+      k.contour = k.contour.map(([l, r]) => [l + dx, r + dx]);
+      k.contour.forEach((v, i) => { cumul[i] = cumul[i] ? [Math.min(cumul[i][0], v[0]), Math.max(cumul[i][1], v[1])] : v.slice(); });
+    }
+    n.x = (ch[0].x + ch[ch.length - 1].x) / 2;
+    const prof = Math.max(...tous.map((c) => c.contour.length));
+    const c = [[n.x, n.x]];
+    for (let i = 0; i < prof; i++) {
+      const vals = tous.map((k) => k.contour[i]).filter(Boolean);
+      c.push([Math.min(...vals.map((v) => v[0])), Math.max(...vals.map((v) => v[1]))]);
+    }
+    n.contour = c;
+  }
+  function decalerHaut(n, dx) { n.x += dx; if (n.pere) decalerHaut(n.pere, dx); if (n.mere) decalerHaut(n.mere, dx); for (const f of n.fantomes || []) f.x += dx; }
+
+  // ------------------------------------------------------------ dessin
+  const monde = $("#monde");
+  let boites = [];
+  function dessiner(recentrer) {
+    monde.textContent = "";
+    boites = [];
+    const gLiens = el("g", {}, monde), gUnions = el("g", {}, monde), gBoites = el("g", {}, monde);
+    // descendants (la personne au centre est la racine)
+    curseur = 0;
+    const bas = arbreBas(etat.focus, 0, new Set());
+    placerBas(bas);
+    // ascendants
+    curseur = 0;
+    const haut = arbreHaut(etat.focus, 0, new Set());
+    placerHaut(haut);
+    decalerHaut(haut, bas.x - haut.x);
+
+    // ascendants : boîtes et liens
+    (function parcours(n) {
+      const y = -n.prof * ROW;
+      if (n.prof > 0) boite(gBoites, n.id, n.x, y, { haut: n });
+      for (const [par, cle] of [[n.pere, "niveauPere"], [n.mere, "niveauMere"]]) {
+        if (!par) continue;
+        courbe(gLiens, n.x + BW / 2, y, par.x + BW / 2, y - ROW + BH, n.lien[cle], n.id, par.id);
+        parcours(par);
+      }
+      if (n.fantomes.length) dessinerFantomes(gLiens, gBoites, n, y);
+      if (n.pere && n.mere) {
+        const fam = F[n.lien.famille];
+        union(gUnions, n.pere.x + BW, n.mere.x, -(n.prof + 1) * ROW + BH / 2, fam);
+      }
+    })(haut);
+
+    // descendants : boîtes, unions et liens
+    (function parcours(u) {
+      const y = u.prof * ROW;
+      boite(gBoites, u.id, u.x, y, { bas: u, haut: u.prof === 0 ? haut : null });
+      for (const f of u.familles) {
+        if (f.conj) {
+          boite(gBoites, f.conj, f.cx, y, { conjoint: true });
+          const g = Math.min(u.x, f.cx), d = Math.max(u.x, f.cx);
+          union(gUnions, g + BW, d, y + BH / 2, F[f.fid]);
+        }
+        for (const k of f.kids) {
+          const l = (P[k.id].parents || []).find((x) => x.famille === f.fid) || {};
+          const fam = F[f.fid];
+          const parU = fam.mari === u.id ? "niveauPere" : "niveauMere";
+          const parC = parU === "niveauPere" ? "niveauMere" : "niveauPere";
+          courbe(gLiens, k.x + BW / 2, y + ROW, u.x + BW / 2, y + BH, l[parU], k.id, u.id);
+          if (f.conj) courbe(gLiens, k.x + BW / 2 + 6, y + ROW, f.cx + BW / 2, y + BH, l[parC], k.id, f.conj);
+          parcours(k);
+        }
+      }
+    })(bas);
+
+    if (recentrer) centrerSur(bas.x + BW / 2, BH / 2);
+    else appliquerVue();
+  }
+
+  // Boîtes et traits des parents possibles, et l'endroit où ces lignées se rejoindraient
+  function dessinerFantomes(gL, gB, n, y) {
+    const yp = y - ROW;
+    const trait = (x1, y1, x2, y2, cls, titre) => {
+      const my = (y1 + y2) / 2;
+      const p = el("path", { d: `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`, class: "lien fantome-trait " + cls }, gL);
+      el("title", {}, p).textContent = titre;
+    };
+    const parents = [n.pere, n.mere].filter(Boolean);
+    const cherche = (id) => parents.concat(...parents.map((q) => [q.pere, q.mere])).find((q) => q && q.id === id);
+    for (const f of n.fantomes) {
+      const ec = f.cand.statut === "écarté" ? " ecarte" : "";
+      trait(n.x + BW / 2, y, f.x + BW / 2, yp + BH, ec, "Parents possibles (" + f.cand.statut + ") : " + f.cand.nom);
+      const u = f.b.union && cherche(f.b.union);
+      if (u) {
+        const a = u.x + BW * 0.75, b = f.x + BW / 2;
+        const p = el("path", { d: `M${a},${yp} C${a},${yp - 34} ${b},${yp - 34} ${b},${yp}`, class: "lien fantome-trait" + ec }, gL);
+        el("title", {}, p).textContent = "Même père : " + nomAff(u.id);
+      }
+      const v = f.tete && f.cand.fusion && cherche(f.cand.fusion.vers);
+      if (v) trait(f.x + BW / 2, yp, v.x + BW / 2, yp - ROW + BH, "fusion" + ec, f.cand.fusion.texte);
+      const gb = el("g", { class: "boite boite-fantome" + ec, transform: `translate(${f.x},${yp})`, tabindex: "0" }, gB);
+      el("rect", { class: "fond", width: BW, height: BH, rx: 7 }, gb);
+      couper(f.b.nom, 22).forEach((l, i) => { el("text", { class: "nom", x: 12, y: 18 + i * 15 }, gb).textContent = l; });
+      el("text", { class: "ans", x: 12, y: BH - 8 }, gb).textContent = f.b.sous;
+      el("text", { class: "sosa", x: BW - 10, y: 19, "text-anchor": "end" }, gb).textContent = "?";
+      el("title", {}, gb).textContent = f.cand.nom + "\nPour : " + f.cand.pour + "\nContre : " + f.cand.contre;
+      gb.addEventListener("click", (ev) => { ev.stopPropagation(); if (petit.matches) aller(nu(f.de) + "-page"); else choisir(f.de); });
+      gb.addEventListener("keydown", (ev) => { if (ev.key === "Enter") choisir(f.de); });
+      boites.push({ id: null, x: f.x, y: yp });
+    }
+  }
+  function courbe(g, x1, y1, x2, y2, lvl, enfant, parent) {
+    const n = niv(lvl);
+    const my = (y1 + y2) / 2;
+    const p = el("path", {
+      d: `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`,
+      class: "lien" + (NIV[n].plein ? "" : " pointille"), stroke: COUL[n]
+    }, g);
+    const t = el("title", {}, p);
+    t.textContent = `${nomAff(enfant)} → ${nomAff(parent)} : ${NIV[n].libelle}`;
+  }
+  function union(g, x1, x2, y, fam) {
+    if (!fam || !fam.union) return;
+    const n = niv(fam.union.niveau);
+    const p = el("path", { d: `M${x1},${y} L${x2},${y}`, class: "union" + (NIV[n].plein ? "" : " pointille"), stroke: COUL[n] }, g);
+    const t = el("title", {}, p);
+    t.textContent = `Union : ${NIV[n].libelle}${fam.divorce ? " (divorce)" : ""}`;
+  }
+  function couper(txt, max) {
+    const mots = txt.split(/\s+/); const lignes = []; let cur = "";
+    for (const m of mots) {
+      if ((cur + " " + m).trim().length > max && cur) { lignes.push(cur); cur = m; }
+      else cur = (cur + " " + m).trim();
+    }
+    if (cur) lignes.push(cur);
+    if (lignes.length > 2) { lignes.length = 2; lignes[1] = lignes[1].slice(0, max - 1) + "…"; }
+    return lignes;
+  }
+  function boite(g, id, x, y, opts) {
+    const p = P[id];
+    const cls = ["boite"];
+    if (p.sosa && !masque(id)) cls.push("directe");
+    if (p.histoire || p.recit) cls.push("racontee");
+    if (id === etat.choisi) cls.push("choisie");
+    if (id === etat.focus) cls.push("focus");
+    if (p.vivant) cls.push("vivant");
+    const gb = el("g", { class: cls.join(" "), transform: `translate(${x},${y})`, tabindex: "0" }, g);
+    el("rect", { class: "fond", width: BW, height: BH, rx: 7 }, gb);
+    el("rect", { class: "bande-" + (masque(id) ? "U" : (p.sexe || "U")), width: 5, height: BH, rx: 2 }, gb);
+    const lignes = couper(nomAff(id), 22);
+    lignes.forEach((l, i) => { const t = el("text", { class: "nom", x: 12, y: 18 + i * 15 }, gb); t.textContent = l; });
+    const t2 = el("text", { class: "ans", x: 12, y: BH - 8 }, gb);
+    t2.textContent = masque(id) ? "" : ans(p);
+    if (p.sosa && !masque(id)) { const t3 = el("text", { class: "sosa", x: BW - 8, y: BH - 8, "text-anchor": "end" }, gb); t3.textContent = "n° " + p.sosa; }
+    else if (p.vivant && !etat.public) { const t3 = el("text", { class: "privee", x: BW - 8, y: BH - 8, "text-anchor": "end" }, gb); t3.textContent = "vivant"; }
+    const tt = el("title", {}, gb); tt.textContent = nomAff(id) + (masque(id) ? "" : " " + ans(p));
+    gb.addEventListener("click", (ev) => { ev.stopPropagation(); if (LIGNEE) aller(nu(id) + "-page"); else if (id !== etat.focus) centrer(id); else if (petit.matches) aller(nu(id) + "-page"); else choisir(id); });
+    gb.addEventListener("dblclick", (ev) => { ev.stopPropagation(); });
+    gb.addEventListener("keydown", (ev) => { if (ev.key === "Enter") LIGNEE ? aller(nu(id) + "-page") : centrer(id); if (ev.key === " ") { ev.preventDefault(); choisir(id); } });
+    boites.push({ id, x, y });
+    if (p.histoire || p.recit) {        // une histoire plus complète se lit derrière cette personne
+      const m = el("g", { class: "marque-histoire", transform: `translate(${BW - 58},-9)` }, gb);
+      el("rect", { width: 54, height: 17, rx: 8.5 }, m);
+      el("text", { x: 27, y: 12.2, "text-anchor": "middle" }, m).textContent = p.recit ? "histoire" : "actes lus";
+    }
+    // bascules
+    if (opts.haut) {
+      const n = opts.haut;
+      if (n.lien && (n.pere || n.mere)) bascule(gb, BW / 2, -9, "−", () => { etat.bascUp.set(id, false); dessiner(); });
+      else if (n.aParentsCaches) bascule(gb, BW / 2, -9, "+", () => { etat.bascUp.set(id, true); dessiner(); });
+    }
+    if (opts.bas) {
+      const u = opts.bas;
+      const ouvert = u.familles.some((f) => f.kids.length);
+      if (ouvert) bascule(gb, BW / 2, BH + 9, "−", () => { etat.bascDown.set(id, false); dessiner(); });
+      else if (u.aEnfantsCaches) bascule(gb, BW / 2, BH + 9, "+", () => { etat.bascDown.set(id, true); dessiner(); });
+    } else if (opts.conjoint && enfantsDe(id).length && !masque(id)) {
+      // les enfants du conjoint sont montrés sous la personne centrale ; rien à faire
+    }
+  }
+  function bascule(gb, cx, cy, signe, fn) {
+    const g = el("g", { class: "bascule", transform: `translate(${cx},${cy})` }, gb);
+    el("circle", { r: 8 }, g);
+    const t = el("text", { "text-anchor": "middle", y: 4.5 }, g); t.textContent = signe;
+    const tt = el("title", {}, g); tt.textContent = signe === "+" ? "Ouvrir la branche" : "Fermer la branche";
+    g.addEventListener("click", (ev) => { ev.stopPropagation(); fn(); });
+    g.addEventListener("dblclick", (ev) => ev.stopPropagation());
+  }
+
+  // ------------------------------------------------------------ vue (zoom, déplacement)
+  const svg = $("#svg");
+  function appliquerVue() { monde.setAttribute("transform", `translate(${etat.vue.x},${etat.vue.y}) scale(${etat.vue.k})`); }
+  function centrerSur(wx, wy) {
+    const r = svg.getBoundingClientRect();
+    etat.vue.x = r.width / 2 - wx * etat.vue.k;
+    etat.vue.y = r.height * 0.55 - wy * etat.vue.k;
+    appliquerVue();
+  }
+  function ajuster() {
+    if (!boites.length || !svg.clientWidth) return;
+    const xs = boites.map((b) => b.x), ys = boites.map((b) => b.y);
+    const x0 = Math.min(...xs) - 30, x1 = Math.max(...xs) + BW + 30, y0 = Math.min(...ys) - 30, y1 = Math.max(...ys) + BH + 30;
+    const r = svg.getBoundingClientRect();
+    etat.vue.k = Math.max(0.04, Math.min(1.2, Math.min(r.width / (x1 - x0), r.height / (y1 - y0))));
+    etat.vue.x = (r.width - (x1 - x0) * etat.vue.k) / 2 - x0 * etat.vue.k;
+    etat.vue.y = (r.height - (y1 - y0) * etat.vue.k) / 2 - y0 * etat.vue.k;
+    appliquerVue();
+  }
+  function lisible() {
+    if (etat.vue.k >= 0.6) return;
+    const b = boites.find((x) => x.id === etat.focus); if (!b) return;
+    const r = svg.getBoundingClientRect(); etat.vue.k = 0.6;
+    etat.vue.x = r.width / 2 - (b.x + BW / 2) * 0.6; etat.vue.y = r.height * 0.72 - (b.y + BH / 2) * 0.6;
+    appliquerVue();
+  }
+  function zoomer(f, cx, cy) {
+    const r = svg.getBoundingClientRect();
+    if (cx == null) { cx = r.width / 2; cy = r.height / 2; }
+    const k2 = Math.max(0.12, Math.min(3, etat.vue.k * f));
+    etat.vue.x = cx - (cx - etat.vue.x) * (k2 / etat.vue.k);
+    etat.vue.y = cy - (cy - etat.vue.y) * (k2 / etat.vue.k);
+    etat.vue.k = k2; appliquerVue();
+  }
+  svg.addEventListener("wheel", (ev) => {
+    ev.preventDefault();
+    const r = svg.getBoundingClientRect();
+    zoomer(Math.exp(-ev.deltaY * 0.0015), ev.clientX - r.left, ev.clientY - r.top);
+  }, { passive: false });
+  const pointeurs = new Map(); let pinch = null, glisse = false, debut = null;
+  svg.addEventListener("click", (ev) => { if (glisse) { ev.stopPropagation(); glisse = false; } }, true); // on a glissé, pas touché une personne
+  svg.addEventListener("pointerdown", (ev) => {
+    if (!pointeurs.size) { glisse = false; debut = { x: ev.clientX, y: ev.clientY }; }
+    pointeurs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    svg.classList.add("glisse");
+  });
+  svg.addEventListener("pointermove", (ev) => {
+    if (!pointeurs.has(ev.pointerId)) return;
+    if (!glisse && pointeurs.size < 2 && Math.hypot(ev.clientX - debut.x, ev.clientY - debut.y) < 7) return;
+    if (!glisse) { glisse = true; for (const n of pointeurs.keys()) svg.setPointerCapture(n); }
+    const prev = pointeurs.get(ev.pointerId);
+    pointeurs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pointeurs.size === 2) {
+      const [a, b] = [...pointeurs.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const r = svg.getBoundingClientRect();
+      if (pinch) zoomer(d / pinch, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+      pinch = d;
+    } else {
+      etat.vue.x += ev.clientX - prev.x; etat.vue.y += ev.clientY - prev.y; appliquerVue();
+    }
+  });
+  function finPointeur(ev) { pointeurs.delete(ev.pointerId); if (pointeurs.size < 2) pinch = null; if (!pointeurs.size) svg.classList.remove("glisse"); }
+  svg.addEventListener("pointerup", finPointeur);
+  svg.addEventListener("pointercancel", finPointeur);
+  $("#z-plus").onclick = () => zoomer(1.25);
+  $("#z-moins").onclick = () => zoomer(0.8);
+  $("#z-ajuster").onclick = ajuster;
+
+  // ------------------------------------------------------------ navigation
+  // Une adresse par écran : #G08 (l'arbre autour de lui), #G08-page (sa page), #R188-acte (un acte).
+  // Grand écran : arbre et page côte à côte. Téléphone, même couché : un seul à la fois.
+  const petit = matchMedia("(max-width: 860px), (max-height: 500px)");
+  const nu = (id) => id.replace(/@/g, "");
+  const pile = []; let route = null, place = null;
+  function centrer(id) { aller(nu(id)); }
+  function aller(r, parAdresse) {
+    if (r === route) return;
+    if (route) pile.push({ r: route, y: $("#fiche").scrollTop });
+    if (!parAdresse) try { location.hash = r; } catch (e) { /* sans importance */ }
+    poser(r, 0);
+  }
+  function retour(parAdresse) {
+    const e = pile.pop() || { r: nu(etat.focus), y: 0 };
+    if (!parAdresse) try { history.replaceState(null, "", "#" + e.r); } catch (x) { /* fichier local */ }
+    poser(e.r, e.y);
+  }
+  function poser(r, y) {
+    const m = r.match(/^(.*?)(-page|-acte)?$/), acte = m[2] === "-acte" && S[m[1]] && S[m[1]].lecture;
+    let id = "@" + m[1] + "@"; if (acte) id = etat.focus; else if (!Object.hasOwn(P, id)) id = RACINE;
+    route = r; document.body.dataset.ecran = m[2] ? "page" : "arbre";
+    $("#nav-page").classList.toggle("utile", !!pile.length || !!acte);
+    $("#nav-titre").textContent = acte ? "Acte" : P[id].nom;
+    etat.choisi = id; etat.focus = LIGNEE ? RACINE : id;
+    if (svg.clientWidth && (LIGNEE || place !== id)) placer(id);
+    if (acte) { dejaVues = new Set(); $("#fiche").replaceChildren(charger(S[m[1]].lecture, y)); }
+    else if (petit.matches && !m[2]) { $("#fiche").textContent = ""; carte(id); }
+    else fiche(id, y);
+    $("#fiche").scrollTop = y;
+  }
+  function placer(id) {               // sur téléphone : deux générations au-dessus, une en dessous, à une taille lisible
+    place = id; etat.bascUp.clear(); etat.bascDown.clear();
+    etat.genUp = petit.matches && !LIGNEE ? 2 : 99; etat.genDown = petit.matches ? 1 : 99;
+    $("#gen-up").value = String(etat.genUp); $("#gen-down").value = String(etat.genDown);
+    dessiner(true); ajuster(); if (petit.matches && !LIGNEE) lisible();
+  }
+  function carte(id) {                // téléphone : la personne choisie, sous l'arbre
+    const p = P[id];
+    if (LIGNEE) { $("#carte").replaceChildren(h("div", {}, h("span", {}, "Touchez un nom pour ouvrir sa page."))); return; }
+    $("#carte").replaceChildren(h("div", {}, h("strong", {}, p.nom), h("span", {}, ans(p))),
+      h("button", { onclick: () => aller(nu(id) + "-page") }, "Sa page"));
+  }
+  $("#btn-retour").onclick = () => retour();
+  $("#btn-arbre").onclick = () => aller(LIGNEE ? "arbre" : nu(etat.focus));
+  addEventListener("hashchange", () => {
+    const r = decodeURIComponent(location.hash.slice(1)); if (!r || r === route) return;
+    const o = $("#fiche .lecture"), v = [$("#visio"), o && o.shadowRoot && o.shadowRoot.querySelector("#v")].find((x) => x && x.open);
+    if (v) { v.close(); location.hash = route; return; }   // « retour » du téléphone : ferme d'abord l'image agrandie
+    if (pile.length && pile[pile.length - 1].r === r) retour(true); else aller(r, true);
+  });
+  petit.addEventListener("change", () => { place = null; poser(route, $("#fiche").scrollTop); });
+
+  function choisir(id, sansDessin) {
+    etat.choisi = id;
+    fiche(id);
+    if (!sansDessin) dessiner();
+  }
+
+  // ------------------------------------------------------------ fiche
+  const TYPES = { BIRT: "Naissance", DEAT: "Décès", BURI: "Inhumation", OCCU: "Profession", RESI: "Résidence", MARR: "Mariage" };
+  function lienPersonne(id) {
+    if (!id || !P[id]) return h("span", {}, "inconnu");
+    const a = h("a", { class: "personne", href: "#", title: "Afficher l'arbre de cette personne" }, nomAff(id));
+    a.addEventListener("click", (ev) => { ev.preventDefault(); aller(nu(id) + "-page"); });
+    
+    const x = masque(id) ? "" : ans(P[id]);
+    return h("span", {}, a, x ? " (" + x + ")" : "");
+  }
+  const PROUVE = { acte: 1, officiel: 1, document: 1 };
+  const SITES = [["familysearch.org", "FamilySearch"], ["anom", "ANOM"], ["vaucluse", "Archives de Vaucluse"], ["ladrome", "Archives de la Drôme"], ["gallica", "Gallica"], ["cher", "Archives du Cher"], ["orleans", "Archives d'Orléans"], ["icrc", "le site de la Croix-Rouge (CICR)"], ["cimetierejuif", "le site du cimetière juif de Casablanca"]];
+  function nomSite(u) { const hote = u.split("/")[2] || ""; const s = SITES.find((x) => hote.includes(x[0])); return s ? s[1] : hote.replace(/^www\./, ""); }
+  let dejaVues = new Set(); // images déjà montrées dans la fiche ouverte
+  // Version en ligne (scripts/public.py) : f.img = image servie avec la page, lue dans la visionneuse.
+  function lire(f, titre, txt, url) {
+    const v = $("#visio"), im = h("img", { src: f.img, alt: titre }), cadre = h("div", { class: "cadre" }, im);
+    let z = 1;
+    const zoom = (n) => { const c = cadre, fx = (c.scrollLeft + c.clientWidth / 2) / c.scrollWidth, fy = (c.scrollTop + c.clientHeight / 2) / c.scrollHeight; z = Math.max(1, Math.min(6, n)); im.style.width = z * 100 + "%"; c.scrollLeft = fx * c.scrollWidth - c.clientWidth / 2; c.scrollTop = fy * c.scrollHeight - c.clientHeight / 2; };
+    im.addEventListener("error", () => im.replaceWith(h("p", { class: "note" }, "L'image n'a pas pu être chargée.")));
+    v.replaceChildren(h("div", { class: "outils" }, h("button", { class: "retour", onclick: () => v.close() }, "← Retour"), h("button", { onclick: () => zoom(z / 1.6), "aria-label": "Réduire" }, "−"), h("button", { onclick: () => zoom(z * 1.6), "aria-label": "Agrandir" }, "+")),
+      cadre, h("div", { class: "legende-image" }, h("strong", {}, titre), f.credit ? h("div", { class: "note" }, f.credit) : null, url ? h("div", {}, ext(url, "Voir l'original en ligne (" + nomSite(url) + ")")) : null, texte(txt)));
+    v.showModal();
+  }
+  function boutonImage(f, contenu, titre, txt, url, cl) { return h("button", { class: "voir " + (cl || ""), onclick: () => LU[f.img] ? aller(LU[f.img] + "-acte") : lire(f, titre, txt, url) }, contenu); }
+  function ext(url, txt, cl) { return h("a", { class: cl || "", href: url, target: "_blank", rel: "noopener noreferrer" }, txt); }
+  // Histoires et actes lus mot à mot (version en ligne) : textes chargés à la demande, affichés à la place de la fiche.
+  const LU = {}; for (const s in S) if (S[s].lecture) for (const f of S[s].fichiers) if (f.img) LU[f.img] = s;
+  const textes = new Map(); let arreter = null;
+  function monter(hote, d) {
+    const o = hote.shadowRoot || hote.attachShadow({ mode: "open" });
+    o.replaceChildren($("#lecteur").content.cloneNode(true)); o.querySelector("main").innerHTML = d.corps;
+    if (arreter) arreter();
+    arreter = lecteur(o, d.docs, (id, arbre) => P[id] && aller(arbre && LIGNEE ? "arbre" : nu(id) + (arbre ? "" : "-page")));
+  }
+  function charger(u, y) {
+    const hote = h("div", { class: "lecture" }, h("p", { class: "attente" }, "Chargement…"));
+    const finir = (d) => { monter(hote, d); if (y) $("#fiche").scrollTop = y; };
+    if (textes.has(u)) finir(textes.get(u));
+    else fetch(u).then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); })
+      .then((d) => { textes.set(u, d); if (hote.isConnected) finir(d); })
+      .catch(() => hote.replaceChildren(h("p", { class: "attente" }, "Ce texte n'a pas pu être chargé. "), h("button", { onclick: () => hote.replaceWith(charger(u, y)) }, "Réessayer")));
+    return hote;
+  }
+  // Une preuve : titre de l'acte, liens vers l'original et vers notre copie, vignette.
+  function preuve(s) {
+    const src = S[s];
+    const images = src.montrer ? src.fichiers.filter((f) => /\.(jpe?g|png|webp)$/i.test(f.fichier)) : [];
+    const autres = src.montrer ? src.fichiers.filter((f) => !images.includes(f)) : [];
+    const liens = [];
+    if (src.lecture) liens.push(h("button", { class: "lire-acte", onclick: () => aller(s + "-acte") }, "Lire l'acte surligné"));
+    if (src.url) liens.push(ext(src.url, "original en ligne (" + nomSite(src.url) + ")"));
+    if (!src.lecture) images.forEach((f, i) => liens.push(f.img ? boutonImage(f, images.length > 1 ? "lire l'image " + (i + 1) : "lire l'image", src.titre, src.texte, src.url) : ext(f.url, images.length > 1 ? "image " + (i + 1) : "image")));
+    autres.forEach((f) => liens.push(ext(f.url, f.album ? "document (page " + f.album + " de l'album)" : "document")));
+    (src.transcription || []).forEach((f) => liens.push(ext(f.url, "notre transcription")));
+    let vig = null;
+    if (images.length && !dejaVues.has(s)) {
+      dejaVues.add(s);
+      const img = h("img", { loading: "lazy", referrerpolicy: "no-referrer", alt: src.titre, src: images[0].img || "https://drive.google.com/thumbnail?id=" + encodeURIComponent(images[0].driveId) + "&sz=w400" });
+      vig = images[0].img ? boutonImage(images[0], "", src.titre, src.texte, src.url, "acte-img") : ext(images[0].url, "", "acte-img"); vig.append(img);
+      img.addEventListener("error", () => vig.remove());
+    }
+    return h("div", { class: "preuve" }, vig, h("div", {}, h("span", { class: "titre-acte" }, src.titre),
+      liens.length ? h("div", { class: "liens-acte" }, liens.map((l, i) => h("span", {}, i && !(src.lecture && i === 1) ? " · " : "", l))) : null, src.lecture ? null : texte(src.texte)));
+  }
+  // Aide à la lecture : transcription ou description, jamais une source.
+  function texte(t) { return t ? h("details", {}, h("summary", {}, "Aide à la lecture (notre transcription)"), h("pre", {}, t)) : null; }
+  function sourcesListe(ids) {
+    const l = (ids || []).filter((s) => S[s]);
+    if (!l.length) return null;
+    const forts = l.filter((s) => PROUVE[S[s].niveau]), autres = l.filter((s) => !PROUVE[S[s].niveau]);
+    return h("div", { class: "srcs" }, forts.map(preuve),
+      autres.length ? h("div", {}, forts.length ? "Aussi : " : "Sources : ", autres.map((s, i) => {
+        const src = S[s], u = src.url || (src.montrer && src.fichiers[0] && src.fichiers[0].url);
+        return h("span", {}, i ? " ; " : "", u ? h("a", { href: u, title: src.titre, target: "_blank", rel: "noopener noreferrer" }, src.abbr) : h("abbr", { title: src.titre }, src.abbr));
+      })) : null);
+  }
+  function lienDoc(it) {
+    if (it.img) return boutonImage(it, it.titre, it.titre, it.texte, it.url);
+    const a = h("a", { href: it.url, target: "_blank", rel: "noopener noreferrer" }, it.titre);
+    return a;
+  }
+  function section(titre, ...contenu) {
+    const c = contenu.flat().filter(Boolean);
+    if (!c.length) return null;
+    return [h("h3", {}, titre), ...c];
+  }
+  function fiche(id, y) {
+    const p = P[id];
+    const box0 = $("#fiche"); let cible = box0;
+    const box = { append: (...xs) => cible.append(...xs.flat().filter((x) => x != null && x !== false)), set textContent(v) { box0.textContent = v; } };
+    box.textContent = "";
+    dejaVues = new Set();
+    if (masque(id)) {
+      box.append(h("h2", {}, "Personne vivante"), h("p", { class: "sous" }, "Masquée dans l'aperçu public."));
+      return;
+    }
+    const pastilles = h("div", { class: "pastilles" },
+      p.sosa ? h("span", { class: "pastille sosa", title: "Numéro dans la lignée de Pascal (Pascal = 1, père = 2, mère = 3…)" }, "Ancêtre n° " + p.sosa) : null,
+      p.vivant ? h("span", { class: "pastille vivant", title: "À masquer dans une version publiée" }, "Vivant ou peut-être vivant : privé") : null,
+      p.origine ? h("span", { class: "pastille" }, p.origine) : null
+    );
+    const btn = h("button", { class: "centrer", onclick: () => centrer(id) }, "Afficher l'arbre de cette personne");
+    if (p.histoire) {                 // sa page est son histoire ; dates, preuves et documents suivent, repliés
+      const d = h("div", { class: "dedans" });
+      box0.append(charger(p.histoire, y), h("details", { class: "dossier" }, h("summary", {}, "Dates, preuves et documents"), d));
+      cible = d; box.append(pastilles, btn);
+    } else
+    box.append(h("h2", {}, p.nom), p.autresNoms.length ? h("p", { class: "sous" }, p.autresNoms.join(" · ")) : null, p.vie ? h("p", { class: "vie" }, p.vie) : null, pastilles, btn);
+
+    if (p.recit) box.append(ext(p.recit, "Lire son histoire sur le site familial", "histoire"));
+    // faits
+    const faits = p.faits.slice().sort((a, b) => ["BIRT", "OCCU", "RESI", "DEAT", "BURI"].indexOf(a.type) - ["BIRT", "OCCU", "RESI", "DEAT", "BURI"].indexOf(b.type));
+    box.append(...(section("Faits", faits.map((f) => h("div", { class: "fait" },
+      h("span", { class: "quoi" }, TYPES[f.type] || f.type), " ",
+      badge(f.niveau), h("br"),
+      [f.valeur, dateFr(f.date), f.lieu].filter(Boolean).join(" · ") || "(sans date ni lieu)",
+      f.note ? h("div", { class: "note" }, f.note) : null,
+      sourcesListe(f.sources)
+    ))) || []));
+
+    // parents
+    const parts = [];
+    (p.parents || []).forEach((l) => {
+      const bloc = h("div", { class: "lien-par" },
+        !l.principale ? h("div", { class: "note" }, "Autre filiation donnée par un arbre :") : null,
+        l.pere ? h("div", {}, "Père : ", lienPersonne(l.pere), " ", badge(l.niveauPere)) : null,
+        l.mere ? h("div", {}, "Mère : ", lienPersonne(l.mere), " ", badge(l.niveauMere)) : null,
+        l.note ? h("div", { class: "note" }, l.note) : null,
+        sourcesListe(l.sources));
+      parts.push(bloc);
+    });
+    if (!parts.length) parts.push(h("p", { class: "note" }, p.horsArbre ? "Ses parents ne sont pas dans ce petit arbre." : "Aucun parent connu dans l'arbre."));
+    box.append(...section("Parents", parts));
+
+    // unions et enfants
+    const un = p.fams.map((fid) => {
+      const f = F[fid];
+      const conj = f.mari === id ? f.femme : f.mari;
+      const m = f.mariage;
+      return h("div", { class: "lien-par" },
+        h("div", {}, conj ? ["Avec ", lienPersonne(conj), " "] : "Autre parent inconnu ", f.union ? badge(f.union.niveau) : null, f.divorce ? " (divorcés)" : ""),
+        m ? h("div", { class: "note" }, "Mariage : " + ([dateFr(m.date), m.lieu].filter(Boolean).join(", ") || "date inconnue"), " ", badge(m.niveau)) : null,
+        m ? sourcesListe(m.sources) : null,
+        f.union && f.union.note ? h("div", { class: "note" }, f.union.note) : null,
+        f.union ? sourcesListe(f.union.sources.filter((s) => !m || !(m.sources || []).includes(s))) : null,
+        f.enfants.length ? h("ul", {}, f.enfants.map((c) => {
+          const l = (P[c].parents || []).find((x) => x.famille === fid) || {};
+          const lv = f.mari === id ? l.niveauPere : l.niveauMere;
+          return h("li", {}, lienPersonne(c), " ", badge(lv));
+        })) : null);
+    });
+    box.append(...(section("Unions et enfants", un) || []));
+
+    // frères et sœurs
+    const lp = lienPrincipal(id);
+    if (lp) {
+      const fr = F[lp.famille].enfants.filter((c) => c !== id);
+      if (fr.length) box.append(...section("Frères et sœurs", h("ul", {}, fr.map((c) => h("li", {}, lienPersonne(c))))));
+    }
+
+    // photos
+    const ph = p.photos.filter((x) => !x.geni);
+    const geni = p.photos.filter((x) => x.geni);
+    if (ph.length || geni.length) {
+      box.append(...section("Photos",
+        ph.length ? h("div", { class: "vignettes" }, ph.map((x) => {
+          const a = x.img ? boutonImage(x, "", x.titre, "", "", "vignette") : h("a", { class: "vignette", href: x.url, target: "_blank", rel: "noopener noreferrer", title: x.fichier });
+          const img = h("img", { loading: "lazy", referrerpolicy: "no-referrer", alt: x.titre, src: x.img || "https://drive.google.com/thumbnail?id=" + encodeURIComponent(x.driveId) + "&sz=w240" });
+          img.addEventListener("error", () => { img.replaceWith(h("span", { class: "sans-image" }, "Ouvrir dans Drive")); });
+          a.append(img, h("span", {}, (x.piste ? "Piste : " : "") + x.titre));
+          return a;
+        })) : null,
+        geni.length ? h("ul", {}, geni.map((x) => h("li", {}, h("a", { href: x.url, target: "_blank", rel: "noopener noreferrer" }, x.titre), h("span", { class: "note" }, " — " + x.note)))) : null
+      ));
+    }
+    // documents
+    if (p.documents.length) {
+      box.append(...section("Documents", h("ul", {}, p.documents.map((x) => h("li", {}, x.piste ? "Piste : " : "", lienDoc(x), texte(x.texte))))));
+    }
+    // branches fantômes
+    if (p.candidats) {
+      const c = p.candidats;
+      box.append(...section("Branches fantômes", h("p", {}, h("b", {}, c.question)),
+        ...c.candidats.map((x) => h("div", { class: "fantome" + (x.statut === "écarté" ? " ecarte" : "") },
+          h("b", {}, x.nom), " (" + x.statut + (x.dessine ? ", dessiné dans l'arbre" : "") + ")",
+          h("div", {}, "Pour : " + x.pour), h("div", {}, "Contre : " + x.contre))),
+        c.fusion ? h("p", {}, "Où ces branches se rejoignent : " + c.fusion) : null,
+        h("p", {}, "Ce qui trancherait : " + c.trancherait)));
+    }
+    // pistes
+    if (p.pistes.length) box.append(...section("Pistes à recouper", p.pistes.map((x) => h("div", { class: "piste" }, x.texte, " ", sourcesListe(x.sources)))));
+    // notes
+    if (p.notes.length) {
+      box.append(...section("Notes", p.notes.map((n) => h("details", {}, h("summary", {}, n.slice(0, 90) + (n.length > 90 ? "…" : "")), h("pre", {}, n)))));
+    }
+    // sources
+    if (p.sources.length) {
+      box.append(...section("Toutes les sources", h("ul", {}, p.sources.map((s) => {
+        const src = S[s]; if (!src) return null;
+        return h("li", {}, badge(src.niveau), " ", h("strong", {}, src.abbr), " : ", src.titre,
+          src.url ? [" ", h("a", { href: src.url, target: "_blank", rel: "noopener noreferrer" }, "page en ligne")] : null,
+          src.fichiers.length && !src.fichiers[0].img ? h("ul", {}, src.fichiers.map((f) => h("li", {}, lienDoc(f)))) : null);
+      }))));
+    }
+  }
+
+  // ------------------------------------------------------------ recherche
+  const index = Object.values(P).map((p) => ({ id: p.id, cle: sansAccent([p.nom].concat(p.autresNoms).join(" ")) }));
+  const q = $("#q"), sug = $("#suggestions");
+  let choixSug = -1, resultats = [];
+  function chercher() {
+    const t = sansAccent(q.value.trim());
+    if (t.length < 2) { sug.hidden = true; return; }
+    const mots = t.split(/\s+/);
+    resultats = index.filter((e) => mots.every((m) => e.cle.includes(m)) && !masque(e.id))
+      .sort((a, b) => (P[b.id].sosa ? 1 : 0) - (P[a.id].sosa ? 1 : 0) || P[a.id].nom.localeCompare(P[b.id].nom))
+      .slice(0, 30);
+    sug.textContent = ""; choixSug = -1;
+    resultats.forEach((r, i) => {
+      const p = P[r.id];
+      const li = h("li", { role: "option" }, h("span", {}, p.nom), h("span", { class: "ans" }, [ans(p), p.sosa ? "n° " + p.sosa : ""].filter(Boolean).join(" · ")));
+      li.addEventListener("mousedown", (ev) => { ev.preventDefault(); prendre(i); });
+      sug.append(li);
+    });
+    sug.hidden = !resultats.length;
+  }
+  function prendre(i) { const r = resultats[i]; if (!r) return; sug.hidden = true; q.value = petit.matches ? "" : P[r.id].nom; q.blur(); aller(nu(r.id) + "-page"); }
+  q.addEventListener("input", chercher);
+  q.addEventListener("keydown", (ev) => {
+    const lis = [...sug.children];
+    if (ev.key === "ArrowDown") { choixSug = Math.min(lis.length - 1, choixSug + 1); ev.preventDefault(); }
+    else if (ev.key === "ArrowUp") { choixSug = Math.max(0, choixSug - 1); ev.preventDefault(); }
+    else if (ev.key === "Enter") { prendre(choixSug >= 0 ? choixSug : 0); return; }
+    else if (ev.key === "Escape") { sug.hidden = true; return; }
+    lis.forEach((li, i) => li.setAttribute("aria-selected", i === choixSug));
+  });
+  q.addEventListener("blur", () => setTimeout(() => (sug.hidden = true), 150));
+
+  // ------------------------------------------------------------ légende et contrôles
+  function legende() {
+    const L = $("#legende"); L.textContent = "";
+    L.append(h("h3", {}, "Niveau de preuve des liens"));
+    for (const k of Object.keys(NIV).sort((a, b) => NIV[b].rang - NIV[a].rang)) {
+      const s = document.createElementNS(SVGNS, "svg"); s.setAttribute("width", "56"); s.setAttribute("height", "12");
+      el("path", { d: "M2,6 L54,6", class: "lien" + (NIV[k].plein ? "" : " pointille"), stroke: COUL[k] }, s);
+      L.append(h("div", { class: "ligne" }, s, h("div", {}, h("strong", {}, NIV[k].libelle), h("small", {}, NIV[k].detail))));
+    }
+    L.append(h("p", {}, h("small", {}, "Étiquette « actes lus » : les actes de cette personne sont surlignés, transcrits et traduits. Étiquette « histoire » : sa vie est racontée sur le site familial. Trait plein : lien prouvé par un document. Pointillé : pas encore prouvé.")));
+  }
+  legende();
+  $("#btn-legende").onclick = (ev) => { const L = $("#legende"); L.hidden = !L.hidden; ev.currentTarget.setAttribute("aria-expanded", !L.hidden); };
+  $("#btn-k").onclick = () => centrer(RACINE);
+  $("#btn-p").onclick = () => centrer(D.meta.racine2);
+  function toutOuvrir(ouvrir) {
+    etat.genUp = ouvrir ? 99 : 2; etat.genDown = ouvrir ? 99 : 1;
+    $("#gen-up").value = String(etat.genUp); $("#gen-down").value = String(etat.genDown);
+    etat.bascUp.clear(); etat.bascDown.clear();
+    dessiner(); ajuster();
+  }
+  $("#btn-ouvrir").onclick = () => toutOuvrir(true);
+  $("#btn-fermer").onclick = () => toutOuvrir(false);
+  $("#gen-up").onchange = (ev) => { etat.genUp = +ev.target.value; etat.bascUp.clear(); dessiner(); ajuster(); };
+  $("#gen-down").onchange = (ev) => { etat.genDown = +ev.target.value; etat.bascDown.clear(); dessiner(); ajuster(); };
+  svg.addEventListener("click", () => {});
+
+  // ------------------------------------------------------------ démarrage
+  let largeur = innerWidth;
+  window.addEventListener("resize", () => { appliquerVue(); if (innerWidth !== largeur) { largeur = innerWidth; ajuster(); if (petit.matches && !LIGNEE) lisible(); } });
+  $("#btn-options").onclick = (ev) => { const o = $("#barre").classList.toggle("ouverte"); ev.currentTarget.setAttribute("aria-expanded", o); };
+  poser(decodeURIComponent(location.hash.replace(/^#(p=)?/, "")) || D.meta.accueil || nu(RACINE), 0);
+  try { history.replaceState(null, "", "#" + route); } catch (e) { /* fichier local */ }   // le bouton Précédent du téléphone revient ainsi à la première page
+  window.__arbre = { etat, P, F, centrer, choisir, dessiner, boites: () => boites };
+})();
+
+</script>
+</body>
+</html>
