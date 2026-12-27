@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude Poyol, Le Crestet, 1552-1602</title><meta name="description" content="Un noble de village au temps des guerres de Religion, ses ancêtres depuis 1424 et ses descendants jusqu&#x27;à Dominique, avec les documents d&#x27;époque."><meta property="og:type" content="article"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://famille.karsenti.fr/poyol/"><meta property="og:title" content="Claude Poyol, Le Crestet, 1552-1602"><meta property="og:description" content="Un noble de village au temps des guerres de Religion, ses ancêtres depuis 1424 et ses descendants jusqu&#x27;à Dominique, avec les documents d&#x27;époque."><meta property="og:image" content="https://famille.karsenti.fr/poyol/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Acte de baptême de Mathieu Poyol, petit-fils de Claude, Le Crestet, 20 septembre 1632"><style>.controles>:not(#btn-legende),.bascule,#btn-options,#barre .recherche,#z-plus,#z-moins{display:none!important}#barre .titre{display:flex!important;flex:1}#barre .titre a{font-size:14px;color:var(--accent)}#barre{gap:8px 14px}</style>
+<style>
+:root {
+  --fond: #f6f4ef;
+  --papier: #ffffff;
+  --encre: #22262b;
+  --gris: #6b7078;
+  --trait: #d9d5cc;
+  --accent: #2459a8;
+  --ligne-directe: #b8860b;
+  --homme: #5b7fb8;
+  --femme: #b8608a;
+  --inconnu: #9a9a9a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--encre); background: var(--fond); }
+body { display: flex; flex-direction: column; }
+button, select, input { font: inherit; }
+button { cursor: pointer; border: 1px solid var(--trait); background: var(--papier); border-radius: 6px; padding: 4px 10px; }
+button:hover { border-color: var(--accent); }
+
+#barre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 8px 14px; background: var(--papier); border-bottom: 1px solid var(--trait); }
+.titre { display: flex; align-items: baseline; gap: 10px; }
+.prive { font-size: 12px; color: #8a3b12; background: #fbeee3; border-radius: 10px; padding: 2px 8px; }
+.recherche { position: relative; flex: 1 1 240px; max-width: 360px; }
+#q { width: 100%; padding: 6px 10px; border: 1px solid var(--trait); border-radius: 6px; }
+#suggestions { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 0; list-style: none; background: var(--papier); border: 1px solid var(--trait); border-radius: 6px; max-height: 60vh; overflow: auto; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+#suggestions li { padding: 6px 10px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+#suggestions li[aria-selected="true"], #suggestions li:hover { background: #eef3fb; }
+#suggestions .ans { color: var(--gris); font-size: 12px; white-space: nowrap; }
+.controles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px; }
+.controles label { display: flex; align-items: center; gap: 6px; }
+
+main { flex: 1; display: flex; min-height: 0; }
+#vue { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+#svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; user-select: none; }
+#svg.glisse { cursor: grabbing; }
+.zoom { position: absolute; left: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+.zoom button { width: 34px; height: 34px; padding: 0; font-size: 18px; }
+#aide { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: var(--gris); background: rgba(255,255,255,.85); padding: 4px 8px; border-radius: 6px; max-width: 60%; }
+#legende { position: absolute; top: 10px; left: 12px; background: var(--papier); border: 1px solid var(--trait); border-radius: 8px; padding: 10px 12px; font-size: 13px; box-shadow: 0 6px 18px rgba(0,0,0,.08); max-width: 420px; }
+#legende h3 { margin: 0 0 6px; font-size: 14px; }
+#legende .ligne { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 8px; margin: 4px 0; }
+#legende small { color: var(--gris); display: block; }
+
+/* Boîtes */
+.boite rect.fond { fill: var(--papier); stroke: var(--trait); stroke-width: 1; }
+.boite.directe rect.fond { stroke: var(--ligne-directe); stroke-width: 1.6; }
+.boite.choisie rect.fond { stroke: var(--accent); stroke-width: 3; }
+.boite.focus rect.fond { fill: #fffbea; }
+.boite.vivant rect.fond { fill: #fbfaf7; }
+.boite .bande-M { fill: var(--homme); }
+.boite .bande-F { fill: var(--femme); }
+.boite .bande-U { fill: var(--inconnu); }
+.boite text { font-size: 12.5px; fill: var(--encre); pointer-events: none; }
+.boite text.nom { font-weight: 600; }
+.boite text.ans { fill: var(--gris); font-size: 11.5px; }
+.boite text.sosa { fill: var(--ligne-directe); font-size: 10.5px; font-weight: 600; }
+.boite text.privee { fill: #8a3b12; font-size: 10.5px; }
+.boite { cursor: pointer; }
+.bascule { cursor: pointer; }
+.bascule circle { fill: var(--papier); stroke: var(--gris); }
+.bascule text { font-size: 13px; font-weight: 700; fill: var(--gris); pointer-events: none; }
+.bascule:hover circle { stroke: var(--accent); }
+.lien { fill: none; }
+.union { fill: none; }
+.boite.sans-document rect.fond { fill: #f1f1ef; stroke: #9a9a9a; stroke-dasharray: 4 3; }
+.boite.sans-document.directe rect.fond { stroke: var(--ligne-directe); }
+.boite text.date-arbre { font-style: italic; }
+#btn-cle { display: none; }
+
+/* Fiche */
+#panneau { width: 440px; max-width: 45vw; display: flex; flex-direction: column; background: var(--papier); border-left: 1px solid var(--trait); }
+#nav-page { display: none; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--trait); }
+#nav-page.utile { display: flex; }
+#nav-titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-weight: 600; }
+#btn-arbre, #carte { display: none; }
+#fiche { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px 40px; font-size: 14px; line-height: 1.45; }
+#fiche .vide { color: var(--gris); }
+#fiche h2 { margin: 0 0 4px; font-size: 20px; }
+#fiche h3 { margin: 18px 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--gris); }
+#fiche .sous { color: var(--gris); margin: 0 0 8px; }
+#fiche .pastilles { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.pastille { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 10px; background: #eee; color: #333; white-space: nowrap; }
+.pastille.vivant { background: #fbeee3; color: #8a3b12; }
+.pastille.sosa { background: #f7eed2; color: #7a5a00; }
+.niv { display: inline-block; font-size: 11px; padding: 0 7px; border-radius: 9px; color: #fff; white-space: nowrap; vertical-align: 1px; }
+#fiche ul { margin: 4px 0; padding-left: 18px; }
+#fiche li { margin: 3px 0; }
+#fiche .fait { margin: 6px 0; }
+#fiche .fait .quoi { font-weight: 600; }
+#fiche .note { color: #444; font-size: 13px; }
+#fiche .srcs { font-size: 12.5px; color: var(--gris); }
+#fiche a { color: var(--accent); }
+#fiche a.personne { cursor: pointer; text-decoration: none; border-bottom: 1px dotted var(--accent); }
+#fiche .lien-par { margin: 6px 0; }
+#fiche .piste { background: #fff7e6; border-left: 3px solid #e0a000; padding: 6px 8px; margin: 6px 0; font-size: 13px; }
+#fiche .vignettes { display: flex; flex-wrap: wrap; gap: 8px; }
+#fiche .vignette { width: 118px; font-size: 11.5px; color: var(--gris); text-decoration: none; }
+#fiche .vignette img { width: 118px; height: 90px; object-fit: cover; border-radius: 4px; background: #eee; display: block; }
+#fiche .vignette .sans-image { width: 118px; height: 90px; border-radius: 4px; background: #eee; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px; }
+#fiche details { margin-top: 8px; }
+#fiche summary { cursor: pointer; color: var(--accent); }
+#fiche .centrer { margin: 6px 0 4px; }
+#fiche pre { white-space: pre-wrap; font: inherit; font-size: 13px; color: #444; margin: 4px 0; }
+
+#fiche .preuve { display: flex; gap: 8px; align-items: flex-start; margin: 5px 0; padding: 5px 7px; border-left: 3px solid #5a8a5a; background: rgba(90,138,90,.07); }
+#fiche .preuve .titre-acte { color: inherit; }
+#fiche .preuve > div { min-width: 0; }
+#fiche .preuve, #fiche .note { overflow-wrap: anywhere; }
+#fiche .acte-img img { width: 84px; height: 64px; object-fit: cover; object-position: top; border-radius: 3px; display: block; border: 1px solid rgba(0,0,0,.2); }
+#fiche .fantome { background: #f6effa; border-left: 3px dashed #7b3fa0; padding: 6px 8px; margin: 6px 0; font-size: 13px; }
+#fiche .fantome.ecarte { opacity: .6; }
+#monde .fantome-trait { stroke: #7b3fa0; stroke-width: 2; stroke-dasharray: 5 4; opacity: .85; fill: none; }
+#monde .fantome-trait.fusion { stroke-dasharray: 2 6; }
+#monde .boite-fantome { opacity: 1; }
+#monde .boite-fantome .fond { fill: #f1e6f8; stroke: #7b3fa0; stroke-width: 1.5; stroke-dasharray: 5 4; }
+#monde .boite-fantome .nom, #monde .boite-fantome .sosa { fill: #4d2468; }
+#monde .fantome-trait.ecarte, #monde .boite-fantome.ecarte { opacity: .3; }
+
+/* Visionneuse (version en ligne) */
+.voir { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; text-align: left; }
+#fiche .histoire { display: block; width: fit-content; margin: 8px 0; padding: 10px 14px; background: var(--accent); color: #fff; border-radius: 6px; text-decoration: none; }
+#fiche .vie { font: 17px/1.5 Georgia, serif; margin: 8px 0 10px; }
+.boite.racontee rect.fond { stroke: #b7791f; stroke-width: 2.4; }
+.boite.racontee.choisie rect.fond { stroke: var(--accent); stroke-width: 3; }
+.marque-histoire rect { fill: #b7791f; }
+.boite .marque-histoire text { fill: #fff; font-size: 11px; font-weight: 600; }
+#visio { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1d1b18; }
+#visio[open] { display: flex; flex-direction: column; }
+#visio .outils { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 10px; }
+#visio .outils .retour { margin-right: auto; }
+#visio .outils button { min-width: 44px; min-height: 40px; }
+#visio .cadre { flex: 1; min-height: 0; overflow: auto; }
+#visio .cadre img { width: 100%; display: block; }
+#visio .legende-image { background: var(--papier); padding: 10px 14px 14px; max-height: 34dvh; overflow: auto; font-size: 15px; }
+#visio pre { white-space: pre-wrap; font: inherit; }
+#fiche:has(> .lecture) { padding: 0; background: #f6f2ea; }
+#fiche .attente { padding: 20px 20px 0; }
+#fiche .dossier { margin: 0; padding: 0 20px 40px; border-top: 1px solid var(--trait); background: var(--papier); }
+#fiche .dossier > summary { min-height: 56px; display: flex; align-items: center; font-weight: 600; font-size: 16px; }
+#fiche .lire-acte { display: block; margin: 6px 0; padding: 8px 14px; background: var(--accent); color: #fff; border-color: var(--accent); font-size: 15px; }
+#btn-options { display: none; }
+@media (max-width: 860px), (max-height: 500px) {
+  button, select { min-height: 44px; }
+  .voir { min-height: 0; }
+  #barre { gap: 8px; padding: 6px 10px; }
+  #barre .titre, #aide, #z-plus, #z-moins, #fiche .centrer { display: none; }
+  #barre .recherche { max-width: none; flex: 1 1 0; }
+  #btn-options { display: block; }
+  #barre .controles { display: none; flex: 1 1 100%; }
+  #barre.ouverte .controles { display: flex; }
+  #q { font-size: 16px; min-height: 44px; }
+  .zoom { left: 10px; bottom: 10px; } .zoom button { width: 44px; height: 44px; }
+  .zoom #btn-cle { display: block; width: auto; padding: 0 12px; font-size: 14px; }
+  #legende { right: 10px; left: 10px; max-width: none; max-height: calc(100% - 20px); overflow: auto; z-index: 5; font-size: 14px; }
+  main { flex-direction: column; }
+  #panneau { flex: 1; min-height: 0; width: auto; max-width: none; border: 0; }
+  #nav-page { display: flex; } #btn-arbre { display: block; }
+  body[data-ecran="arbre"] #panneau, body[data-ecran="page"] #barre, body[data-ecran="page"] #vue, body[data-ecran="page"] #carte { display: none; }
+  #carte { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--papier); border-top: 1px solid var(--trait); }
+  #carte div { flex: 1; min-width: 0; } #carte strong, #carte span { display: block; } #carte span { color: var(--gris); font-size: 14px; }
+  #carte button { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; padding: 0 16px; }
+  #fiche { font-size: 16px; }
+  #fiche .note, #fiche .srcs, #fiche pre { font-size: 15px; }
+}
+
+</style>
+</head>
+<body>
+<header id="barre">
+  <div class="titre">
+    <strong>D'Alexandre Poyol à Dominique</strong>
+    <a href="../">Histoires de famille</a>
+  </div>
+  <div class="recherche">
+    <input id="q" type="search" placeholder="Chercher un nom…" autocomplete="off" aria-label="Chercher un nom">
+    <ul id="suggestions" role="listbox" hidden></ul>
+  </div>
+  <button id="btn-options" aria-expanded="false">Options</button>
+  <div class="controles">
+    <button id="btn-k" title="Arbre du côté Karsenti et Amgar">Karsenti · Amgar</button>
+    <button id="btn-p" title="Arbre du côté Piquemal et Girard">Piquemal · Girard</button>
+    <button id="btn-ouvrir" title="Ouvrir toutes les branches">Tout ouvrir</button>
+    <button id="btn-fermer" title="Fermer les branches (parents seulement)">Tout fermer</button>
+    <label>Ascendants
+      <select id="gen-up">
+        <option>2</option><option>3</option><option>4</option><option>5</option>
+        <option>6</option><option>8</option><option value="99" selected>toutes</option>
+      </select>
+    </label>
+    <label>Descendants
+      <select id="gen-down">
+        <option value="0">0</option><option>1</option><option>2</option><option>3</option><option value="99" selected>toutes</option>
+      </select>
+    </label>
+    <button id="btn-legende" aria-expanded="false">Légende</button>
+  </div>
+</header>
+
+<main>
+  <div id="vue">
+    <svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arbre généalogique">
+      <g id="monde"></g>
+    </svg>
+    <div class="zoom">
+      <button id="z-plus" title="Agrandir">+</button>
+      <button id="z-moins" title="Réduire">−</button>
+      <button id="z-ajuster" title="Tout voir">⤢</button>
+      <button id="btn-cle" aria-expanded="false">Légende</button>
+    </div>
+    <div id="legende" hidden></div>
+    <div id="aide">Cliquez sur une personne pour ouvrir sa page.</div>
+  </div>
+  <div id="carte"></div>
+  <section id="panneau">
+  <div id="nav-page"><button id="btn-retour">← Retour</button><span id="nav-titre"></span><button id="btn-arbre">Arbre</button></div>
+  <aside id="fiche">
+    <p class="vide">Cliquez une personne pour afficher ses dates, ses lieux, le niveau de preuve de chaque fait et ses documents.</p>
+  </aside>
+  </section>
+</main>
+<template id="lecteur"><style>
+:root,:host{--encre:#25221d;--doux:#6b6358;--fond:#f6f2ea;--carte:#fffdf8;--trait:#d9d0c0;--accent:#8a3b24;--p:#a84a00;--d:#1d4e89;--l:#25683f;--zp:#ff9d3b;--zd:#6fb1ee;--zl:#79cc8b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}:host{display:block}body,:host{margin:0;background:var(--fond);color:var(--encre);font:18px/1.6 Georgia,"Iowan Old Style",serif}
+header,.ch,footer{max-width:680px;margin:auto;padding:0 20px}header{padding-top:44px}h1{font-size:40px;line-height:1.1;margin:.1em 0;font-weight:500}h2{font-size:27px;line-height:1.2;margin:0 0 .3em;font-weight:500}h3{font-size:20px;margin:1.6em 0 .4em}h4{margin:1em 0 .2em}
+p{margin:.7em 0}a{color:var(--accent)}small,.fam,.an,.dates,.su,.aide,footer,summary,button,.lang,table{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.fam,.dates{color:var(--doux);font-size:15px;margin:0}.sous{font-size:21px;line-height:1.35;margin:.3em 0}.chap{font-size:20px;margin-top:1.4em}.cert{border-left:3px solid var(--accent);padding-left:14px}
+.recit{font-size:19px;line-height:1.6;margin-top:1.4em}.recit p{margin:.9em 0}.epoque{margin-top:2.2em;padding:18px 20px;background:var(--carte);border-left:3px solid var(--accent);font-size:17px}.epoque h2{font-size:22px}.actes{max-width:680px;margin:56px auto 0;padding:28px 20px 0;border-top:1px solid rgba(128,128,128,.35)}.actes+.ch{margin-top:28px}.ch{margin-top:56px}.ch>.an{color:var(--accent);font:600 24px/1.2 Georgia,serif;margin:0}.rem{font-size:17px;line-height:1.5;margin:.6em 0}.su{font-size:14px;margin:0;color:#2f6040;font-weight:600}.su.tres-probable{color:#8a5a00}
+.doc{margin:24px 0;background:var(--carte);border:1px solid var(--trait);border-radius:10px;overflow:hidden}.tete{padding:14px 16px 10px}.tete b{display:block;line-height:1.3}.tete small{color:var(--doux)}.lang{float:right;font-size:13px;border:1px solid var(--trait);border-radius:4px;padding:1px 7px;color:var(--doux);margin-left:10px}
+.vue{display:block;width:100%;border:0;padding:0;background:#222;cursor:zoom-in}.acte{display:block;width:100%;height:auto;max-height:78vh}.sur{mix-blend-mode:multiply}.sur polygon{opacity:.5}.sur .p{fill:var(--zp);background:none}.sur .d{fill:var(--zd)}.sur .l{fill:var(--zl)}.sans .sur{display:none}
+.act{display:flex;gap:10px;padding:12px 16px}.act button,#v button{min-height:44px;border-radius:8px;font-size:16px;padding:0 16px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer}.act .lire,#v .suiv{background:var(--accent);color:#fff}.cal[aria-pressed=false]{border-color:var(--trait)!important;color:var(--doux)!important;text-decoration:line-through}
+details{border-top:1px solid var(--trait);padding:0 16px}.ch>details{padding:0}summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:16px;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;font-weight:400;color:var(--accent)}details[open]>summary:after{content:"–"}details>:last-child{margin-bottom:18px}
+b.p{color:var(--p)}b.d{color:var(--d)}b.l{color:var(--l)}.cle{font:600 14px system-ui,sans-serif;margin:0;padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:8px}.cle b{padding:3px 9px;border-radius:4px}.cle .p{background:#ffd9b3}.cle .d{background:#cbe2f8}.cle .l{background:#cdebd3}.texte{border-top:1px solid var(--trait);padding:2px 16px 16px}.texte h4{font:600 16px system-ui,sans-serif;margin:1em 0 .4em}.clair{margin:0}.tr{font-size:17px;line-height:1.5;list-style:none;counter-reset:n;margin:0;padding:0}.tr li{counter-increment:n;position:relative;padding-left:30px}.tr li:before{content:counter(n);position:absolute;left:0;width:20px;text-align:right;font:12px/26px system-ui,sans-serif;color:var(--doux)}.tr .hors{counter-increment:none}.tr .hors:before{content:none}.tr.long{max-height:15em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.tout{min-height:44px;font-size:16px;font-weight:600;border:0;background:none;color:var(--accent);padding:0;text-decoration:underline;cursor:pointer}span.p{cursor:pointer}.qui{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.fami{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}.fami dt{font:600 15px/1.9 system-ui,sans-serif;color:var(--doux)}.fami dd{margin:0}.fami .qui{color:var(--accent)}.bout{display:inline-flex;align-items:center;min-height:44px;font:600 16px system-ui,sans-serif}.plein{display:block;width:100%;height:auto}.leg{font:14px/1.5 system-ui,sans-serif;color:var(--doux);padding:10px 16px;margin:0}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+.tab{overflow-x:auto;container-type:inline-size}table{border-collapse:collapse;font-size:14px;line-height:1.4;width:100%}th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--trait);min-width:92px}th{font-weight:600}
+.lig{list-style:none;padding:0}.lig li{padding:6px 0 6px 18px;border-left:2px solid var(--accent)}.verdict{font-size:23px;color:#8a5a00;margin:.2em 0}.arg{padding-left:20px}.arg li{margin:.7em 0}.arg small{white-space:nowrap}footer{color:var(--doux);font-size:14px;margin:56px auto 40px}
+#v{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#1b1916;color:#fff}#v[open]{display:flex;flex-direction:column}#scene{flex:1;min-height:0;touch-action:none;overflow:hidden;position:relative}#scene svg{width:100%;height:100%;display:block}#scene .sur polygon{opacity:.22;transition:opacity .3s}#scene .sur polygon.on{opacity:.8}
+#bas{background:var(--carte);color:var(--encre);padding:14px 18px calc(14px + env(safe-area-inset-bottom));max-height:46%;overflow:auto}#mots{font-style:italic;margin:0;font-size:18px;line-height:1.4}#sens{margin:.4em 0 .8em;line-height:1.45}.nav{display:flex;gap:8px;align-items:center;font-family:system-ui}.nav span{flex:1;text-align:center;font-size:15px;color:var(--doux)}
+.haut{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;z-index:2;display:flex;gap:8px}#fer{margin-right:auto}#v .haut button{background:#fffdf8;border-color:#fffdf8;font-size:15px;padding:0 12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@container(max-width:560px){.pr thead{display:none}.pr tr{display:block;padding:10px 0;border-bottom:1px solid var(--trait)}.pr th,.pr td{display:block;border:0;padding:1px 0;font-size:15px}.pr td[data-l]:before{content:attr(data-l)" : ";color:var(--doux)}}@media print{.act,#v{display:none}}
+:host header{padding-top:18px}:host .ch{margin-top:44px}:host footer{margin:40px auto 24px}
+.gen>div>:first-child{margin-top:.4em}.gen{border-bottom:1px solid var(--trait)}
+</style><main></main><dialog id="v" aria-label="Original agrandi"><div class="haut"><button id="fer">← Retour</button><button id="page">Page entière</button><button id="voile">Surlignage</button></div><div id="scene"></div><div id="bas"><p id="mots"></p><p id="sens" aria-live="polite"></p><div class="nav"><button class="prec">Avant</button><span id="cpt"></span><button class="suiv">Suite</button></div></div></dialog>
+</template>
+<script>
+// R : la page, ou la racine isolée où l'arbre l'affiche. D : les documents. vers(id, arbre) : ouvre une personne (version en ligne).
+function lecteur(R,D,vers){const arret=new AbortController(),tant={signal:arret.signal};
+const $=s=>R.querySelector(s),v=$('#v'),sc=$('#scene');let d,id,i=0,j=0,s,vb,anim;
+const set=b=>{vb=b;s.setAttribute('viewBox',b.join(' '))};
+const cadre=(l,t,r,b)=>{const W=(r-l)*d.w,H=(b-t)*d.h,R=sc.clientWidth/sc.clientHeight;let w=W,h=H;if(w/h>R)h=w/R;else w=h*R;const y=t*d.h-(h-H)/2;return[l*d.w-(w-W)/2,H<h&&h<d.h?Math.max(y,-70*w/sc.clientWidth):y,w,h]};
+const va=c=>{cancelAnimationFrame(anim);if(!vb||matchMedia('(prefers-reduced-motion:reduce)').matches)return set(c);const a=vb,t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/450)),q=1-(1-k)**3;set(a.map((x,j)=>x+(c[j]-x)*q));if(k<1)anim=requestAnimationFrame(f)})(t0)};
+function montre(n,k=0){i=n;j=k;const p=d.p[i],a=p.z[j],m=.012,l=a[0]-m,r=a[2]+m,t=Math.min(a[1],a[3])-a[4]-.03,b=Math.max(a[1],a[3])+a[4]+.03;
+s.querySelectorAll('polygon').forEach(g=>g.classList.toggle('on',g.dataset.n==p.n));$('#mots').textContent='«\u00a0'+p.m+'\u00a0»';$('#sens').textContent=p.s;$('#cpt').textContent=(i+1)+' / '+d.p.length+(p.z.length>1?' · ligne '+(j+1):'');$('.prec').style.visibility=i||j?'visible':'hidden';$('.suiv').textContent=fin()?'Fermer':'Suite';requestAnimationFrame(()=>va(cadre(l,t,r,b)))}
+const fin=()=>i==d.p.length-1&&j==d.p[i].z.length-1,av1=()=>i>=0&&j<d.p[i].z.length-1?montre(i,j+1):montre(i+1),ar1=()=>j?montre(i,j-1):i>0&&montre(i-1,d.p[i-1].z.length-1);
+function ouvre(x,n){id=x;d=D[x];vb=null;s=R.getElementById('img-'+x).cloneNode(true);s.removeAttribute('id');s.setAttribute('preserveAspectRatio','xMidYMid meet');sc.replaceChildren(s);v.classList.remove('sans');v.showModal();document.body.style.overflow='hidden';
+if(n==null){$('#mots').textContent=d.t;$('#sens').textContent="Écartez deux doigts pour agrandir.";$('#cpt').textContent='';$('.prec').style.visibility='hidden';$('.suiv').textContent='Lire pas à pas';i=-1;set(cadre(...d.c))}else montre(n)}
+R.addEventListener('click',e=>{const a=e.target.closest('a');if(a){if(a.dataset.p&&vers){e.preventDefault();vers(a.dataset.p,a.matches('.bout'))}else if(a.getAttribute('href')[0]=='#'){e.preventDefault();const c=R.getElementById(a.getAttribute('href').slice(1));for(let x=c;x=x?.parentElement?.closest('details');)x.open=true;c?.scrollIntoView({behavior:'smooth'})}return}const b=e.target.closest('button,span.p');if(!b)return;if(b.matches('.tout')){b.previousElementSibling.classList.remove('long');b.remove();return}if(b.matches('.lire'))ouvre(b.dataset.d,0);else if(b.matches('.vue'))ouvre(b.dataset.d);else if(b.matches('span.p'))ouvre(b.dataset.d,D[b.dataset.d].p.findIndex(p=>p.n==b.dataset.n));else if(b.matches('.cal')){const f=b.closest('.doc'),o=f.classList.toggle('sans');b.setAttribute('aria-pressed',!o)}});
+$('.suiv').onclick=()=>i>=0&&fin()?v.close():av1();$('.prec').onclick=ar1;$('#fer').onclick=()=>v.close();$('#voile').onclick=()=>v.classList.toggle('sans');$('#page').onclick=()=>va(cadre(0,0,1,1));v.onclose=()=>{if(v.open)return;document.body.style.overflow='';sc.replaceChildren()};
+addEventListener('resize',()=>{if(v.open)i<0?set(cadre(...d.c)):montre(i,j)},tant);
+const T=new Map;let av;const mes=()=>{const a=[...T.values()];return a.length>1?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,e:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}:{x:a[0].x,y:a[0].y,e:0}};
+const zoom=(x,y,k)=>{const r=sc.getBoundingClientRect(),w=Math.min(d.w*3,Math.max(d.w*.05,vb[2]*k)),q=w/vb[2],fx=(x-r.left)/r.width,fy=(y-r.top)/r.height;set([vb[0]+vb[2]*fx*(1-q),vb[1]+vb[3]*fy*(1-q),w,vb[3]*q])};
+sc.onpointerdown=e=>{cancelAnimationFrame(anim);sc.setPointerCapture(e.pointerId);T.set(e.pointerId,{x:e.clientX,y:e.clientY});av=mes()};
+sc.onpointermove=e=>{if(!T.has(e.pointerId))return;T.set(e.pointerId,{x:e.clientX,y:e.clientY});const m=mes(),k=vb[2]/sc.clientWidth;set([vb[0]-(m.x-av.x)*k,vb[1]-(m.y-av.y)*k,vb[2],vb[3]]);if(m.e&&av.e)zoom(m.x,m.y,av.e/m.e);av=m};
+sc.onpointerup=sc.onpointercancel=e=>{T.delete(e.pointerId);if(T.size)av=mes()};sc.onwheel=e=>{e.preventDefault();zoom(e.clientX,e.clientY,e.deltaY>0?1.15:.87)};
+addEventListener('keydown',e=>{if(!v.open)return;if(e.key=='ArrowRight'&&!(i>=0&&fin()))av1();if(e.key=='ArrowLeft'&&i>=0)ar1()},tant);
+return()=>{arret.abort();document.body.style.overflow=''}}
+</script>
+<dialog id="visio" aria-label="Document original"></dialog>
+
+<script>
+window.ARBRE = {"meta":{"titre":"D'Alexandre Poyol à Dominique","date":"2026-12-27","racine":"@I6000000005945285917@","racine2":"@I6000000005945285917@","lignee":true,"accueil":"J705-page"},"niveaux":{"acte":{"rang":7,"plein":true,"classe":"prouve","libelle":"Acte","detail":"Un acte d'état civil ou de paroisse, un registre matricule ou un livret de famille énonce le lien"},"officiel":{"rang":6,"plein":true,"classe":"prouve","libelle":"Document officiel","detail":"Acte notarié, registre de justice, Journal officiel, fichier de l'INSEE, index d'un registre officiel, pierre tombale"},"document":{"rang":5,"plein":true,"classe":"prouve","libelle":"Document d'époque","detail":"Faire-part, projet de testament, lettre, avis de presse, livre ou note de l'époque"},"connu":{"rang":5,"plein":true,"classe":"prouve","libelle":"Connu de la famille","detail":"La famille connaît ou a connu directement ces personnes"},"deduit":{"rang":4,"plein":false,"classe":"probable","libelle":"Très probable","detail":"Plusieurs documents concordent et rien ne les contredit, mais aucun n'énonce le lien"},"probable":{"rang":3.8,"plein":false,"classe":"probable","libelle":"Probable","detail":"Des documents vont dans ce sens ; une autre possibilité n'est pas exclue"},"relire":{"rang":3,"plein":false,"classe":"rapporte","libelle":"Document cité, à relire","detail":"Un document est cité, mais il n'a pas encore été relu pour ce lien"},"temoignage":{"rang":2,"plein":false,"classe":"rapporte","libelle":"Témoignage, presse ou relevé","detail":"Mémoires, entretiens, courriels de famille, journaux, relevés privés"},"arbre":{"rang":1,"plein":false,"classe":"arbre","libelle":"Arbre en ligne, sans source","detail":"Geni, MyHeritage ou Geneanet : aucun document n'est cité"}},"sources":{"S01":{"id":"S01","abbr":"GENI","titre":"Arbre collaboratif de la famille sur Geni.com (plusieurs contributeurs), état du 3 août 2026","niveau":"arbre","url":null,"fichiers":[],"montrer":true},"S02":{"id":"S02","abbr":"MH","titre":"Emmanuel Piquemal, arbre MyHeritage, 2019","niveau":"arbre","url":null,"fichiers":[],"montrer":true},"S03":{"id":"S03","abbr":"V1","titre":"Emmanuel Piquemal, arbre MyHeritage V1 du 20 juillet 2025 (EP-DOC-11 p4)","niveau":"arbre","url":null,"fichiers":[],"montrer":true},"S11":{"id":"S11","abbr":"ANX","titre":"Dominique Karsenti, Souvenirs de famille, annexe : arbre de la famille, décembre 2026","niveau":"temoignage","url":null,"fichiers":[],"montrer":true},"S14":{"id":"S14","abbr":"PK-DOC-27","titre":"Acte de mariage n° 5, Vaison, 6 avril 1910, Girard-Breton (PK-DOC-27)","niveau":"acte","url":null,"fichiers":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true},"S15":{"id":"S15","abbr":"PK-DOC-26","titre":"Registre matricule de Louis Girard (PK-DOC-26)","niveau":"acte","url":null,"fichiers":[{"titre":"Louis Girard - Registre matricule, Vaucluse, classe 1902, n° 778","fichier":"d002.jpg","img":"img/d002.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true},"S22":{"id":"S22","abbr":"DK-DOC-21","titre":"Faire-part de décès de Marthe Girard, 1963 (DK-DOC-21)","niveau":"document","url":null,"fichiers":[{"titre":"Faire-part de décès de Madame Louis Girard, née Marthe Breton","fichier":"d008.jpg","img":"img/d008.jpg","credit":"Archives familiales. Tous droits réservés.","photo":false,"piste":false}],"montrer":true},"S23":{"id":"S23","abbr":"DK-DOC-23","titre":"Projet de testament-partage de Joseph Pierre Girard (DK-DOC-23)","niveau":"document","url":null,"fichiers":[],"montrer":false},"S26":{"id":"S26","abbr":"Dominique Karsenti","titre":"Dominique Karsenti, courriel du 9 décembre 2026","niveau":"temoignage","url":null,"fichiers":[],"montrer":true},"S31":{"id":"S31","abbr":"Ludovic Piquemal","titre":"Ludovic Piquemal, courriel du 9 décembre 2026","niveau":"temoignage","url":null,"fichiers":[],"montrer":true},"S33":{"id":"S33","abbr":"GENI2","titre":"Arbre collaboratif de la famille sur Geni.com (plusieurs contributeurs), état du 21 décembre 2026","niveau":"arbre","url":null,"fichiers":[],"montrer":true},"S34":{"id":"S34","abbr":"MH14","titre":"Emmanuel Piquemal, arbre MyHeritage du 17 mai 2019","niveau":"arbre","url":null,"fichiers":[],"montrer":true},"S49":{"id":"S49","abbr":"EP-DOC-23","titre":"Livret de famille Piquemal-Giran, naissance des enfants, 1910-1913 (EP-DOC-23)","niveau":"acte","url":null,"fichiers":[],"montrer":true},"S51":{"id":"S51","abbr":"AD84-1852M","titre":"Acte de mariage n° 204, Joseph Pierre Girard et Émilie Hilarion, Vaison, 10 novembre 1852 (Archives départementales de Vaucluse, état civil de Vaison, image AD084_1E137_012_0229)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24522?levelDescription=FRAD084_paroissiaux_Vaison-la-Romaine_de-133","fichiers":[{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"lecture":"actes/S51.json"},"S57":{"id":"S57","abbr":"AD84-1901A","titre":"Acte de décès n° 35 d'Émilie Hilarion, Vaison, 7 juillet 1901 (Archives départementales de Vaucluse, état civil de Vaison, image AD084_1E137_022_0281)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24600?levelDescription=FRAD084_paroissiaux_Vaison-la-Romaine_de-170","fichiers":[{"titre":"Actes de décès - Émilie Hilarion (n° 35) et Célina Tussac (n° 36), 7 juillet 1901, Vaison","fichier":"d016.jpg","img":"img/d016.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"lecture":"actes/S57.json"},"R45":{"id":"R45","abbr":"R45","titre":"Fichier INSEE des décès (relevé acte-deces.fr) : Marie Louise Céline Adeline Girard, née à Paris 5e le 30 avril 1912, morte à Saint-Estève le 21 décembre 1993, acte n° 73","niveau":"officiel","url":"https://www.acte-deces.fr/recherche-deces-famille-girard-1993","fichiers":[],"montrer":true},"R46":{"id":"R46","abbr":"R46","titre":"Fichier INSEE des décès (relevé acte-deces.fr) : Raymond Piquemal, né à Estagel le 3 juillet 1911, mort à Perpignan le 30 janvier 1991, acte n° 238","niveau":"officiel","url":"https://www.acte-deces.fr/recherche-deces-famille-piquemal","fichiers":[],"montrer":true},"R48":{"id":"R48","abbr":"R48","titre":"Fichier INSEE des personnes décédées (data.gouv.fr, copie officielle du 22 décembre 2026) : extraits pour la famille, avec les numéros d'acte","niveau":"officiel","url":"https://www.data.gouv.fr/fr/datasets/fichier-des-personnes-decedees/","fichiers":[],"montrer":true},"R58":{"id":"R58","abbr":"R58","titre":"Acte de mariage n° 120, Vaison, 3 septembre 1828 : Pierre Girard et Catherine Marie Bigonet (AD84)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24462","fichiers":[{"titre":"Acte de mariage - Pierre Girard et Catherine Marie Bigonet, 3 septembre 1828, Vaison","fichier":"d017.jpg","img":"img/d017.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true},"R59":{"id":"R59","abbr":"R59","titre":"Acte de décès n° 95, Vaison, 22 juillet 1838 : Pierre Joseph Girard (AD84)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24504","fichiers":[{"titre":"Acte de décès - Pierre Joseph Girard, 22 juillet 1838, Vaison p1","fichier":"d018.jpg","img":"img/d018.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de décès - Pierre Joseph Girard, 22 juillet 1838, Vaison p2","fichier":"d019.jpg","img":"img/d019.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true},"R60":{"id":"R60","abbr":"R60","titre":"Acte de mariage n° 145, Vaison, 25 septembre 1839 : Florent Amable Lebrun et Catherine Marie Bigonet, veuve Girard (AD84)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24504","fichiers":[{"titre":"Acte de mariage - Florent Amable Lebrun et Catherine Marie Bigonet, 25 septembre 1839, Vaison p1","fichier":"d020.jpg","img":"img/d020.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de mariage - Florent Amable Lebrun et Catherine Marie Bigonet, 25 septembre 1839, Vaison p2","fichier":"d021.jpg","img":"img/d021.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true},"R139":{"id":"R139","abbr":"Louis Girard, mémoires","titre":"Louis Girard, « Histoire d'un Pépé », mémoires écrits vers 1967, transcrits par Dominique Karsenti","niveau":"temoignage","url":"https://famille.karsenti.fr/piquemal-girard/memoires/histoire-d-un-pepe.html","fichiers":[],"montrer":true},"R140":{"id":"R140","abbr":"Raymond II Piquemal, mémoires","titre":"Raymond II Piquemal, « Souvenirs d'enfance », mémoires commencés en 1982, transcrits par Ludovic Piquemal","niveau":"temoignage","url":"https://famille.karsenti.fr/piquemal-girard/memoires/souvenirs-d-enfance.html","fichiers":[],"montrer":true},"R142":{"id":"R142","abbr":"R142","titre":"Acte de mariage - Jacques Pierre Girard et Marie Thérèse Payan, 17 octobre 1801, Vaison (Archives départementales de Vaucluse, mariages an VI-an X, vue 65)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24190","fichiers":[{"titre":"Acte de mariage - Jacques Pierre Girard et Marie Thérèse Payan, 17 octobre 1801, Vaison (Archives départementales de Vaucluse, mariages an VI-an X, vue 65)","fichier":"Acte de mariage - Jacques Pierre Girard et Marie Thérèse Payan, 17 octobre 1801, Vaison.jpg","img":"img/R142_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"25 vendémiaire an X (17 octobre 1801). Jacques Pierre Girard (« Pierre Jacques » dans la table), maçon, 22 ans, né à Carpentras le 29 octobre 1779, fils de Pierre Girard, demeurant à Carpentras, et d'Esprite Gautier. Marie Thérèse Payan, 17 ans, née à Vaison le 17 septembre 1784, fille de feu Jean Joseph Payan et de Thérèse Rusticule Gontard, présente. Témoins : Joseph Marie Mayer, 70 ans ; Joseph Duffrene, tailleur, 43 ans ; Dominique Taravelle, cordonnier, 45 ans ; Jean François Tourre, peigneur de chanvre, 40 ans. Maire : François Sueil."},"R151":{"id":"R151","abbr":"R151","titre":"Mariage - Joseph Payan et Marie Thérèse Gontard, 6 août 1770, Vaison (Archives départementales de Vaucluse, mariages 1759-1770, p. 136, vue 70)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/V359","fichiers":[{"titre":"Mariage - Joseph Payan et Marie Thérèse Gontard, 6 août 1770, Vaison (Archives départementales de Vaucluse, mariages 1759-1770, p. 136, vue 70)","fichier":"Mariage - Joseph Payan et Marie Thérèse Gontard, 6 août 1770, Vaison.jpg","img":"img/R151_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"6 août 1770. Joseph Payan, fils de feu Noël (Natalis) Payan et de Marguerite Peyrol, vivante, du Crestet. Marie Thérèse Gontard, fille de Jean Michel Gontard et de Marie Magdeleine Duffrene, de Vaison. Témoins : Mathieu Payan et Jean Baptiste Peyrol, du Crestet."},"R155":{"id":"R155","abbr":"R155","titre":"Mariage - Jean Gontard et Marie Magdeleine Duffrene, 11 février 1749, Vaison (Archives départementales de Vaucluse, mariages 1744-1758, p. 226, vue 20)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/V357","fichiers":[{"titre":"Mariage - Jean Gontard et Marie Magdeleine Duffrene, 11 février 1749, Vaison (Archives départementales de Vaucluse, mariages 1744-1758, p. 226, vue 20)","fichier":"Mariage - Jean Gontard et Marie Magdeleine Duffrene, 11 février 1749, Vaison.jpg","img":"img/R155_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"11 février 1749. Jean Gontard, fils de feu Nazaire Gontard et de Marie Blanchard. Marie Magdeleine Duffrene, fille d'Étienne Duffrene et de Jeanne Esprite Brunel [Bruneau]."},"R180":{"id":"R180","abbr":"R180","titre":"Baptême - Marie Thérèse Rusticule Gontard, 24 novembre 1751, Vaison (Archives départementales de Vaucluse, baptêmes 1741-1755, p. 149, vue 76)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/V336","fichiers":[{"titre":"Baptême - Marie Thérèse Rusticule Gontard, 24 novembre 1751, Vaison (Archives départementales de Vaucluse, baptêmes 1741-1755, p. 149, vue 76)","fichier":"Baptême - Marie Thérèse Rusticule Gontard, 24 novembre 1751, Vaison.jpg","img":"img/R180_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Née et baptisée le 24 novembre 1751. Marie Thérèse Rusticule Gontard, fille de Jean Michel et de Marie Duffrene. Parrain : Quenin Gontard. Marraine : Thérèse Agnès Duffrene."},"R187":{"id":"R187","abbr":"R187","titre":"Baptême - Pierre Jacques Girard, 1er novembre 1777, Carpentras (Archives départementales de Vaucluse, baptêmes 1775-1789, f. 65, vue 65)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/carpentras/C834","fichiers":[{"titre":"Baptême - Pierre Jacques Girard, 1er novembre 1777, Carpentras (Archives départementales de Vaucluse, baptêmes 1775-1789, f. 65, vue 65)","fichier":"Baptême - Pierre Jacques Girard, 1er novembre 1777, Carpentras.jpg","img":"img/R187_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"1er novembre 1777. Pierre Jacques (Petrus Jacobus), fils de Pierre Girard et d'Esprite Gautier, né le soir vers neuf heures et demie, « nudius tertius » (l'avant-veille, ou trois jours avant). Parrain et marraine : Pierre Maximin et Élisabeth Sauvaire. Domere, curé."},"R241":{"id":"R241","abbr":"R241","titre":"Décès - Jacques Pierre Girard, 31 mai 1850, Vaison (Archives départementales de Vaucluse, décès 1850, n° 81, vue 17)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24521","fichiers":[{"titre":"Décès - Jacques Pierre Girard, 31 mai 1850, Vaison (Archives départementales de Vaucluse, décès 1850, n° 81, vue 17)","fichier":"Décès - Jacques Pierre Girard, 31 mai 1850, Vaison.jpg","img":"img/R241_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"31 mai 1850. Jacques Pierre Girard, ancien maçon, soixante-dix ans, veuf de Marie Thérèse Payan, né à Carpentras, fils de feu Pierre Girard et d'Esprite Gautier, est décédé au faubourg de Sus-Auzet."},"R243":{"id":"R243","abbr":"R243","titre":"Décès - Marie Thérèse Payan, 22 janvier 1844, Vaison (Archives départementales de Vaucluse, décès 1844, n° 6, vue 2)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24509","fichiers":[{"titre":"Décès - Marie Thérèse Payan, 22 janvier 1844, Vaison (Archives départementales de Vaucluse, décès 1844, n° 6, vue 2)","fichier":"Décès - Marie Thérèse Payan, 22 janvier 1844, Vaison.jpg","img":"img/R243_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"22 janvier 1844. Marie Thérèse Payan, épouse de Pierre Jacques Girard, ancien maçon, cinquante-neuf ans, née à Vaison, fille de feu Jean Joseph Payan et de Thérèse Rusticule Gontard, est décédée quartier de Sus-Auzet."},"R249":{"id":"R249","abbr":"R249","titre":"Décès - Catherine Marie Bigonet, 7 septembre 1882, Vaison (Archives départementales de Vaucluse, décès 1882, n° 58, vue 27)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24584","fichiers":[{"titre":"Décès - Catherine Marie Bigonet, 7 septembre 1882, Vaison (Archives départementales de Vaucluse, décès 1882, n° 58, vue 27)","fichier":"Décès - Catherine Marie Bigonet, 7 septembre 1882, Vaison.jpg","img":"img/R249_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"7 septembre 1882. Catherine Marie Bigonet, née à Vaison le 14 février 1807, fille de feu Joseph Michel Bigonet et de Marie Catherine Bouchet, veuve en premières noces de Pierre Girard et en secondes de Florent Amable Lebrun, est décédée grande rue du Faubourg."},"R368":{"id":"R368","abbr":"R368","titre":"Naissance - Émilie Monique Joséphine Hilarion, 4 mai 1835, Vaison (Archives départementales de Vaucluse, registre 1834-1835, n° 54, vue 63)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24479","fichiers":[{"titre":"Naissance - Émilie Monique Joséphine Hilarion, 4 mai 1835, Vaison (Archives départementales de Vaucluse, registre 1834-1835, n° 54, vue 63)","fichier":"Naissance - Émilie Monique Joséphine Hilarion, 4 mai 1835, Vaison.jpg","img":"img/R368_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Acte du 5 mai 1835. Née la veille à six heures du soir « dans la maison d'habitation de Marthe Dupous veuve de Jean baptiste Gautier, au quartier de la grande rue de la haute ville », de Joseph Eugène Hilarion, « cordonnier domicilié à Vaison et employé dans les douanes », et de Marie Joséphine Gautier. Déclarée par la sage-femme, Marie Henriette Girard, veuve de Mathieu Gondran, 39 ans, demeurant au Faubourg. Témoins : Léon Gautier, notaire, 28 ans, et Auguste Bayle, coutelier, 42 ans.","lecture":"actes/R368.json"},"R369":{"id":"R369","abbr":"R369","titre":"Naissance - Paul Martial Girard, 15 décembre 1854, Vaison (Archives départementales de Vaucluse, registre 1854-1855, n° 221, vue 53)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24525","fichiers":[{"titre":"Naissance - Paul Martial Girard, 15 décembre 1854, Vaison (Archives départementales de Vaucluse, registre 1854-1855, n° 221, vue 53)","fichier":"Naissance - Paul Martial Girard, 15 décembre 1854, Vaison.jpg","img":"img/R369_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Acte du 15 décembre 1854. Né le jour même à cinq heures du matin chez ses parents, Joseph Pierre Girard, maçon, 25 ans, demeurant Grande rue du Faubourg, et Émilie Monique Joséphine Hilarion, modiste, 19 ans. Témoins : François Guille, commis, et Auguste Ferdinand Jacquet, praticien. Le père signe « P. Girard ». En marge, une mention de mariage à Nyons le 20 juillet 1909 avec Marie Louise Reynier, portée en octobre 1910.","lecture":"actes/R369.json"},"R372":{"id":"R372","abbr":"R372","titre":"Naissance - Mélanie Laurencie Girard, 23 octobre 1864, Vaison (Archives départementales de Vaucluse, registre 1864, n° 181, vue 42)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24545","fichiers":[{"titre":"Naissance - Mélanie Laurencie Girard, 23 octobre 1864, Vaison (Archives départementales de Vaucluse, registre 1864, n° 181, vue 42)","fichier":"Naissance - Mélanie Laurencie Girard, 23 octobre 1864, Vaison.jpg","img":"img/R372_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Acte du 24 octobre 1864. Née la veille à une heure du matin chez ses parents, Joseph Pierre Girard, maçon, 36 ans, demeurant quartier du Faubourg, et Émilie Monique Joséphine Hilarion, sans profession, 29 ans. Témoins : Julien Chauvas [?], instituteur, et Frédéric Melluret, cordonnier, 54 ans. Le père signe « P. Girard »."},"R373":{"id":"R373","abbr":"R373","titre":"Décès - Mélanie Laurencie Girard, 7 décembre 1896, Vaison (Archives départementales de Vaucluse, registre des décès 1893-1896, n° 69, vue 62)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24596","fichiers":[{"titre":"Décès - Mélanie Laurencie Girard, 7 décembre 1896, Vaison (Archives départementales de Vaucluse, registre des décès 1893-1896, n° 69, vue 62)","fichier":"Décès - Mélanie Laurencie Girard, 7 décembre 1896, Vaison.jpg","img":"img/R373_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Acte du 8 décembre 1896. « Girard Mélanie Laurencie, sans profession, née à Vaison le vingt trois octobre mil huit cent soixante quatre », fille de Joseph Pierre Girard, maçon, et d'Émilie Monique Joséphine Hilarion, épouse de Théodore Signoret, confiseur, est morte la veille à quatre heures du soir, au Faubourg, rue des Halles."},"R374":{"id":"R374","abbr":"R374","titre":"Décès - Joseph Pierre Girard, 11 juin 1903, Vaison (Archives départementales de Vaucluse, registre des décès 1901-1904, n° 23, vue 34)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24600","fichiers":[{"titre":"Décès - Joseph Pierre Girard, 11 juin 1903, Vaison (Archives départementales de Vaucluse, registre des décès 1901-1904, n° 23, vue 34)","fichier":"Décès - Joseph Pierre Girard, 11 juin 1903, Vaison.jpg","img":"img/R374_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Acte du 12 juin 1903. « Girard Joseph Pierre, maçon, veuf de Hilarion Emilie Monique Joséphine, né à Vaison le vingt-trois Juin mil-huit-cent-vingt-neuf », fils de feu Pierre Girard et de défunte Catherine Marie Bigonet, est mort la veille à quatre heures du soir, au Faubourg, place de la Volaille. Déclarants : Casimir Bovis, propriétaire, et Louis Chapot, fourrier de la mairie.","lecture":"actes/R374.json"},"R375":{"id":"R375","abbr":"R375","titre":"Publication de mariage - Paul Martial Girard et Marie Aveline Lyon, 3 juillet 1881, Avignon (Archives départementales de Vaucluse, publications de mariage 1881, n° 414, vue 105)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/avignon/avignon_01593","fichiers":[{"titre":"Publication de mariage - Paul Martial Girard et Marie Aveline Lyon, 3 juillet 1881, Avignon (Archives départementales de Vaucluse, publications de mariage 1881, n° 414, vue 105)","fichier":"Publication de mariage - Paul Martial Girard et Marie Aveline Lyon, 3 juillet 1881, Avignon.jpg","img":"img/R375_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Première publication, dimanche 3 juillet 1881 : promesse de mariage entre Paul Martial Girard, confiseur, né et domicilié à Vaison, « et actuellement à Avignon rue de la République 13 », fils majeur de Joseph Pierre Girard, maître maçon, et d'Émilie Monique Joséphine Hilarion, à Vaison ; et Marie Aveline Lyon, sans profession, née à Vaison, domiciliée à Avignon, rue Saint-Marc 43, fille majeure d'Ambroise Camille Lyon, rentier, et de Marie Aveline Melluret. Seconde publication le 10 juillet, n° 425, vue 107.","lecture":"actes/R375.json"},"R376":{"id":"R376","abbr":"R376","titre":"Mariage - Paul Martial Girard et Marie Aveline Lyon, 20 juillet 1881, Avignon (Archives départementales de Vaucluse, table décennale des mariages 1873-1882, acte n° 160, vue 5)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/avignon/avignon_td006_007","fichiers":[{"titre":"Mariage - Paul Martial Girard et Marie Aveline Lyon, 20 juillet 1881, Avignon (Archives départementales de Vaucluse, table décennale des mariages 1873-1882, acte n° 160, vue 5)","fichier":"Mariage - Paul Martial Girard et Marie Aveline Lyon, 20 juillet 1881, Avignon.jpg","img":"img/R376_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Table des mariages : « 160. Girard Paul Martial ; Lyon Marie Aveline ; 20 Juil. 81 ». L'acte lui-même n'est pas dans les registres en ligne."},"R377":{"id":"R377","abbr":"R377","titre":"Décès - Paul Martial Girard, 17 novembre 1927, Vaison (Archives départementales de Vaucluse, table décennale des décès 1923-1932, table, vue 24)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_td036","fichiers":[{"titre":"Décès - Paul Martial Girard, 17 novembre 1927, Vaison (Archives départementales de Vaucluse, table décennale des décès 1923-1932, table, vue 24)","fichier":"Décès - Paul Martial Girard, 17 novembre 1927, Vaison.jpg","img":"img/R377_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Table des décès : « Girard Paul Martial, 17 novembre 1927 ». L'acte lui-même n'est pas encore en ligne."},"R378":{"id":"R378","abbr":"R378","titre":"Naissance - Joseph Pierre Girard, 23 juin 1829, Vaison (Archives départementales de Vaucluse, registre 1828-1829, n° 86, vue 74)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24462","fichiers":[{"titre":"Naissance - Joseph Pierre Girard, 23 juin 1829, Vaison (Archives départementales de Vaucluse, registre 1828-1829, n° 86, vue 74)","fichier":"Naissance - Joseph Pierre Girard, 23 juin 1829, Vaison.jpg","img":"img/R378_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Acte du 26 juin 1829. Né le 23 juin à onze heures du soir, de Pierre Girard, maçon, demeurant à Vaison, et de Catherine Marie Bigonet, son épouse. Témoins : Léon [?] Gautier, praticien, 23 ans, et Théodose Bonhomme, porteur de contraintes, 25 ans. Le père signe « pier Girard ».","lecture":"actes/R378.json"},"R379":{"id":"R379","abbr":"R379","titre":"Naissance - Marie Aveline Lyon, 12 avril 1857, Vaison (Archives départementales de Vaucluse, registre 1856-1857, n° 55 de 1857, vue 64)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/vaison_la_romaine/vaison_24527","fichiers":[{"titre":"Naissance - Marie Aveline Lyon, 12 avril 1857, Vaison (Archives départementales de Vaucluse, registre 1856-1857, n° 55 de 1857, vue 64)","fichier":"Naissance - Marie Aveline Lyon, 12 avril 1857, Vaison.jpg","img":"img/R379_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Acte du 12 avril 1857. Née le jour même à six heures du matin « sous les halles », d'Ambroise Camille Lyon, confiseur, « agé de vingt sept ans » [sic : 36 ans], et de Marie Cécile Aveline Melluret, 24 ans. Témoins : Julien Chanavas, instituteur, et Frédéric Melluret, cordonnier, 47 ans. Le père signe « C. Lyon ».","lecture":"actes/R379.json"},"R410":{"id":"R410","abbr":"R410","titre":"Naissance - Marie-Louise Girard, 30 avril 1912, Paris (Archives de Paris, mairie du 5e arrondissement, 5N 242, acte n° 758, vue 7/27)","niveau":"acte","url":"https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-actes-detat-civil?arko_default_64ca19f9b29b5--filtreGroupes%5Bmode%5D=simple&arko_default_64ca19f9b29b5--filtreGroupes%5Bop%5D=AND&arko_default_64ca19f9b29b5--filtreGroupes%5Bgroupes%5D%5B0%5D%5Barko_default_64ca1a89c2d61%5D%5Bop%5D=AND&arko_default_64ca19f9b29b5--filtreGroupes%5Bgroupes%5D%5B0%5D%5Barko_default_64ca1a89c2d61%5D%5Bq%5D%5B%5D=02%2F05%2F1912&arko_default_64ca19f9b29b5--filtreGroupes%5Bgroupes%5D%5B0%5D%5Barko_default_64ca1a89c2d61%5D%5Bextras%5D%5Bmode%5D=input#/_recherche-api/visionneuse-infos/arko_default_64ca19f9b29b5/arko_fiche_670540972518b/arko_default_64ca1b1754490/image/311373","fichiers":[{"titre":"Naissance - Marie-Louise Girard, 30 avril 1912, Paris (Archives de Paris, mairie du 5e arrondissement, 5N 242, acte n° 758, vue 7/27)","fichier":"Naissance - Marie-Louise Girard, 30 avril 1912, Paris.jpg","img":"img/R410_1.jpg","credit":"Archives de Paris. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"« L'an mil neuf cent douze, le deux mai à quatre heures du soir : Acte de naissance de Marie Louise Céline, Aveline Girard du sexe féminin ; née le trente avril dernier à onze heures du matin au domicile de ses père et mère ; fille de Louis Pierre Marie Girard âgé de vingt neuf ans, et de Marthe Marie Louise Breton âgée de vingt six ans, tous deux sans profession mariés domiciliés boulevard de l'Hôpital 32. Dressé par nous, Arthur Caire adjoint au maire, Officier de l'état civil du cinquième arrondissement de Paris, sur la présentation de l'enfant et la déclaration faite par le père en présence de Pauline Roux âgée de trente un ans, brodeuse, domiciliée quai Henri IV, 8, et de Maurice Roux âgé de trente un ans, garde républicain domicilié quai Henri IV, 8, témoins qui ont signé avec la déclarante [sic] et nous après lecture. » Signatures : Louis Girard, Roux, Pauline Roux, A. Caire. En marge : « 481. Mariée à Perpignan Pyrénées Orientales le dix août mil neuf cent trente deux avec Raymond Piquemal. » « 1037 - Décédée à Saint-Estève (Pyrénées-Orientales) le 21 décembre 1993 (le 22 décembre 1993). »"},"R411":{"id":"R411","abbr":"R411","titre":"Naissance - Lucienne Girard, 10 juillet 1913, Paris (Archives de Paris, mairie du 17e arrondissement, 17N 248, acte n° 1485, vue 25/31)","niveau":"acte","url":"https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-actes-detat-civil?arko_default_64ca19f9b29b5--filtreGroupes%5Bmode%5D=simple&arko_default_64ca19f9b29b5--filtreGroupes%5Bop%5D=AND&arko_default_64ca19f9b29b5--filtreGroupes%5Bgroupes%5D%5B0%5D%5Barko_default_64ca1a89c2d61%5D%5Bop%5D=AND&arko_default_64ca19f9b29b5--filtreGroupes%5Bgroupes%5D%5B0%5D%5Barko_default_64ca1a89c2d61%5D%5Bq%5D%5B%5D=11%2F07%2F1913&arko_default_64ca19f9b29b5--filtreGroupes%5Bgroupes%5D%5B0%5D%5Barko_default_64ca1a89c2d61%5D%5Bextras%5D%5Bmode%5D=input#/_recherche-api/visionneuse-infos/arko_default_64ca19f9b29b5/arko_fiche_67054b1141524/arko_default_64ca1b1754490/image/331538","fichiers":[],"montrer":true,"texte":"« Le dix Juillet mil neuf cent treize à une heure du matin est née boulevard Berthier 3, Lucienne Mélanie Cécile Honorine du sexe féminin de Louis Pierre Marie Girard, trente ans, propriétaire, et de Marthe Marie Louise Breton vingt-sept ans, sans profession, son épouse, domiciliés boulevard Berthier 3. Dressé par nous le douze Juillet mil neuf cent treize, deux heures et demie du soir, sur présentation de l'enfant et déclaration faite par le père. En présence de Alphonse Grosman [?] concierge, boulevard Berthier 3 et de Albert Regourd, marchand de vins rue des Dames 46 ; qui lecture faite ont signé avec le déclarant et Nous Charles Joseph Fergeau [?], adjoint au Maire du XVIIe arrondissement de Paris. » En marge : « 828. Mariée à Vaison la Romaine (Vaucluse) le quatre avril mil neuf cent trente six avec Pierre Vasselle. Le dix huit avril mil neuf cent trente six. » « 1951. Décédée à Salon de Provence (Bouches du Rhône) le 10 mai 2003. Le 26 mai 2003. »"},"R503":{"id":"R503","abbr":"R503","titre":"Mariage - Noël Payan et Marguerite Pouyol, 5 février 1739, Le Crestet (Archives départementales de Vaucluse, registre C1784, p. 104, vue 27)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/le_crestet/C1784","fichiers":[{"titre":"Mariage - Noël Payan et Marguerite Pouyol, 5 février 1739, Le Crestet (Archives départementales de Vaucluse, registre C1784, p. 104, vue 27)","fichier":"Mariage - Noël Payan et Marguerite Pouyol, 5 février 1739, Le Crestet.jpg","img":"img/R503_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":null,"lecture":"actes/R503.json"},"R526":{"id":"R526","abbr":"R526","titre":"Généalogie manuscrite de la branche Girard et Lyon (DK-DOC-37)","niveau":"document","url":"","fichiers":[{"titre":"Généalogie manuscrite de la branche Girard et Lyon (DK-DOC-37)","fichier":"DK-DOC-37 Généalogie manuscrite de la branche Girard et Lyon.jpg","img":"img/R526_1.jpg","credit":"Archives familiales. Tous droits réservés.","photo":false,"piste":false}],"montrer":true,"texte":null},"R527":{"id":"R527","abbr":"R527","titre":"Renseignements généalogiques écrits par Raymond Piquemal (DK-DOC-38)","niveau":"document","url":"","fichiers":[{"titre":"Renseignements généalogiques écrits par Raymond Piquemal (DK-DOC-38)","fichier":"DK-DOC-38 Renseignements généalogiques écrits par Raymond Piquemal.jpg","img":"img/R527_1.jpg","credit":"Archives familiales. Tous droits réservés.","photo":false,"piste":false}],"montrer":true,"texte":null},"R570":{"id":"R570","abbr":"R570","titre":"Mariage - Édouard Poyol et Antoinette Armand, 15 février 1705, Rasteau (Archives départementales de Vaucluse, registre R384, vue 23)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/rasteau/R384","fichiers":[{"titre":"Mariage - Édouard Poyol et Antoinette Armand, 15 février 1705, Rasteau (Archives départementales de Vaucluse, registre R384, vue 23)","fichier":"Mariage - Édouard Poyol et Antoinette Armand, 15 février 1705, Rasteau.jpg","img":"img/R570_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":null,"lecture":"actes/R570.json"},"R571":{"id":"R571","abbr":"R571","titre":"Mariage - Mathieu Poyol et Catherine Brun, 7 octobre 1663, Le Crestet (Archives départementales de Vaucluse, registre crestet_27240, vue 27)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/le_crestet/crestet_27240","fichiers":[{"titre":"Mariage - Mathieu Poyol et Catherine Brun, 7 octobre 1663, Le Crestet (Archives départementales de Vaucluse, registre crestet_27240, vue 27)","fichier":"Mariage - Mathieu Poyol et Catherine Brun, 7 octobre 1663, Le Crestet.jpg","img":"img/R571_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":null,"lecture":"actes/R571.json"},"R572":{"id":"R572","abbr":"R572","titre":"Mariage - Gaspard Poyol et Gabrielle Mailhet, 18 juillet 1621, Saint-Roman-de-Malegarde (Archives départementales de Vaucluse, registre Saint813, vue 6)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/st_roman_de_malegarde/Saint813","fichiers":[{"titre":"Mariage - Gaspard Poyol et Gabrielle Mailhet, 18 juillet 1621, Saint-Roman-de-Malegarde (Archives départementales de Vaucluse, registre Saint813, vue 6)","fichier":"Mariage - Gaspard Poyol et Gabrielle Mailhet, 18 juillet 1621, Saint-Roman-de-Malegarde.jpg","img":"img/R572_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":null,"lecture":"actes/R572.json"},"R615":{"id":"R615","abbr":"R615","titre":"Sépulture - Gaspard Poyol, 31 mars 1653, Le Crestet (Archives départementales de Vaucluse, registre crestet_27241, vue 20)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/le_crestet/crestet_27241","fichiers":[{"titre":"Sépulture - Gaspard Poyol, 31 mars 1653, Le Crestet (Archives départementales de Vaucluse, registre crestet_27241, vue 20)","fichier":"Sépulture - Gaspard Poyol, 31 mars 1653, Le Crestet.jpg","img":"img/R615_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":null,"lecture":"actes/R615.json"},"R616":{"id":"R616","abbr":"R616","titre":"Sépulture - Gabrielle Mailhet, 22 juillet 1635, Le Crestet (Archives départementales de Vaucluse, registre crestet_27241, vue 11)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/le_crestet/crestet_27241","fichiers":[{"titre":"Sépulture - Gabrielle Mailhet, 22 juillet 1635, Le Crestet (Archives départementales de Vaucluse, registre crestet_27241, vue 11)","fichier":"Sépulture - Gabrielle Mailhet, 22 juillet 1635, Le Crestet.jpg","img":"img/R616_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":null,"lecture":"actes/R616.json"},"R617":{"id":"R617","abbr":"R617","titre":"Sépulture - Louis Poyol, 4 avril 1633, Le Crestet (Archives départementales de Vaucluse, registre crestet_27241, vue 10)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/le_crestet/crestet_27241","fichiers":[{"titre":"Sépulture - Louis Poyol, 4 avril 1633, Le Crestet (Archives départementales de Vaucluse, registre crestet_27241, vue 10)","fichier":"Sépulture - Louis Poyol, 4 avril 1633, Le Crestet.jpg","img":"img/R617_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":null},"R618":{"id":"R618","abbr":"R618","titre":"Baptême - Mathieu Poyol, 20 septembre 1632, Le Crestet (Archives départementales de Vaucluse, registre crestet_27239, p. acte 171, vue 22)","niveau":"acte","url":"https://v-earchives.vaucluse.fr/series/etat_civil/le_crestet/crestet_27239","fichiers":[{"titre":"Baptême - Mathieu Poyol, 20 septembre 1632, Le Crestet (Archives départementales de Vaucluse, registre crestet_27239, p. acte 171, vue 22)","fichier":"Baptême - Mathieu Poyol, 20 septembre 1632, Le Crestet.jpg","img":"img/R618_1.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":null,"lecture":"actes/R618.json"},"R677":{"id":"R677","abbr":"R677","titre":"Siège du Crestet, juillet 1563 (Louis de Pérussis, Histoire des guerres du Comté Venaissin, dans d'Aubais, Pièces fugitives, tome I, 1759, p. 46 et 49)","niveau":"document","url":"https://archive.org/details/bub_gb_K_BJAAAAcAAJ/page/n196","fichiers":[{"titre":"Siège du Crestet, juillet 1563 (Louis de Pérussis, Histoire des guerres du Comté Venaissin, dans d'Aubais, Pièces fugitives, tome I, 1759, p. 46 et 49)","fichier":"Livre - Siège du Crestet en juillet 1563, Pérussis p1.jpg","img":"img/R677_1.jpg","credit":"Livre du domaine public, numérisé sur archive.org. Image réduite.","photo":false,"piste":false},{"titre":"Siège du Crestet, juillet 1563 (Louis de Pérussis, Histoire des guerres du Comté Venaissin, dans d'Aubais, Pièces fugitives, tome I, 1759, p. 46 et 49)","fichier":"Livre - Siège du Crestet en juillet 1563, Pérussis p2.jpg","img":"img/R677_2.jpg","credit":"Livre du domaine public, numérisé sur archive.org. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"P. 49 : « Les ennemis ayant mis ensuite le siége devant Crestet, au diocèse de Vaison, lieu assez fort par sa situation, avec quinze cents fantassins, cinq cents chevaux, & quatre piéces de canon, l'attaquerent si rudement, qu'en peu de temps la brêche fut assés grande pour donner l'assaut » [...] « ils furent repoussés si vigoureusement qu'ils furent contraints de se retirer, & d'abandonner leur entreprise, après avoir laissé cent de leurs hommes dans nos fossés. Le capitaine Benasc, Piémontois, qui commandoit dans cette place, s'aquita parfaitement de son devoir. Dans ce siége, les femmes même deffendoient leurs murailles, accabloient de pierres les assiégeans, & nos soldats après cette action vive rapelloient les ennemis, leur offroient la restitution de toutes leurs bales & boulets, à condition qu'ils remonteroient à l'assaut »."},"R678":{"id":"R678","abbr":"R678","titre":"Prise du village du Crestet, décembre 1574 (Louis de Pérussis, Histoire des guerres du Comté Venaissin, dans d'Aubais, Pièces fugitives, tome I, 1759, p. 169)","niveau":"document","url":"https://archive.org/details/bub_gb_K_BJAAAAcAAJ/page/n316","fichiers":[{"titre":"Prise du village du Crestet, décembre 1574 (Louis de Pérussis, Histoire des guerres du Comté Venaissin, dans d'Aubais, Pièces fugitives, tome I, 1759, p. 169)","fichier":"Livre - Prise du village du Crestet en décembre 1574, Pérussis.jpg","img":"img/R678_1.jpg","credit":"Livre du domaine public, numérisé sur archive.org. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"« Les adversaires prirent par escalade Crestet près de Vaison, mais non le château ; le roy y envoya le duc de Guise qui partit d'Avignon le 9. Villeclaire le suivit ; mais à leur aproche les adversaires se retirerent »."},"R679":{"id":"R679","abbr":"R679","titre":"Siège du Crestet, 1563 (Justin, Histoire des guerres excitées dans le Comté Venaissin, édition de 1859, p. 189)","niveau":"document","url":"https://archive.org/details/histoiredesguer00boudgoog/page/n229","fichiers":[{"titre":"Siège du Crestet, 1563 (Justin, Histoire des guerres excitées dans le Comté Venaissin, édition de 1859, p. 189)","fichier":"Livre - Siège du Crestet en 1563, Justin p1.jpg","img":"img/R679_1.jpg","credit":"Livre du domaine public, numérisé sur archive.org. Image réduite.","photo":false,"piste":false},{"titre":"Siège du Crestet, 1563 (Justin, Histoire des guerres excitées dans le Comté Venaissin, édition de 1859, p. 189)","fichier":"Livre - Siège du Crestet en 1563, Justin p2.jpg","img":"img/R679_2.jpg","credit":"Livre du domaine public, numérisé sur archive.org. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"P. 189 : « ils furent vigoureusement repoussés par les assiégés, qui, hommes et femmes, firent tomber sur eux une grêle de balles, de pierres et de pots à feu. Il en resta sur la brêche environ 150 ». P. 321 : « les huguenots prirent le Crestet par escalade, sans pouvoir forcer le château défendu par Goubert »."},"R680":{"id":"R680","abbr":"R680","titre":"Jacques Cortès, évêque de Vaison, au château du Crestet (Boyer de Sainte-Marthe, Histoire de l'église cathédrale de Vaison, 1731, p. 187 et 188)","niveau":"document","url":"https://archive.org/details/bub_gb_4jFOAAAAYAAJ/page/n208","fichiers":[{"titre":"Jacques Cortès, évêque de Vaison, au château du Crestet (Boyer de Sainte-Marthe, Histoire de l'église cathédrale de Vaison, 1731, p. 187 et 188)","fichier":"Livre - L'évêque Jacques Cortès au château du Crestet, mort en 1570 p1.jpg","img":"img/R680_1.jpg","credit":"Livre du domaine public, numérisé sur archive.org. Image réduite.","photo":false,"piste":false},{"titre":"Jacques Cortès, évêque de Vaison, au château du Crestet (Boyer de Sainte-Marthe, Histoire de l'église cathédrale de Vaison, 1731, p. 187 et 188)","fichier":"Livre - L'évêque Jacques Cortès au château du Crestet, mort en 1570 p2.jpg","img":"img/R680_2.jpg","credit":"Livre du domaine public, numérisé sur archive.org. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"« Jacques Cortés n'ayant point de Maison dans cette Ville Episcopale étoit obligé de demeurer dans le Château du Crestet » [...] « Jacques Cortés mourut au Château du Crestet l'an 1570. & fut enseveli dans l'Eglise Parroissielle de ce Village »."},"R624":{"id":"R624","abbr":"R624","titre":"Geneanet, arbre de Benoît Beitz (benoitbeitz), qui cite les notaires de Vaison, du Crestet et de Malaucène : Archives départementales de Vaucluse, 3 E 70, 3 E 26 et 3 E 43","niveau":"relire","url":"https://gw.geneanet.org/benoitbeitz","fichiers":[]},"R625":{"id":"R625","abbr":"R625","titre":"Testament - Claude Poyol, 4 février 1552, Vaison (Archives départementales de Vaucluse, 3 E 70/1051, fol. 58 ; photographie de Benoît Beitz sur Geneanet)","niveau":"acte","url":"https://gw.geneanet.org/benoitbeitz","fichiers":[]},"R626":{"id":"R626","abbr":"R626","titre":"Testament - Claude Poyol, 19 septembre 1593, Vaison (Archives départementales de Vaucluse, 3 E 70/1227, fol. 190 v° ; photographie de Benoît Beitz sur Geneanet)","niveau":"acte","url":"https://gw.geneanet.org/benoitbeitz","fichiers":[]},"R627":{"id":"R627","abbr":"R627","titre":"Quittance - Communauté du Crestet, chez Alexandre Poyol, 4 juin 1424 (Archives départementales de Vaucluse, 3 E 43/98, fol. 15 v° ; photographie de Benoît Beitz sur Geneanet)","niveau":"acte","url":"https://gw.geneanet.org/benoitbeitz","fichiers":[]},"R628":{"id":"R628","abbr":"R628","titre":"Vente - Alexandre et Antoine Poyol, frères, octobre 1426 (Archives départementales de Vaucluse, 3 E 43/97, fol. 29 ; photographie de Benoît Beitz sur Geneanet)","niveau":"acte","url":"https://gw.geneanet.org/benoitbeitz","fichiers":[]},"R629":{"id":"R629","abbr":"R629","titre":"Nouveau bail - L'évêque de Vaison à Alexandre Poyol, 2 décembre 1426 (Archives départementales de Vaucluse, 3 E 43/98, fol. 80 ; photographie de Benoît Beitz sur Geneanet)","niveau":"acte","url":"https://gw.geneanet.org/benoitbeitz","fichiers":[]},"R630":{"id":"R630","abbr":"R630","titre":"Nouveau bail - Antoine Poyol, 7 novembre 1457 (Archives départementales de Vaucluse, 3 E 70/889, fol. 69 ; photographie de Benoît Beitz sur Geneanet)","niveau":"acte","url":"https://gw.geneanet.org/benoitbeitz","fichiers":[]},"R631":{"id":"R631","abbr":"R631","titre":"Acte - Antoinette, veuve de Pierre Poyol, et son fils Antoine, 26 mars 1462 (Archives départementales de Vaucluse, 3 E 70/890, fol. 256 v° ; photographie de Benoît Beitz sur Geneanet)","niveau":"acte","url":"https://gw.geneanet.org/benoitbeitz","fichiers":[]},"R632":{"id":"R632","abbr":"R632","titre":"Testament - Isabelle Chardonet, femme d'Antoine Poyol, 22 février 1501, Le Crestet (Archives départementales de Vaucluse, 3 E 70/914, fol. 33 ; photographie de Benoît Beitz sur Geneanet)","niveau":"acte","url":"https://gw.geneanet.org/benoitbeitz","fichiers":[]},"R633":{"id":"R633","abbr":"R633","titre":"Contrats de mariage - Gauthier Duffrene et Finette Poyol ; Noé Poyol et Christolle Duffrene, 10 février 1602 (Archives départementales de Vaucluse, 3 E 70/289, fol. 45 à 51 ; photographie de Benoît Beitz sur Geneanet)","niveau":"acte","url":"https://gw.geneanet.org/benoitbeitz","fichiers":[]},"R634":{"id":"R634","abbr":"R634","titre":"Auguste Le Sourd, « Notes sur l'ancienne paroisse de Notre-Dame des Plans, sous Aubenas », Revue du Vivarais, tome 24, 1917, p. 378 à 380 et 388","niveau":"document","url":"https://archive.org/details/revuehistoriquevivaraisillu24/page/n417","fichiers":[]},"R385":{"id":"R385","abbr":"R385","titre":"Mariage - Jean Lyon et Marie Magdeleine Bérenger, 7 novembre 1775, Rousset-les-Vignes (Archives départementales de la Drôme, mariages 1733-1792, 5 Mi 324/R3, mariage, média 73)","niveau":"acte","url":"https://archives.ladrome.fr/ark:/24626/9c8hftsr7g0l/5b050cd0-14f8-4cf0-be7e-1959fe29568a","fichiers":[{"titre":"Mariage - Jean Lyon et Marie Magdeleine Bérenger, 7 novembre 1775, Rousset-les-Vignes (Archives départementales de la Drôme, mariages 1733-1792, 5 Mi 324/R3, mariage, média 73)","fichier":"Mariage - Jean Lyon et Marie Magdeleine Bérenger, 7 novembre 1775, Rousset-les-Vignes.jpg","img":"img/R385_1.jpg","credit":"Archives départementales de la Drôme. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Mariage du 7 novembre 1775 dans l'église de Rousset. « jean Leon fils naturel et legitime de jean leon mtre marechal habitant de cette dte parroisse et de fû francoise Bouchet », et « marie magdelene fille legitime de Bernard Berenger menager habitant de cette dte parroisse, et de fû catherine Delaye ». Les mariés sont assistés de leurs pères et ont reçu les sacrements. Témoins : Joseph Cherpini [?], consul, et Jean Louis Aubenas, maître maçon. L'époux signe « Leon ». L'épouse et les pères ne savent pas signer.","lecture":"actes/R385.json"},"R384":{"id":"R384","abbr":"R384","titre":"Baptême - Jean Louis Hilarion Lyon, 15 novembre 1784, Rousset-les-Vignes (Archives départementales de la Drôme, baptêmes 1780-1792, 5 Mi 324/R5, baptême, média 24)","niveau":"acte","url":"https://archives.ladrome.fr/ark:/24626/gvwnm5q9p4zd/725d0748-8774-4929-a332-654a526da2ed","fichiers":[{"titre":"Baptême - Jean Louis Hilarion Lyon, 15 novembre 1784, Rousset-les-Vignes (Archives départementales de la Drôme, baptêmes 1780-1792, 5 Mi 324/R5, baptême, média 24)","fichier":"Baptême - Jean Louis Hilarion Lyon, 15 novembre 1784, Rousset-les-Vignes.jpg","img":"img/R384_1.jpg","credit":"Archives départementales de la Drôme. Image réduite.","photo":false,"piste":false}],"montrer":true,"texte":"Baptême du 15 novembre 1784 dans l'église de Rousset. « Jean loüis ylarion Lyon, fils legitime de jean Leon mtre serrurier, et de marie magdelaine Beranger », né la veille. Parrain : Jean Louis Aubenas, maître maçon du lieu. Marraine : Marianne Monier, du lieu. Le père signe « Leon ». Signent aussi Aubenas, Monier et Long, curé.","lecture":"actes/R384.json"}},"personnes":{"@J720@":{"id":"@J720@","nom":"Noël Poyol","prenom":"Noël","nomFamille":"Poyol","autresNoms":["Noé Poyol"],"sexe":"M","vivant":false,"faits":[],"sources":["R626","R633"],"notes":["Héritier de son père en 1593. Il épouse Christolle Duffrene par contrat du 10 février 1602."],"photos":[],"documents":[],"pistes":[],"famc":["@K316@"],"fams":[],"parents":[{"famille":"@K316@","pere":"@J705@","mere":"@J706@","niveauPere":"acte","niveauMere":"acte","note":"Nommé dans le testament de Claude en 1593.","sources":["R626"],"principale":true,"auto":false}],"horsArbre":false},"@J712@":{"id":"@J712@","nom":"Antoinette","prenom":"Antoinette","nomFamille":"","autresNoms":[],"sexe":"F","vivant":false,"faits":[],"sources":["R631"],"notes":["Veuve en 1462, elle vend avec son fils Antoine une maison du Crestet, située entre la rue du four et la rue du château, et une pierre à garder l'huile."],"photos":[],"documents":[],"pistes":[],"famc":[],"fams":["@K319@"],"parents":[],"horsArbre":false},"@I6000000005945645557@":{"id":"@I6000000005945645557@","nom":"Gérard Karsenti","prenom":"Gérard","nomFamille":"Karsenti","autresNoms":[],"sexe":"M","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000005945645562@"],"famc":[],"parents":[],"horsArbre":true},"@I6000000227016166113@":{"id":"@I6000000227016166113@","nom":"Mélanie Laurencie Girard","prenom":"Mélanie Laurencie","nomFamille":"Girard","autresNoms":["Melanie Girard","Melanie Signoret","Mélanie Laurence Girard"],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"23 OCT 1864","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R372"],"niveau":"acte","note":""},{"type":"DEAT","date":"7 DEC 1896","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R373"],"niveau":"acte","note":"Au Faubourg, rue des Halles, 32 ans."}],"sources":["R139","S23","R372","R373"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@F6000000227016388909@"],"fams":[],"parents":[{"famille":"@F6000000227016388909@","pere":"@I6000000227016388904@","mere":"@I6000000227016357964@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R372","R373"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000005961736788@":{"id":"@I6000000005961736788@","nom":"Lydie Quinta","prenom":"Lydie","nomFamille":"Quinta","autresNoms":[],"sexe":"F","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000005961736792@"],"famc":[],"parents":[],"horsArbre":false},"@J709@":{"id":"@J709@","nom":"Antoine Poyol","prenom":"Antoine","nomFamille":"Poyol","autresNoms":["Antoine Puoli"],"sexe":"M","vivant":false,"faits":[],"sources":["R632","R624","R631","R630"],"notes":["L'arbre en ligne le dit noble et encore vivant en 1502.","Noble du Crestet. Le 7 novembre 1457, il confie deux terres et une vigne à un laboureur, contre une redevance payable chaque année à Noël. Il reçoit deux poules comme droit d'entrée. En 1462, il vend une maison du Crestet avec sa mère."],"photos":[],"documents":[],"pistes":[],"famc":["@K319@"],"fams":["@K318@"],"parents":[{"famille":"@K319@","pere":"@J711@","mere":"@J712@","niveauPere":"acte","niveauMere":"acte","note":"L'acte du 26 mars 1462 nomme Antoinette, veuve de noble Pierre Poyol, et Antoine, son fils. En 1501, la femme d'Antoine demande à être enterrée dans la tombe de noble Pierre Poyol, père de son mari.","sources":["R631","R632"],"principale":true,"auto":false}],"horsArbre":false},"@J726@":{"id":"@J726@","nom":"Jeanne Poyol","prenom":"Jeanne","nomFamille":"Poyol","autresNoms":[],"sexe":"F","vivant":false,"faits":[],"sources":["R632"],"notes":["Sa mère lui lègue huit florins en 1501, et une part de ses robes et de ses bijoux."],"photos":[],"documents":[],"pistes":[],"famc":["@K318@"],"fams":[],"parents":[{"famille":"@K318@","pere":"@J709@","mere":"@J710@","niveauPere":"acte","niveauMere":"acte","note":"Nommée dans le testament d'Isabelle en 1501.","sources":["R632"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000005946302221@":{"id":"@I6000000005946302221@","nom":"Alain Piquemal","prenom":"Alain","nomFamille":"Piquemal","autresNoms":[],"sexe":"M","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":[],"famc":["@F6000000005946322041@"],"parents":[{"famille":"@F6000000005946322041@","pere":"@I6000000005946322036@","mere":"@I6000000005946322043@","niveauPere":"connu","niveauMere":"connu","note":"","sources":[],"principale":true,"auto":false}],"horsArbre":false},"@I6000000006114250162@":{"id":"@I6000000006114250162@","nom":"Danièle Magnin","prenom":"Danièle","nomFamille":"Magnin","autresNoms":[],"sexe":"F","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000006114250166@"],"famc":[],"parents":[],"horsArbre":false},"@J713@":{"id":"@J713@","nom":"Alexandre Poyol","prenom":"Alexandre","nomFamille":"Poyol","autresNoms":["Alexandre Puoli","Alexandre Puyoli"],"sexe":"M","vivant":false,"faits":[],"sources":["R627","R628","R629"],"notes":["Noble du Crestet. En 1424, un acte de la communauté du village est passé dans sa maison. En octobre 1426, il vend une terre avec son frère Antoine. Le 2 décembre 1426, l'évêque de Vaison, seigneur du Crestet, lui donne un bien à cens."],"photos":[],"documents":[],"pistes":[],"famc":[],"fams":["@K320@"],"parents":[],"horsArbre":false},"@I6000000005962024698@":{"id":"@I6000000005962024698@","nom":"Christine Briu","prenom":"Christine","nomFamille":"Briu","autresNoms":[],"sexe":"F","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000005962024702@"],"famc":[],"parents":[],"horsArbre":false},"@J19@":{"id":"@J19@","nom":"Noël Payan","prenom":"Noël","nomFamille":"Payan","autresNoms":[],"sexe":"M","vivant":false,"faits":[{"type":"DEAT","date":"BEF 6 AUG 1770","lieu":"","valeur":"","sources":["R151"],"niveau":"acte","note":"Dit « feu » (déjà mort) dans l'acte de cette date."}],"sources":["R151","R503"],"notes":["Du Crestet. Mort avant août 1770."],"photos":[],"documents":[],"pistes":[],"famc":[],"fams":["@K10@"],"parents":[],"horsArbre":true},"@I6000000016250069400@":{"id":"@I6000000016250069400@","nom":"(Paul) Martial Girard","prenom":"(Paul) Martial","nomFamille":"Girard","autresNoms":["Paul Martial Girard"],"sexe":"M","vivant":false,"faits":[{"type":"OCCU","date":"","lieu":"","valeur":"pâtissier","sources":["R139"],"niveau":"temoignage","note":""},{"type":"BIRT","date":"15 DEC 1854","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R369"],"niveau":"acte","note":"Grande rue du Faubourg."},{"type":"DEAT","date":"17 NOV 1927","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R377","R139"],"niveau":"acte","note":"Table des décès ; mémoires de Louis Girard."},{"type":"OCCU","date":"1881","lieu":"Avignon, Vaucluse, France","valeur":"Confiseur, 13 rue de la République","sources":["R375"],"niveau":"acte","note":""}],"sources":["R139","S14","S23","S51","R369","R377","R375"],"notes":["Son acte de naissance porte la mention d'un mariage à Nyons en 1909 avec Marie Louise Reynier. Elle vise sans doute un autre Paul Martial Girard, né à Vaison en mai 1854, fils d'Auguste Martial."],"photos":[],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":["@F6000000227016388909@"],"fams":["@F6000000016250069404@"],"parents":[{"famille":"@F6000000227016388909@","pere":"@I6000000227016388904@","mere":"@I6000000227016357964@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R369","R375"],"principale":true,"auto":false}],"histoire":"histoires/martial-girard.json","vie":"Confiseur et pâtissier à Avignon, puis à Beaucaire. Père de Louis Girard.","horsArbre":false},"@I6000000005946322036@":{"id":"@I6000000005946322036@","nom":"Raymond Piquemal II","prenom":"Raymond","nomFamille":"Piquemal","autresNoms":["dit « Daddy »"],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"3 JUL 1911","lieu":"Estagel, Pyrénées-Orientales, France","valeur":"","sources":["R46","R140","S49"],"niveau":"acte","note":"à 2 h 30 du matin"},{"type":"DEAT","date":"30 JAN 1991","lieu":"Perpignan, Pyrénées-Orientales, France","valeur":"","sources":["R46"],"niveau":"officiel","note":"Acte n° 238 (fichier de l'INSEE)."}],"sources":["R140","S11","R46","S49","R410"],"notes":[],"photos":[{"titre":"Photo de mariage, Raymond Piquemal II et Marie-Louise Girard","fichier":"d029.jpg","img":"img/d029.jpg","credit":"Archives familiales. Tous droits réservés.","photo":true,"piste":false}],"documents":[],"pistes":[],"famc":[],"fams":["@F6000000005946322041@"],"parents":[],"horsArbre":true},"@M0322@":{"id":"@M0322@","nom":"Marthe Marie Louise Breton","prenom":"Marthe Marie Louise","nomFamille":"Breton","autresNoms":["Marthe Breton"],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"6 SEP 1885","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S14","S11"],"niveau":"acte","note":""},{"type":"DEAT","date":"19 MAR 1963","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S22","S26"],"niveau":"document","note":""}],"sources":["R139","S11","S14","S22","S26","R410","R411"],"notes":[],"photos":[{"titre":"Marthe Breton et Louis Girard, film de famille","fichier":"d047.jpg","img":"img/d047.jpg","credit":"Archives familiales. Tous droits réservés.","photo":true,"piste":false},{"titre":"Pounet et Marthe Breton, film de famille 1956","fichier":"d034.jpg","img":"img/d034.jpg","credit":"Archives familiales. Tous droits réservés.","photo":true,"piste":false}],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Faire-part de décès de Madame Louis Girard, née Marthe Breton","fichier":"d008.jpg","img":"img/d008.jpg","credit":"Archives familiales. Tous droits réservés.","photo":false,"piste":false}],"pistes":[],"famc":[],"fams":["@F6000000006114282045@"],"parents":[],"horsArbre":true},"@J626@":{"id":"@J626@","nom":"Mathieu Poyol","prenom":"Mathieu","nomFamille":"Poyol","autresNoms":[],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"20 SEP 1632","lieu":"Le Crestet, Vaucluse, France","valeur":"","sources":["R618"],"niveau":"acte","note":"Baptisé ce jour-là."},{"type":"DEAT","date":"BEF 15 FEB 1705","lieu":"","valeur":"","sources":["R570"],"niveau":"acte","note":"Dit « feu » (déjà mort) dans l'acte de cette date."}],"sources":["R570","R571","R618"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@K277@"],"fams":["@K275@"],"parents":[{"famille":"@K277@","pere":"@J630@","mere":"@J631@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents au mariage de 1663. Ils sont du Crestet.","sources":["R571"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000005945285917@":{"id":"@I6000000005945285917@","nom":"Dominique Piquemal","prenom":"Dominique","nomFamille":"Piquemal","autresNoms":[],"sexe":"F","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000005945645562@"],"famc":["@F6000000005946322041@"],"parents":[{"famille":"@F6000000005946322041@","pere":"@I6000000005946322036@","mere":"@I6000000005946322043@","niveauPere":"connu","niveauMere":"connu","note":"","sources":[],"principale":true,"auto":false}],"horsArbre":false},"@G02@":{"id":"@G02@","nom":"Marie Thérèse Payan","prenom":"Marie Thérèse","nomFamille":"Payan","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"17 SEP 1784","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R142"],"niveau":"acte","note":""},{"type":"DEAT","date":"22 JAN 1844","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R243"],"niveau":"acte","note":""}],"sources":["R58","R59","R142","R151","R243"],"notes":[],"photos":[],"documents":[{"titre":"Acte de mariage - Pierre Girard et Catherine Marie Bigonet, 3 septembre 1828, Vaison","fichier":"d017.jpg","img":"img/d017.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de décès - Pierre Joseph Girard, 22 juillet 1838, Vaison p1","fichier":"d018.jpg","img":"img/d018.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de décès - Pierre Joseph Girard, 22 juillet 1838, Vaison p2","fichier":"d019.jpg","img":"img/d019.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":["@K02@"],"fams":["@GF1@"],"parents":[{"famille":"@K02@","pere":"@J03@","mere":"@J04@","niveauPere":"acte","niveauMere":"acte","note":"Mariage de 1770 ; parents de Marie Thérèse Payan (1801).","sources":["R142","R151"],"principale":true,"auto":false}],"horsArbre":false},"@J449@":{"id":"@J449@","nom":"Antoinette Armand","prenom":"Antoinette","nomFamille":"Armand","autresNoms":["Antoinette Arman"],"sexe":"F","vivant":false,"faits":[],"sources":["R503","R570"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":[],"fams":["@K183@"],"parents":[],"horsArbre":true},"@J723@":{"id":"@J723@","nom":"Finette Poyol","prenom":"Finette","nomFamille":"Poyol","autresNoms":[],"sexe":"F","vivant":false,"faits":[],"sources":["R626","R633"],"notes":["Elle épouse Gauthier Duffrene par contrat du 10 février 1602."],"photos":[],"documents":[],"pistes":[],"famc":["@K316@"],"fams":[],"parents":[{"famille":"@K316@","pere":"@J705@","mere":"@J706@","niveauPere":"acte","niveauMere":"acte","note":"Nommée dans le testament de Claude en 1593.","sources":["R626"],"principale":true,"auto":false}],"horsArbre":false},"@J627@":{"id":"@J627@","nom":"Catherine Brun","prenom":"Catherine","nomFamille":"Brun","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"DEAT","date":"BEF 15 FEB 1705","lieu":"","valeur":"","sources":["R570"],"niveau":"acte","note":"Dite « feue » (déjà morte) dans l'acte de cette date."}],"sources":["R570","R571"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":[],"fams":["@K275@"],"parents":[],"horsArbre":true},"@J04@":{"id":"@J04@","nom":"Marie Thérèse Rusticule Gontard","prenom":"Marie Thérèse Rusticule","nomFamille":"Gontard","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"24 NOV 1751","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R180"],"niveau":"acte","note":""}],"sources":["R151","R180","R155"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":[],"fams":["@K02@"],"parents":[],"horsArbre":true},"@I6000000005945646859@":{"id":"@I6000000005945646859@","nom":"Louis Piquemal","prenom":"Louis","nomFamille":"Piquemal","autresNoms":[],"sexe":"M","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000006114303021@"],"famc":["@F6000000005946322041@"],"parents":[{"famille":"@F6000000005946322041@","pere":"@I6000000005946322036@","mere":"@I6000000005946322043@","niveauPere":"connu","niveauMere":"connu","note":"","sources":[],"principale":true,"auto":false}],"horsArbre":false},"@J20@":{"id":"@J20@","nom":"Marguerite Pouyol","prenom":"Marguerite","nomFamille":"Pouyol","autresNoms":["Marguerite Peyrol","Marguerite Poyol"],"sexe":"F","vivant":false,"faits":[],"sources":["R151","R503"],"notes":["L'acte de 1739 écrit Pouyol. Celui de 1770 écrit Peyrol. Elle et son mari étaient parents ou alliés au quatrième degré : l'évêque leur a accordé une dispense."],"photos":[],"documents":[],"pistes":[],"famc":["@K183@"],"fams":["@K10@"],"parents":[{"famille":"@K183@","pere":"@J448@","mere":"@J449@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents au mariage de 1739.","sources":["R503"],"principale":true,"auto":false}],"horsArbre":false},"@M0739@":{"id":"@M0739@","nom":"Catherine Marie Bigonet","prenom":"Catherine Marie","nomFamille":"Bigonet","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"14 FEB 1807","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R58","R60"],"niveau":"acte","note":""},{"type":"OCCU","date":"1828","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"Couturière","sources":["R58"],"niveau":"acte","note":""},{"type":"DEAT","date":"7 SEP 1882","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R249"],"niveau":"acte","note":"Grande rue du Faubourg."}],"sources":["S51","R58","R60","R249"],"notes":[],"photos":[],"documents":[{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de mariage - Pierre Girard et Catherine Marie Bigonet, 3 septembre 1828, Vaison","fichier":"d017.jpg","img":"img/d017.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de mariage - Florent Amable Lebrun et Catherine Marie Bigonet, 25 septembre 1839, Vaison p1","fichier":"d020.jpg","img":"img/d020.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de mariage - Florent Amable Lebrun et Catherine Marie Bigonet, 25 septembre 1839, Vaison p2","fichier":"d021.jpg","img":"img/d021.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":[],"fams":["@N0173@"],"parents":[],"horsArbre":true},"@J707@":{"id":"@J707@","nom":"Guillaume Poyol","prenom":"Guillaume","nomFamille":"Poyol","autresNoms":["Guillaume Puole"],"sexe":"M","vivant":false,"faits":[{"type":"DEAT","date":"BEF 4 FEB 1552","lieu":"","valeur":"","sources":["R625"],"niveau":"acte","note":"Dit mort dans le testament de son fils."}],"sources":["R624","R632","R625"],"notes":["D'après l'arbre en ligne, il fait son testament à Malaucène en 1513 (3 E 43/132, fol. 250), puis à Vaison en 1544 (3 E 70/979, fol. 71 v°).","Il est dit noble et déjà mort dans le testament de son fils, le 4 février 1552."],"photos":[],"documents":[],"pistes":[],"famc":["@K318@"],"fams":["@K317@"],"parents":[{"famille":"@K318@","pere":"@J709@","mere":"@J710@","niveauPere":"acte","niveauMere":"acte","note":"Dans son testament du 22 février 1501, Isabelle, femme de noble Antoine Poyol, fait héritiers ses fils Olivier et Guillaume.","sources":["R632"],"principale":true,"auto":false}],"horsArbre":false},"@J708@":{"id":"@J708@","nom":"Jeanne Cartel","prenom":"Jeanne","nomFamille":"Cartel","autresNoms":["Jeanne Collete [?]"],"sexe":"F","vivant":false,"faits":[],"sources":["R624"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":[],"fams":["@K317@"],"parents":[],"horsArbre":true},"@J724@":{"id":"@J724@","nom":"Olivier Poyol","prenom":"Olivier","nomFamille":"Poyol","autresNoms":[],"sexe":"M","vivant":false,"faits":[],"sources":["R632"],"notes":["Héritier de sa mère en 1501, à parts égales avec son frère Guillaume. Il est déjà marié."],"photos":[],"documents":[],"pistes":[],"famc":["@K318@"],"fams":[],"parents":[{"famille":"@K318@","pere":"@J709@","mere":"@J710@","niveauPere":"acte","niveauMere":"acte","note":"Nommé dans le testament d'Isabelle en 1501.","sources":["R632"],"principale":true,"auto":false}],"horsArbre":false},"@M0632@":{"id":"@M0632@","nom":"Pierre Girard","prenom":"Pierre","nomFamille":"Girard","autresNoms":["Girard"],"sexe":"M","vivant":false,"faits":[{"type":"DEAT","date":"22 JUL 1838","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R59","S51"],"niveau":"acte","note":"Quartier de Sus-Auze, à 7 h du matin ; acte n° 95."},{"type":"BIRT","date":"5 AUG 1803","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R58"],"niveau":"acte","note":""},{"type":"OCCU","date":"1828","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"Maçon","sources":["R58"],"niveau":"acte","note":""},{"type":"OCCU","date":"1829","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"Maçon","sources":["R378"],"niveau":"acte","note":"Signe « pier Girard »."}],"sources":["R139","S51","R58","R59","R378"],"notes":["Père de Pierre ; clarinettiste (mémoires de Louis Girard)."],"photos":[],"documents":[{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de mariage - Pierre Girard et Catherine Marie Bigonet, 3 septembre 1828, Vaison","fichier":"d017.jpg","img":"img/d017.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de décès - Pierre Joseph Girard, 22 juillet 1838, Vaison p1","fichier":"d018.jpg","img":"img/d018.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de décès - Pierre Joseph Girard, 22 juillet 1838, Vaison p2","fichier":"d019.jpg","img":"img/d019.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":["@GF1@"],"fams":["@N0173@"],"parents":[{"famille":"@GF1@","pere":"@G01@","mere":"@G02@","niveauPere":"acte","niveauMere":"acte","note":"Actes de mariage (n° 120, 1828) et de décès (n° 95, 1838), Vaison.","sources":["R58","R59"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000006114303017@":{"id":"@I6000000006114303017@","nom":"Lise Gremillot","prenom":"Lise","nomFamille":"Gremillot","autresNoms":[],"sexe":"F","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000006114303021@"],"famc":[],"parents":[],"horsArbre":false},"@J631@":{"id":"@J631@","nom":"Gabrielle Mailhet","prenom":"Gabrielle","nomFamille":"Mailhet","autresNoms":[],"sexe":"F","vivant":false,"faits":[{"type":"DEAT","date":"22 JUL 1635","lieu":"Le Crestet, Vaucluse, France","valeur":"","sources":["R616"],"niveau":"acte","note":"Enterrée ce jour-là dans l'église du Crestet."}],"sources":["R571","R616"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":[],"fams":["@K277@"],"parents":[],"horsArbre":false},"@J721@":{"id":"@J721@","nom":"Peyrone Poyol","prenom":"Peyrone","nomFamille":"Poyol","autresNoms":[],"sexe":"F","vivant":false,"faits":[],"sources":["R626"],"notes":["En 1593, elle est la femme de Géronton Aury, de Pernes. Un habitant du Crestet l'avait blessée ; son père lui avait fait un procès et avait reçu cent florins."],"photos":[],"documents":[],"pistes":[],"famc":["@K316@"],"fams":[],"parents":[{"famille":"@K316@","pere":"@J705@","mere":"@J706@","niveauPere":"acte","niveauMere":"deduit","note":"Nommée dans le testament de Claude en 1593.","sources":["R626"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000005946302204@":{"id":"@I6000000005946302204@","nom":"Raymond Piquemal III","prenom":"Raymond","nomFamille":"Piquemal III","autresNoms":[],"sexe":"M","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000005961736792@"],"famc":["@F6000000005946322041@"],"parents":[{"famille":"@F6000000005946322041@","pere":"@I6000000005946322036@","mere":"@I6000000005946322043@","niveauPere":"connu","niveauMere":"connu","note":"","sources":[],"principale":true,"auto":false}],"horsArbre":false},"@J630@":{"id":"@J630@","nom":"Gaspard Poyol","prenom":"Gaspard","nomFamille":"Poyol","autresNoms":[],"sexe":"M","vivant":false,"faits":[{"type":"DEAT","date":"31 MAR 1653","lieu":"Le Crestet, Vaucluse, France","valeur":"","sources":["R615"],"niveau":"acte","note":"Enterré ce jour-là dans l'église du Crestet. L'acte le dit noble."},{"type":"BIRT","date":"AFT SEP 1579","lieu":"Le Crestet, Vaucluse, France","valeur":"","sources":["R626"],"niveau":"deduit","note":"Il a moins de quatorze ans en septembre 1593."}],"sources":["R571","R615","R626","R624"],"notes":["Il est qualifié de noble en 1621 et en 1663. Un autre fils, noble Antoine Poyol, épouse Marie Gauchier au Crestet le 29 juin 1663.","Un arbre en ligne lui donne un premier contrat de mariage, avec Catherine Barbier, à Mormoiron le 11 mai 1608, devant maître Hiérosme Barbeyrassi, et le métier de cardeur à laine. Le contrat avec Gabrielle Mailhet est passé à Cairanne, devant maître Jean Faravel, le 18 juillet 1621, jour de leur mariage à l'église."],"photos":[],"documents":[],"pistes":[],"famc":["@K316@"],"fams":["@K277@"],"parents":[{"famille":"@K316@","pere":"@J705@","mere":"@J706@","niveauPere":"acte","niveauMere":"acte","note":"Dans son testament du 19 septembre 1593, Claude fait héritiers ses fils Louis, Noël et Gaspard. Gaspard a moins de quatorze ans, et Claude lui donne pour tutrice sa mère, Catherine Colete. Catherine est appelée Poullette en 1602.","sources":["R626","R624"],"principale":true,"auto":false}],"horsArbre":false},"@J722@":{"id":"@J722@","nom":"Louise Poyol","prenom":"Louise","nomFamille":"Poyol","autresNoms":[],"sexe":"F","vivant":false,"faits":[],"sources":["R626"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@K316@"],"fams":[],"parents":[{"famille":"@K316@","pere":"@J705@","mere":"@J706@","niveauPere":"acte","niveauMere":"deduit","note":"Nommée dans le testament de Claude en 1593.","sources":["R626"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000227016357964@":{"id":"@I6000000227016357964@","nom":"Émilie Monique Joséphine Hilarion","prenom":"Émilie Monique Joséphine","nomFamille":"Hilarion","autresNoms":["Emelie Monique Hilarion"],"sexe":"F","vivant":false,"faits":[{"type":"DEAT","date":"7 JUL 1901","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S57"],"niveau":"acte","note":"Grande rue du Faubourg, à 8 h du matin"},{"type":"OCCU","date":"","lieu":"","valeur":"modiste","sources":["S51"],"niveau":"acte","note":""},{"type":"BIRT","date":"4 MAY 1835","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R368","S51","S57"],"niveau":"acte","note":"Chez sa grand-mère maternelle, Grande rue de la Haute-Ville."}],"sources":["R139","S23","S51","S57","R368"],"notes":[],"photos":[],"documents":[{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Actes de décès - Émilie Hilarion (n° 35) et Célina Tussac (n° 36), 7 juillet 1901, Vaison","fichier":"d016.jpg","img":"img/d016.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":[],"fams":["@F6000000227016388909@"],"parents":[],"histoire":"histoires/emilie-hilarion.json","vie":"Modiste à Vaison, femme du maçon Joseph Pierre Girard, grand-mère de Louis Girard.","horsArbre":true},"@J711@":{"id":"@J711@","nom":"Pierre Poyol","prenom":"Pierre","nomFamille":"Poyol","autresNoms":["Pierre Puoli","Pierre Puyoli"],"sexe":"M","vivant":false,"faits":[{"type":"DEAT","date":"BEF 26 MAR 1462","lieu":"","valeur":"","sources":["R631"],"niveau":"acte","note":"Antoinette est dite veuve ce jour-là."}],"sources":["R631","R627","R628","R624","R632"],"notes":["Noble. D'après l'arbre en ligne, il est baille du Crestet en 1439 (il y représente le seigneur). Il est enterré dans la chapelle Sainte-Catherine de l'église du Crestet, d'après le testament de sa belle-fille en 1501."],"photos":[],"documents":[],"pistes":[],"famc":["@K320@"],"fams":["@K319@"],"parents":[{"famille":"@K320@","pere":"@J713@","mere":null,"niveauPere":"deduit","niveauMere":null,"note":"Pierre est dit fils de noble Alexandre Poyol en 1424 et en 1426. Le mari d'Antoinette, mort avant 1462, porte le même nom, dans le même village, avec le même rang, à la génération suivante.","sources":["R627","R628","R631"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000005946302216@":{"id":"@I6000000005946302216@","nom":"Robert Piquemal","prenom":"Robert","nomFamille":"Piquemal","autresNoms":[],"sexe":"M","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000005962024735@"],"famc":["@F6000000005946322041@"],"parents":[{"famille":"@F6000000005946322041@","pere":"@I6000000005946322036@","mere":"@I6000000005946322043@","niveauPere":"connu","niveauMere":"connu","note":"","sources":[],"principale":true,"auto":false}],"horsArbre":false},"@I6000000227016388904@":{"id":"@I6000000227016388904@","nom":"Joseph Pierre Girard","prenom":"Joseph Pierre","nomFamille":"Girard","autresNoms":["Pierre Girard"],"sexe":"M","vivant":false,"faits":[{"type":"OCCU","date":"","lieu":"","valeur":"maçon","sources":["R139"],"niveau":"temoignage","note":""},{"type":"OCCU","date":"","lieu":"","valeur":"maçon","sources":["S51"],"niveau":"acte","note":""},{"type":"DEAT","date":"11 JUN 1903","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R374"],"niveau":"acte","note":"Au Faubourg, place de la Volaille, 73 ans."},{"type":"BIRT","date":"23 JUN 1829","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R378","S51","R374"],"niveau":"acte","note":"À onze heures du soir."}],"sources":["R139","S23","S51","R374","R378"],"notes":[],"photos":[],"documents":[{"titre":"Acte de mariage - Joseph Pierre Girard et Émilie Hilarion, 10 novembre 1852, Vaison","fichier":"d009.jpg","img":"img/d009.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":["@N0173@"],"fams":["@F6000000227016388909@"],"parents":[{"famille":"@N0173@","pere":"@M0632@","mere":"@M0739@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R378","S51"],"principale":true,"auto":false}],"histoire":"histoires/joseph-pierre-girard.json","vie":"Maçon et musicien à Vaison. Grand-père de Louis Girard.","horsArbre":false},"@J725@":{"id":"@J725@","nom":"Marguerite Poyol","prenom":"Marguerite","nomFamille":"Poyol","autresNoms":[],"sexe":"F","vivant":false,"faits":[],"sources":["R632"],"notes":["Sa mère lui lègue huit florins en 1501, et une part de ses robes et de ses bijoux."],"photos":[],"documents":[],"pistes":[],"famc":["@K318@"],"fams":[],"parents":[{"famille":"@K318@","pere":"@J709@","mere":"@J710@","niveauPere":"acte","niveauMere":"acte","note":"Nommée dans le testament d'Isabelle en 1501.","sources":["R632"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000005962024731@":{"id":"@I6000000005962024731@","nom":"Marie-Ange Salvador","prenom":"Marie-Ange","nomFamille":"Salvador","autresNoms":[],"sexe":"F","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000005962024735@"],"famc":[],"parents":[],"horsArbre":false},"@I6000000005946331157@":{"id":"@I6000000005946331157@","nom":"Jean Piquemal","prenom":"Jean","nomFamille":"Piquemal","autresNoms":[],"sexe":"M","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000006114250166@"],"famc":["@F6000000005946322041@"],"parents":[{"famille":"@F6000000005946322041@","pere":"@I6000000005946322036@","mere":"@I6000000005946322043@","niveauPere":"connu","niveauMere":"connu","note":"","sources":[],"principale":true,"auto":false}],"horsArbre":false},"@G01@":{"id":"@G01@","nom":"Jacques Pierre Girard","prenom":"Jacques Pierre","nomFamille":"Girard","autresNoms":["Pierre Jacques Girard"],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"29 OCT 1777","lieu":"Carpentras, Vaucluse, France","valeur":"","sources":["R142","R187"],"niveau":"acte","note":"Baptême du 1er novembre 1777. L'acte de mariage de 1801 donne le 29 octobre, mais de 1779."},{"type":"DEAT","date":"31 MAY 1850","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R241"],"niveau":"acte","note":"Faubourg de Sus-Auzet."},{"type":"OCCU","date":"1850","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"Ancien maçon","sources":["R241"],"niveau":"acte","note":""}],"sources":["R58","R59","R142","R187","R241"],"notes":["Maçon, vivant à Vaison en 1828."],"photos":[],"documents":[{"titre":"Acte de mariage - Pierre Girard et Catherine Marie Bigonet, 3 septembre 1828, Vaison","fichier":"d017.jpg","img":"img/d017.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de décès - Pierre Joseph Girard, 22 juillet 1838, Vaison p1","fichier":"d018.jpg","img":"img/d018.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Acte de décès - Pierre Joseph Girard, 22 juillet 1838, Vaison p2","fichier":"d019.jpg","img":"img/d019.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":[],"fams":["@GF1@"],"parents":[],"horsArbre":true},"@J03@":{"id":"@J03@","nom":"Jean Joseph Payan","prenom":"Jean Joseph","nomFamille":"Payan","autresNoms":[],"sexe":"M","vivant":false,"faits":[{"type":"DEAT","date":"BEF 17 OCT 1801","lieu":"","valeur":"","sources":["R142"],"niveau":"acte","note":"Dit « feu » (déjà mort) dans l'acte de cette date."}],"sources":["R151","R142"],"notes":[],"photos":[],"documents":[],"pistes":[],"famc":["@K10@"],"fams":["@K02@"],"parents":[{"famille":"@K10@","pere":"@J19@","mere":"@J20@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents au mariage de 1770.","sources":["R151"],"principale":true,"auto":false}],"horsArbre":false},"@I6000000006114282040@":{"id":"@I6000000006114282040@","nom":"Louis Pierre Marie Girard","prenom":"Louis Pierre Marie","nomFamille":"Girard","autresNoms":["Louis Girard","dit « Pépé »"],"sexe":"M","vivant":false,"faits":[{"type":"BIRT","date":"27 SEP 1882","lieu":"Avignon, Vaucluse, France","valeur":"","sources":["S14","R139"],"niveau":"acte","note":""},{"type":"BIRT","date":"27 DEC 1882","lieu":"Avignon, Vaucluse, France","valeur":"","sources":["S15"],"niveau":"acte","note":"Erreur du greffier : l'acte de mariage donne septembre."},{"type":"DEAT","date":"27 APR 1973","lieu":"Perpignan","valeur":"","sources":["S26"],"niveau":"temoignage","note":""},{"type":"OCCU","date":"","lieu":"","valeur":"confiseur","sources":["S14"],"niveau":"acte","note":""}],"sources":["R139","S14","S15","S26","R410","R411"],"notes":[],"photos":[{"titre":"Marthe Breton et Louis Girard, film de famille","fichier":"d047.jpg","img":"img/d047.jpg","credit":"Archives familiales. Tous droits réservés.","photo":true,"piste":false}],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Louis Girard - Registre matricule, Vaucluse, classe 1902, n° 778","fichier":"d002.jpg","img":"img/d002.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":["@F6000000016250069404@"],"fams":["@F6000000006114282045@"],"parents":[{"famille":"@F6000000016250069404@","pere":"@I6000000016250069400@","mere":"@I6000000016250069752@","niveauPere":"acte","niveauMere":"acte","note":"Registre matricule de Louis Girard, Vaucluse, classe 1902, n° 778 (PK-DOC-26) ; acte de mariage Girard-Breton, Vaison 1910 (PK-DOC-27).","sources":["S15","S14"],"principale":true,"auto":false}],"recit":"https://famille.karsenti.fr/piquemal-girard/","vie":"Né à Avignon, confiseur. Soldat de la Grande Guerre, il est fait prisonnier. Il a écrit ses mémoires vers 1967.","horsArbre":false},"@I6000000005946302210@":{"id":"@I6000000005946302210@","nom":"Henri Piquemal","prenom":"Henri","nomFamille":"Piquemal","autresNoms":[],"sexe":"M","vivant":false,"nomSeul":true,"faits":[],"sources":[],"notes":[],"photos":[],"documents":[],"pistes":[],"fams":["@F6000000005962024702@"],"famc":["@F6000000005946322041@"],"parents":[{"famille":"@F6000000005946322041@","pere":"@I6000000005946322036@","mere":"@I6000000005946322043@","niveauPere":"connu","niveauMere":"connu","note":"","sources":[],"principale":true,"auto":false}],"horsArbre":false},"@I6000000005946322043@":{"id":"@I6000000005946322043@","nom":"Marie-Louise Girard","prenom":"Marie-Louise","nomFamille":"Girard","autresNoms":["Marie Louise Céline Aveline Girard","Marie-Louise Piquemal","dite « Mutti »"],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"30 APR 1912","lieu":"Paris 5e, France","valeur":"","sources":["R410","R45","R139","R140","S11"],"niveau":"acte","note":"À onze heures du matin, chez ses parents, 32 boulevard de l'Hôpital."},{"type":"DEAT","date":"21 DEC 1993","lieu":"Saint-Estève, Pyrénées-Orientales, France","valeur":"","sources":["R410","R45","S31"],"niveau":"acte","note":"Acte n° 73 (fichier de l'INSEE)."}],"sources":["R139","R140","S11","S14","S31","R45","S22","R410"],"notes":[],"photos":[{"titre":"Photo de mariage, Raymond Piquemal II et Marie-Louise Girard","fichier":"d029.jpg","img":"img/d029.jpg","credit":"Archives familiales. Tous droits réservés.","photo":true,"piste":false}],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Faire-part de décès de Madame Louis Girard, née Marthe Breton","fichier":"d008.jpg","img":"img/d008.jpg","credit":"Archives familiales. Tous droits réservés.","photo":false,"piste":false}],"pistes":[],"famc":["@F6000000006114282045@"],"fams":["@F6000000005946322041@"],"parents":[{"famille":"@F6000000006114282045@","pere":"@I6000000006114282040@","mere":"@M0322@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R410","R139","S22"],"principale":true,"auto":false}],"horsArbre":false,"vie":"Marie-Louise naît à Paris le 30 avril 1912, chez ses parents, Louis Girard et Marthe Breton, au 32 boulevard de l'Hôpital. Elle épouse Raymond Piquemal à Perpignan en août 1932. Ses petits-enfants l'appelaient Mutti."},"@J719@":{"id":"@J719@","nom":"Louis Poyol","prenom":"Louis","nomFamille":"Poyol","autresNoms":[],"sexe":"M","vivant":false,"faits":[],"sources":["R626","R617"],"notes":["Héritier de son père en 1593. C'est peut-être le noble Louis Poyol enterré au Crestet le 4 avril 1633."],"photos":[],"documents":[],"pistes":[],"famc":["@K316@"],"fams":[],"parents":[{"famille":"@K316@","pere":"@J705@","mere":"@J706@","niveauPere":"acte","niveauMere":"deduit","note":"Nommé dans le testament de Claude en 1593.","sources":["R626"],"principale":true,"auto":false}],"horsArbre":false},"@J706@":{"id":"@J706@","nom":"Catherine Poulet","prenom":"Catherine","nomFamille":"Poulet","autresNoms":["Catherine Colete","Catherine Poullette","Catherine Polete","Catherine Collet"],"sexe":"F","vivant":false,"faits":[],"sources":["R633","R624"],"notes":["En 1593, Claude lui laisse l'usage d'une chambre de sa maison, de la moitié du jardin, de plusieurs terres et d'un lit garni, tant qu'elle reste veuve. Il la nomme tutrice de Gaspard."],"photos":[],"documents":[],"pistes":[],"famc":[],"fams":["@K316@"],"parents":[],"horsArbre":false},"@J705@":{"id":"@J705@","nom":"Claude Poyol","prenom":"Claude","nomFamille":"Poyol","autresNoms":[],"sexe":"M","vivant":false,"faits":[],"sources":["R633","R624","R625","R626","R677","R678","R679","R680"],"notes":["Ses testaments de 1552 et de 1593 le disent noble. En 1593, malade, il demande à être enterré dans l'église du Crestet, dans la tombe de ses parents. L'arbre en ligne cite aussi un partage de biens de 1603 au Crestet (3 E 26/2407, fol. 202).","Il a sa maison au Crestet pendant les guerres de Religion. Une armée protestante assiège le village en juillet 1563, sans le prendre. En décembre 1574, une autre troupe entre dans le village, mais pas dans le château."],"photos":[],"documents":[],"pistes":[],"famc":["@K317@"],"fams":["@K316@"],"parents":[{"famille":"@K317@","pere":"@J707@","mere":"@J708@","niveauPere":"acte","niveauMere":"relire","note":"Le testament de 1552 dit Claude fils de feu noble Guillaume et de Jeanne. Celui de 1593 le dit aussi fils de feu Guillaume. Le nom de Jeanne se lit « Collete » en 1552 ; l'arbre en ligne l'appelle Cartel.","sources":["R625","R626"],"principale":true,"auto":false}],"histoire":"histoires/claude-poyol.json","vie":"Noble du Crestet pendant les guerres de Religion. En 1593, malade, il règle le sort de sa femme et de ses six enfants.","horsArbre":false},"@I6000000227016512838@":{"id":"@I6000000227016512838@","nom":"Lucienne Girard","prenom":"Lucienne","nomFamille":"Girard","autresNoms":["dite « Lulu »","Lucienne Mélanie Cécile Honorine Girard"],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"10 JUL 1913","lieu":"Paris 17e, France","valeur":"","sources":["R411","R48","R139"],"niveau":"acte","note":"À une heure du matin, chez ses parents, 3 boulevard Berthier."},{"type":"DEAT","date":"10 MAY 2003","lieu":"Salon-de-Provence, France","valeur":"","sources":["R411","R48"],"niveau":"acte","note":"Acte n° 249 (fichier de l'INSEE)."}],"sources":["R139","S14","S22","R48","R411"],"notes":[],"photos":[],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false},{"titre":"Faire-part de décès de Madame Louis Girard, née Marthe Breton","fichier":"d008.jpg","img":"img/d008.jpg","credit":"Archives familiales. Tous droits réservés.","photo":false,"piste":false}],"pistes":[],"famc":["@F6000000006114282045@"],"fams":[],"parents":[{"famille":"@F6000000006114282045@","pere":"@I6000000006114282040@","mere":"@M0322@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents dans l'acte de naissance.","sources":["R411","R139","S22"],"principale":true,"auto":false}],"horsArbre":false},"@J448@":{"id":"@J448@","nom":"Édouard Poyol","prenom":"Édouard","nomFamille":"Poyol","autresNoms":["Édouard Pouyol"],"sexe":"M","vivant":false,"faits":[],"sources":["R503","R570"],"notes":["Sa sœur Élisabeth épouse Pierre Brochier à Rasteau le 13 novembre 1704."],"photos":[],"documents":[],"pistes":[],"famc":["@K275@"],"fams":["@K183@"],"parents":[{"famille":"@K275@","pere":"@J626@","mere":"@J627@","niveauPere":"acte","niveauMere":"acte","note":"Nommés comme parents au mariage de 1705. Ils sont du Crestet.","sources":["R570"],"principale":true,"auto":false}],"horsArbre":false},"@J710@":{"id":"@J710@","nom":"Isabelle Chardonal","prenom":"Isabelle","nomFamille":"Chardonal","autresNoms":["Isabeau Chardonnet","Isabelle Chardonet"],"sexe":"F","vivant":false,"faits":[],"sources":["R632","R624","R634"],"notes":["En 1501, âgée et un peu malade, elle fait son testament dans la pièce du foyer de sa maison du Crestet. Elle demande à être enterrée dans la chapelle Sainte-Catherine, dans la tombe de son beau-père. Elle laisse à ses filles et à sa belle-fille ses robes, ses bijoux et un chapelet de corail."],"photos":[],"documents":[],"pistes":[],"famc":[],"fams":["@K318@"],"parents":[],"horsArbre":true},"@I6000000016250069752@":{"id":"@I6000000016250069752@","nom":"Marie Aveline Lyon","prenom":"Marie Aveline","nomFamille":"Lyon","autresNoms":["Aveline Lyon","Aveline Girard"],"sexe":"F","vivant":false,"faits":[{"type":"BIRT","date":"12 APR 1857","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R379"],"niveau":"acte","note":"Sous les halles."},{"type":"DEAT","date":"14 JAN 1941","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R527","R526"],"niveau":"document","note":"Date notée par la famille. Geni donne 1947."}],"sources":["R139","S14","R375","R376","R379","R527","R526"],"notes":[],"photos":[],"documents":[{"titre":"Louis Girard - Acte de mariage Girard-Breton, Vaison 1910","fichier":"d001.jpg","img":"img/d001.jpg","credit":"Archives départementales de Vaucluse. Image réduite.","photo":false,"piste":false}],"pistes":[],"famc":[],"fams":["@F6000000016250069404@"],"parents":[],"histoire":"histoires/aveline-lyon.json","vie":"Pâtissière à Avignon, femme de Martial Girard, mère de Louis Girard.","horsArbre":true}},"familles":{"@K320@":{"id":"@K320@","mari":"@J713@","femme":null,"enfants":["@J711@"],"mariage":null,"divorce":false,"notes":[],"sources":["R627"],"union":null},"@K319@":{"id":"@K319@","mari":"@J711@","femme":"@J712@","enfants":["@J709@"],"mariage":null,"divorce":false,"notes":[],"sources":["R631"],"union":{"niveau":"acte","note":"L'acte du 26 mars 1462 nomme Antoinette, veuve de noble Pierre Poyol, et Antoine, son fils. En 1501, la femme d'Antoine demande à être enterrée dans la tombe de noble Pierre Poyol, père de son mari.","sources":["R631"]}},"@K318@":{"id":"@K318@","mari":"@J709@","femme":"@J710@","enfants":["@J707@","@J724@","@J725@","@J726@"],"mariage":null,"divorce":false,"notes":[],"sources":["R632","R624"],"union":{"niveau":"acte","note":"Dans son testament du 22 février 1501, Isabelle, femme de noble Antoine Poyol, fait héritiers ses fils Olivier et Guillaume.","sources":["R632","R624"]}},"@K317@":{"id":"@K317@","mari":"@J707@","femme":"@J708@","enfants":["@J705@"],"mariage":{"type":"MARR","date":"3 DEC 1503","lieu":"Malaucène, Vaucluse, France","valeur":"","niveau":"relire","sources":["R624"],"note":""},"divorce":false,"notes":[],"sources":["R624"],"union":{"niveau":"relire","note":"Le testament de 1552 dit Claude fils de feu noble Guillaume et de Jeanne. Celui de 1593 le dit aussi fils de feu Guillaume. Le nom de Jeanne se lit « Collete » en 1552 ; l'arbre en ligne l'appelle Cartel.","sources":["R624"]}},"@K316@":{"id":"@K316@","mari":"@J705@","femme":"@J706@","enfants":["@J630@","@J719@","@J720@","@J721@","@J722@","@J723@"],"mariage":null,"divorce":false,"notes":[],"sources":["R633","R624"],"union":{"niveau":"acte","note":"Dans son testament du 19 septembre 1593, Claude fait héritiers ses fils Louis, Noël et Gaspard. Gaspard a moins de quatorze ans, et Claude lui donne pour tutrice sa mère, Catherine Colete. Catherine est appelée Poullette en 1602.","sources":["R633","R624"]}},"@K277@":{"id":"@K277@","mari":"@J630@","femme":"@J631@","enfants":["@J626@"],"mariage":{"type":"MARR","date":"18 JUL 1621","lieu":"Saint-Roman-de-Malegarde, Vaucluse, France","valeur":"","niveau":"acte","sources":["R572"],"note":"Gaspard Poyol est qualifié de noble."},"divorce":false,"notes":[],"sources":["R571"],"union":{"niveau":"acte","note":"Nommés comme parents au mariage de 1663. Ils sont du Crestet.","sources":["R571"]}},"@K275@":{"id":"@K275@","mari":"@J626@","femme":"@J627@","enfants":["@J448@"],"mariage":{"type":"MARR","date":"7 OCT 1663","lieu":"Le Crestet, Vaucluse, France","valeur":"","niveau":"acte","sources":["R571"],"note":"Mathieu Poyol est qualifié de noble."},"divorce":false,"notes":[],"sources":["R570"],"union":{"niveau":"acte","note":"Nommés comme parents au mariage de 1705. Ils sont du Crestet.","sources":["R570"]}},"@K183@":{"id":"@K183@","mari":"@J448@","femme":"@J449@","enfants":["@J20@"],"mariage":{"type":"MARR","date":"15 FEB 1705","lieu":"Rasteau, Vaucluse, France","valeur":"","niveau":"acte","sources":["R570"],"note":""},"divorce":false,"notes":[],"sources":["R503"],"union":{"niveau":"acte","note":"Nommés comme parents au mariage de 1739.","sources":["R503"]}},"@K10@":{"id":"@K10@","mari":"@J19@","femme":"@J20@","enfants":["@J03@"],"mariage":{"type":"MARR","date":"5 FEB 1739","lieu":"Le Crestet, Vaucluse, France","valeur":"","niveau":"acte","sources":["R503"],"note":""},"divorce":false,"notes":[],"sources":["R151","R503"],"union":{"niveau":"acte","note":"Nommés comme parents au mariage de 1770.","sources":["R151"]}},"@K02@":{"id":"@K02@","mari":"@J03@","femme":"@J04@","enfants":["@G02@"],"mariage":{"type":"MARR","date":"6 AUG 1770","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","niveau":"acte","sources":["R151"],"note":""},"divorce":false,"notes":[],"sources":["R151"],"union":{"niveau":"acte","note":"Mariage de 1770 ; parents de Marie Thérèse Payan (1801).","sources":["R151"]}},"@GF1@":{"id":"@GF1@","mari":"@G01@","femme":"@G02@","enfants":["@M0632@"],"mariage":{"type":"MARR","date":"17 OCT 1801","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","niveau":"acte","sources":["R142"],"note":"25 vendémiaire an X."},"divorce":false,"notes":[],"sources":["R58"],"union":{"niveau":"acte","note":"Nommés ensemble comme parents de Pierre Girard (1828).","sources":["R58"]}},"@N0173@":{"id":"@N0173@","mari":"@M0632@","femme":"@M0739@","enfants":["@I6000000227016388904@"],"mariage":{"type":"MARR","date":"3 SEP 1828","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["R58"],"niveau":"acte","note":"Acte de mariage n° 120."},"divorce":false,"notes":[],"sources":["S51"],"union":{"niveau":"acte","note":"","sources":["R58"]}},"@F6000000227016388909@":{"id":"@F6000000227016388909@","mari":"@I6000000227016388904@","femme":"@I6000000227016357964@","enfants":["@I6000000016250069400@","@I6000000227016166113@"],"mariage":{"type":"MARR","date":"10 NOV 1852","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S51"],"niveau":"acte","note":"n° 204"},"divorce":false,"notes":[],"sources":["S01","S03","S33","S23","S51"],"union":{"niveau":"acte","note":"","sources":["S51"]}},"@F6000000016250069404@":{"id":"@F6000000016250069404@","mari":"@I6000000016250069400@","femme":"@I6000000016250069752@","enfants":["@I6000000006114282040@"],"mariage":{"type":"MARR","date":"20 JUL 1881","lieu":"Avignon, Vaucluse, France","valeur":"","niveau":"acte","sources":["R376","R375"],"note":"Acte n° 160, connu par la table décennale."},"divorce":false,"notes":[],"sources":["S01","S03","S33","S14","R375","R376"],"union":{"niveau":"acte","note":"Nommés ensemble comme parents de Louis Pierre Marie Girard (Registre matricule de Louis Girard, Vaucluse, classe 1902, n° 778 (PK-DOC-26) ; acte de mariage Girard-Breton, Vaison 1910 (PK-DOC-27)).","sources":["S15","S14"]}},"@F6000000006114282045@":{"id":"@F6000000006114282045@","mari":"@I6000000006114282040@","femme":"@M0322@","enfants":["@I6000000005946322043@","@I6000000227016512838@"],"mariage":{"type":"MARR","date":"6 APR 1910","lieu":"Vaison-la-Romaine, Vaucluse, France","valeur":"","sources":["S14","R139"],"niveau":"acte","note":"N° 5"},"divorce":false,"notes":[],"sources":["S01","S03","S34","S33","S14","R139"],"union":{"niveau":"acte","note":"Acte de mariage n° 5, Vaison, 6 avril 1910 (PK-DOC-27).","sources":["S14","R410","R411"]}},"@F6000000005946322041@":{"id":"@F6000000005946322041@","mari":"@I6000000005946322036@","femme":"@I6000000005946322043@","enfants":["@I6000000005946302204@","@I6000000005945646859@","@I6000000005946331157@","@I6000000005946302210@","@I6000000005945285917@","@I6000000005946302221@","@I6000000005946302216@"],"mariage":{"type":"MARR","date":"10 AUG 1932","lieu":"Perpignan, Pyrénées-Orientales, France","valeur":"","niveau":"acte","sources":["R410","R140","S11"],"note":"À la mairie le 10 août ; à l'église Saint-Joseph le 15 août."},"divorce":false,"notes":[],"sources":["S01","S03","S02","S34","S33","S11","R140","R410"],"union":{"niveau":"acte","note":"Mariage inscrit en marge de l'acte de naissance de Marie-Louise ; Raymond II le raconte dans ses mémoires.","sources":["R410","R140","S22"]}},"@F6000000005961736792@":{"id":"@F6000000005961736792@","mari":"@I6000000005946302204@","femme":"@I6000000005961736788@","enfants":[],"mariage":null,"divorce":false,"notes":[],"sources":[],"union":{"niveau":"connu","note":"","sources":[]}},"@F6000000006114303021@":{"id":"@F6000000006114303021@","mari":"@I6000000005945646859@","femme":"@I6000000006114303017@","enfants":[],"mariage":null,"divorce":false,"notes":[],"sources":[],"union":{"niveau":"connu","note":"","sources":[]}},"@F6000000006114250166@":{"id":"@F6000000006114250166@","mari":"@I6000000005946331157@","femme":"@I6000000006114250162@","enfants":[],"mariage":null,"divorce":false,"notes":[],"sources":[],"union":{"niveau":"connu","note":"","sources":[]}},"@F6000000005962024702@":{"id":"@F6000000005962024702@","mari":"@I6000000005946302210@","femme":"@I6000000005962024698@","enfants":[],"mariage":null,"divorce":false,"notes":[],"sources":[],"union":{"niveau":"connu","note":"","sources":[]}},"@F6000000005945645562@":{"id":"@F6000000005945645562@","mari":"@I6000000005945645557@","femme":"@I6000000005945285917@","enfants":[],"mariage":null,"divorce":false,"notes":[],"sources":[],"union":{"niveau":"connu","note":"","sources":[]}},"@F6000000005962024735@":{"id":"@F6000000005962024735@","mari":"@I6000000005946302216@","femme":"@I6000000005962024731@","enfants":[],"mariage":null,"divorce":false,"notes":[],"sources":[],"union":{"niveau":"connu","note":"","sources":[]}}}};
+</script>
+<script>
+/* Visionneuse de l'arbre familial — version 1.
+   Données : window.ARBRE (site/data.js, généré par scripts/build.py).
+   Aucune dépendance externe : fonctionne en ouvrant index.html directement. */
+(function () {
+  "use strict";
+  const D = window.ARBRE;
+  const P = D.personnes, F = D.familles, NIV = D.niveaux, S = D.sources;
+  const RACINE = D.meta.racine, LIGNEE = D.meta.lignee;   // lignée : petit arbre (scripts/mini.py)
+  // Degrés de certitude : une couleur ET un tracé par classe (lisible aussi sans distinguer les couleurs)
+  const CLASSES = {
+    prouve: { nom: "Prouvé", coul: "#1f7a3a", trait: "", large: 3, dit: "Un document d'époque énonce le lien, ou la famille a connu ces personnes." },
+    probable: { nom: "Probable", coul: "#1673b1", trait: "14 5", large: 2.6, dit: "Plusieurs documents vont dans ce sens, mais aucun n'énonce le lien." },
+    departager: { nom: "Plusieurs candidats", coul: "#7b3fa0", trait: "6 5", large: 2.4, dit: "Plusieurs personnes trouvées dans les registres conviennent ; rien ne les départage encore." },
+    rapporte: { nom: "Rapporté", coul: "#a86a00", trait: "12 4 2 4", large: 2.2, dit: "Dit par un proche dans ses mémoires ou un entretien, ou par un journal ; pas d'acte." },
+    piste: { nom: "Hypothèse", coul: "#c0392b", trait: "2 9", large: 2.4, dit: "Un indice seulement, à vérifier." },
+    arbre: { nom: "Arbre en ligne, sans source", coul: "#8a8a8a", trait: "1 5", large: 1.6, dit: "Repris d'un arbre qui ne cite aucun document." }
+  };
+  const COUL = {}; for (const k in NIV) COUL[k] = CLASSES[NIV[k].classe].coul;
+  function trace(k) { const c = CLASSES[NIV[k].classe]; return { stroke: c.coul, "stroke-width": c.large, "stroke-dasharray": c.trait || "none", "stroke-linecap": NIV[k].classe === "arbre" || NIV[k].classe === "piste" ? "round" : "butt" }; }
+  const BW = 176, BH = 58, GAPX = 18, ROW = 120;
+  const SLOT = BW + GAPX;
+  const SVGNS = "http://www.w3.org/2000/svg";
+
+  const etat = {
+    focus: RACINE, choisi: null, genUp: 99, genDown: 99, public: false,
+    bascUp: new Map(), bascDown: new Map(), vue: { k: 1, x: 0, y: 0 }
+  };
+
+  // ------------------------------------------------------------ utilitaires
+  const $ = (s) => document.querySelector(s);
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const k in attrs || {}) {
+      if (k === "class") e.className = attrs[k];
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : String(c));
+    return e;
+  }
+  const sansAccent = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const MOIS = { JAN: "janv.", FEB: "févr.", MAR: "mars", APR: "avr.", MAY: "mai", JUN: "juin", JUL: "juil.", AUG: "août", SEP: "sept.", OCT: "oct.", NOV: "nov.", DEC: "déc." };
+  function dateFr(d) {
+    if (!d) return "";
+    let s = " " + d + " ";
+    s = s.replace(/ BET (.+) AND (.+) /, " entre $1 et $2 ").replace(/ ABT /g, " vers ").replace(/ EST /g, " vers ")
+      .replace(/ CAL /g, " vers ").replace(/ BEF /g, " avant ").replace(/ AFT /g, " après ")
+      .replace(/ FROM /g, " de ").replace(/ TO /g, " à ");
+    s = s.replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/g, (m) => MOIS[m]);
+    return s.trim().replace(/^1 /, "1er ");
+  }
+  const annee = (d) => { const m = (d || "").match(/(\d{3,4})(?!.*\d{3,4})/); return m ? m[1] : ""; };
+  function fait(p, t) {            // la date la mieux établie
+    const l = p.faits.filter((f) => f.type === t); return l.filter((f) => f.date).sort((a, b) => NIV[b.niveau].rang - NIV[a.niveau].rang)[0] || l[0];
+  }
+  const faible = (f) => f && f.date && NIV[f.niveau].classe === "arbre";
+  function repere(p) {             // ni naissance ni décès connus : l'année où un document montre la personne
+    const m = p.fams.map((i) => F[i].mariage).filter((x) => x && annee(x.date)).sort((a, b) => annee(a.date) - annee(b.date))[0];
+    if (m) return (p.sexe === "F" ? "mariée en " : "marié en ") + (/^(ABT|EST|BET)/.test(m.date) ? "v. " : "") + annee(m.date);
+    const e = p.fams.flatMap((i) => F[i].enfants).map((i) => +annee((fait(P[i], "BIRT") || {}).date)).filter(Boolean).sort((a, b) => a - b)[0];
+    return e ? "un enfant né en " + e : "";
+  }
+  function ans(p) {
+    const b = fait(p, "BIRT"), d = fait(p, "DEAT");
+    const a = annee(b && b.date), z = annee(d && d.date);
+    if (!a && !z) return p.nomSeul || p.vivant ? "" : repere(p);
+    return (a ? ((b.date.startsWith("ABT") || b.date.startsWith("BET")) ? "v. " : "") + a : "?") + (d || z ? "–" + (z ? (/^(BET|BEF)/.test(d.date) ? "av. " : /^(ABT|EST|CAL)/.test(d.date) ? "v. " : /^AFT/.test(d.date) ? "ap. " : "") + z : "?") : "");
+  }
+  const masque = (id) => etat.public && P[id] && P[id].vivant;
+  const nomAff = (id) => (masque(id) ? "Personne vivante" : P[id].nom);
+  function lienPrincipal(id) { return (P[id].parents || []).find((l) => l.principale) || null; }
+  function enfantsDe(id) {
+    const out = [];
+    for (const fid of P[id].fams) for (const c of F[fid].enfants) out.push(c);
+    return out;
+  }
+  function niv(l) { return l && NIV[l] ? l : "arbre"; }
+  function badge(l, extra) {
+    const n = niv(l);
+    return h("span", { class: "niv", style: "background:" + COUL[n], title: NIV[n].detail }, NIV[n].libelle + (extra || ""));
+  }
+
+  // ------------------------------------------------------------ disposition
+  function montrerParents(id, prof) {
+    if (etat.bascUp.has(id)) return etat.bascUp.get(id);
+    return prof < etat.genUp;
+  }
+  function montrerEnfants(id, prof) {
+    if (etat.bascDown.has(id)) return etat.bascDown.get(id);
+    return prof < etat.genDown;
+  }
+  function arbreHaut(id, prof, chemin) {
+    const n = { id, prof, pere: null, mere: null, lien: lienPrincipal(id) };
+    const vu = chemin.has(id);
+    if (!vu && n.lien && montrerParents(id, prof)) {
+      const c2 = new Set(chemin); c2.add(id);
+      if (n.lien.pere) n.pere = arbreHaut(n.lien.pere, prof + 1, c2);
+      if (n.lien.mere) n.mere = arbreHaut(n.lien.mere, prof + 1, c2);
+    }
+    // branches fantômes : les autres parents possibles, dessinés à droite
+    n.fantomes = [];
+    if ((n.pere || n.mere) && P[id].candidats) for (const c of P[id].candidats.candidats) {
+      if (c.dessine || !c.boites) continue;
+      c.boites.forEach((b, i) => n.fantomes.push({ b, cand: c, tete: i === 0, prof: prof + 1, de: id }));
+    }
+    n.aParentsCaches = !!(n.lien && !n.pere && !n.mere);
+    return n;
+  }
+  function arbreBas(id, prof, chemin) {
+    const u = { id, prof, familles: [] };
+    const vu = chemin.has(id);
+    const c2 = new Set(chemin); c2.add(id);
+    const ouvrir = !vu && montrerEnfants(id, prof);
+    for (const fid of P[id].fams) {
+      const f = F[fid];
+      const conj = f.mari === id ? f.femme : f.mari;
+      const kids = ouvrir ? f.enfants.map((c) => arbreBas(c, prof + 1, c2)) : [];
+      u.familles.push({ fid, conj, kids });
+    }
+    u.aEnfantsCaches = !ouvrir && enfantsDe(id).length > 0;
+    return u;
+  }
+  function decaler(u, dx) {
+    u.x += dx;
+    for (const f of u.familles) { if (f.cx != null) f.cx += dx; for (const k of f.kids) decaler(k, dx); }
+  }
+  let curseur = 0;
+  function placerBas(u) {
+    const nConj = u.familles.filter((f) => f.conj).length;
+    const larg = (1 + nConj) * SLOT;
+    const kids = u.familles.flatMap((f) => f.kids);
+    const debut = curseur;
+    if (!kids.length) {
+      u.x = curseur; curseur += larg;
+    } else {
+      kids.forEach(placerBas);
+      const lk = curseur - debut;
+      if (lk < larg) {
+        const dx = (larg - lk) / 2;
+        kids.forEach((k) => decaler(k, dx));
+        curseur = debut + larg;
+        u.x = debut;
+      } else {
+        u.x = debut + (lk - larg) / 2;
+      }
+    }
+    let k = 1;
+    for (const f of u.familles) f.cx = f.conj ? u.x + SLOT * k++ : null;
+  }
+  // Disposition compacte des ascendants : chaque branche est rapprochée de sa voisine
+  // autant que le permettent les générations qu'elles ont en commun.
+  function placerHaut(n) {
+    const ch = [n.pere, n.mere].filter(Boolean);
+    if (!ch.length) { n.x = 0; n.contour = [[0, 0]]; return; }
+    ch.forEach(placerHaut);
+    const tous = ch.concat(n.fantomes || []);
+    for (const f of n.fantomes || []) { f.x = 0; f.contour = [[0, 0]]; }
+    const cumul = ch[0].contour.map((v) => v.slice());
+    for (const k of tous.slice(1)) {
+      let dx = -Infinity;
+      for (let i = 0; i < Math.min(cumul.length, k.contour.length); i++) dx = Math.max(dx, cumul[i][1] - k.contour[i][0] + SLOT);
+      if (k.b) k.x += dx; else decalerHaut(k, dx);
+      k.contour = k.contour.map(([l, r]) => [l + dx, r + dx]);
+      k.contour.forEach((v, i) => { cumul[i] = cumul[i] ? [Math.min(cumul[i][0], v[0]), Math.max(cumul[i][1], v[1])] : v.slice(); });
+    }
+    n.x = (ch[0].x + ch[ch.length - 1].x) / 2;
+    const prof = Math.max(...tous.map((c) => c.contour.length));
+    const c = [[n.x, n.x]];
+    for (let i = 0; i < prof; i++) {
+      const vals = tous.map((k) => k.contour[i]).filter(Boolean);
+      c.push([Math.min(...vals.map((v) => v[0])), Math.max(...vals.map((v) => v[1]))]);
+    }
+    n.contour = c;
+  }
+  function decalerHaut(n, dx) { n.x += dx; if (n.pere) decalerHaut(n.pere, dx); if (n.mere) decalerHaut(n.mere, dx); for (const f of n.fantomes || []) f.x += dx; }
+
+  // ------------------------------------------------------------ dessin
+  const monde = $("#monde");
+  let boites = [];
+  function dessiner(recentrer) {
+    monde.textContent = "";
+    boites = [];
+    const gLiens = el("g", {}, monde), gUnions = el("g", {}, monde), gBoites = el("g", {}, monde);
+    // descendants (la personne au centre est la racine)
+    curseur = 0;
+    const bas = arbreBas(etat.focus, 0, new Set());
+    placerBas(bas);
+    // ascendants
+    curseur = 0;
+    const haut = arbreHaut(etat.focus, 0, new Set());
+    placerHaut(haut);
+    decalerHaut(haut, bas.x - haut.x);
+
+    // ascendants : boîtes et liens
+    (function parcours(n) {
+      const y = -n.prof * ROW;
+      if (n.prof > 0) boite(gBoites, n.id, n.x, y, { haut: n });
+      for (const [par, cle] of [[n.pere, "niveauPere"], [n.mere, "niveauMere"]]) {
+        if (!par) continue;
+        courbe(gLiens, n.x + BW / 2, y, par.x + BW / 2, y - ROW + BH, n.lien[cle], n.id, par.id);
+        parcours(par);
+      }
+      if (n.fantomes.length) dessinerFantomes(gLiens, gBoites, n, y);
+      if (n.pere && n.mere) {
+        const fam = F[n.lien.famille];
+        union(gUnions, n.pere.x + BW, n.mere.x, -(n.prof + 1) * ROW + BH / 2, fam);
+      }
+    })(haut);
+
+    // descendants : boîtes, unions et liens
+    (function parcours(u) {
+      const y = u.prof * ROW;
+      boite(gBoites, u.id, u.x, y, { bas: u, haut: u.prof === 0 ? haut : null });
+      for (const f of u.familles) {
+        if (f.conj) {
+          boite(gBoites, f.conj, f.cx, y, { conjoint: true });
+          const g = Math.min(u.x, f.cx), d = Math.max(u.x, f.cx);
+          union(gUnions, g + BW, d, y + BH / 2, F[f.fid]);
+        }
+        for (const k of f.kids) {
+          const l = (P[k.id].parents || []).find((x) => x.famille === f.fid) || {};
+          const fam = F[f.fid];
+          const parU = fam.mari === u.id ? "niveauPere" : "niveauMere";
+          const parC = parU === "niveauPere" ? "niveauMere" : "niveauPere";
+          courbe(gLiens, k.x + BW / 2, y + ROW, u.x + BW / 2, y + BH, l[parU], k.id, u.id);
+          if (f.conj) courbe(gLiens, k.x + BW / 2 + 6, y + ROW, f.cx + BW / 2, y + BH, l[parC], k.id, f.conj);
+          parcours(k);
+        }
+      }
+    })(bas);
+
+    if (recentrer) centrerSur(bas.x + BW / 2, BH / 2);
+    else appliquerVue();
+  }
+
+  // Boîtes et traits des parents possibles, et l'endroit où ces lignées se rejoindraient
+  function dessinerFantomes(gL, gB, n, y) {
+    const yp = y - ROW;
+    const trait = (x1, y1, x2, y2, cls, titre) => {
+      const my = (y1 + y2) / 2;
+      const p = el("path", { d: `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`, class: "lien fantome-trait " + cls }, gL);
+      el("title", {}, p).textContent = titre;
+    };
+    const parents = [n.pere, n.mere].filter(Boolean);
+    const cherche = (id) => parents.concat(...parents.map((q) => [q.pere, q.mere])).find((q) => q && q.id === id);
+    for (const f of n.fantomes) {
+      const ec = f.cand.statut === "écarté" ? " ecarte" : "";
+      trait(n.x + BW / 2, y, f.x + BW / 2, yp + BH, ec, "Parents possibles (" + f.cand.statut + ") : " + f.cand.nom);
+      const u = f.b.union && cherche(f.b.union);
+      if (u) {
+        const a = u.x + BW * 0.75, b = f.x + BW / 2;
+        const p = el("path", { d: `M${a},${yp} C${a},${yp - 34} ${b},${yp - 34} ${b},${yp}`, class: "lien fantome-trait" + ec }, gL);
+        el("title", {}, p).textContent = "Même père : " + nomAff(u.id);
+      }
+      const v = f.tete && f.cand.fusion && cherche(f.cand.fusion.vers);
+      if (v) trait(f.x + BW / 2, yp, v.x + BW / 2, yp - ROW + BH, "fusion" + ec, f.cand.fusion.texte);
+      const gb = el("g", { class: "boite boite-fantome" + ec, transform: `translate(${f.x},${yp})`, tabindex: "0" }, gB);
+      el("rect", { class: "fond", width: BW, height: BH, rx: 7 }, gb);
+      couper(f.b.nom, 22).forEach((l, i) => { el("text", { class: "nom", x: 12, y: 18 + i * 15 }, gb).textContent = l; });
+      el("text", { class: "ans", x: 12, y: BH - 8 }, gb).textContent = f.b.sous;
+      el("text", { class: "sosa", x: BW - 10, y: 19, "text-anchor": "end" }, gb).textContent = "?";
+      el("title", {}, gb).textContent = f.cand.nom + "\nPour : " + f.cand.pour + "\nContre : " + f.cand.contre;
+      gb.addEventListener("click", (ev) => { ev.stopPropagation(); if (petit.matches) aller(nu(f.de) + "-page"); else choisir(f.de); });
+      gb.addEventListener("keydown", (ev) => { if (ev.key === "Enter") choisir(f.de); });
+      boites.push({ id: null, x: f.x, y: yp });
+    }
+  }
+  function courbe(g, x1, y1, x2, y2, lvl, enfant, parent) {
+    const n = niv(lvl);
+    const my = (y1 + y2) / 2;
+    const p = el("path", {
+      d: `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`,
+      class: "lien", ...trace(n)
+    }, g);
+    const t = el("title", {}, p);
+    t.textContent = `${nomAff(enfant)} → ${nomAff(parent)} : ${CLASSES[NIV[n].classe].nom} (${NIV[n].libelle})`;
+  }
+  function union(g, x1, x2, y, fam) {
+    if (!fam || !fam.union) return;
+    const n = niv(fam.union.niveau);
+    const p = el("path", { d: `M${x1},${y} L${x2},${y}`, class: "union", ...trace(n) }, g);
+    const t = el("title", {}, p);
+    t.textContent = `Union : ${NIV[n].libelle}${fam.divorce ? " (divorce)" : ""}`;
+  }
+  function couper(txt, max) {
+    const mots = txt.split(/\s+/); const lignes = []; let cur = "";
+    for (const m of mots) {
+      if ((cur + " " + m).trim().length > max && cur) { lignes.push(cur); cur = m; }
+      else cur = (cur + " " + m).trim();
+    }
+    if (cur) lignes.push(cur);
+    if (lignes.length > 2) { lignes.length = 2; lignes[1] = lignes[1].slice(0, max - 1) + "…"; }
+    return lignes;
+  }
+  // personne connue seulement par un arbre en ligne : aucun fait, lien ou mariage ne repose sur un document ou un proche
+  const nue = {};
+  function sansDocument(id) {
+    if (id in nue) return nue[id];
+    const p = P[id], n = p.faits.map((f) => f.niveau);
+    for (const l of p.parents || []) n.push(l.pere && l.niveauPere, l.mere && l.niveauMere);
+    for (const f of p.fams.map((i) => F[i])) {
+      if (f.union) n.push(f.union.niveau);
+      for (const c of f.enfants) for (const l of P[c].parents || []) n.push(l.pere === id && l.niveauPere, l.mere === id && l.niveauMere);
+    }
+    return (nue[id] = !p.nomSeul && !n.some((k) => k && !["arbre", "piste"].includes(NIV[k].classe)));
+  }
+  function boite(g, id, x, y, opts) {
+    const p = P[id];
+    const cls = ["boite"];
+    if (p.sosa && !masque(id)) cls.push("directe");
+    if (p.histoire || p.recit) cls.push("racontee");
+    if (id === etat.choisi) cls.push("choisie");
+    if (id === etat.focus) cls.push("focus");
+    if (p.vivant) cls.push("vivant");
+    if (sansDocument(id)) cls.push("sans-document");
+    const gb = el("g", { class: cls.join(" "), transform: `translate(${x},${y})`, tabindex: "0" }, g);
+    el("rect", { class: "fond", width: BW, height: BH, rx: 7 }, gb);
+    el("rect", { class: "bande-" + (masque(id) ? "U" : (p.sexe || "U")), width: 5, height: BH, rx: 2 }, gb);
+    const lignes = couper(nomAff(id), 22);
+    lignes.forEach((l, i) => { const t = el("text", { class: "nom", x: 12, y: 18 + i * 15 }, gb); t.textContent = l; });
+    const t2 = el("text", { class: "ans", x: 12, y: BH - 8 }, gb);
+    t2.textContent = masque(id) ? "" : ans(p);
+    if (faible(fait(p, "BIRT")) || (!fait(p, "BIRT") && faible(fait(p, "DEAT")))) t2.setAttribute("class", "ans date-arbre");
+    if (p.sosa && !masque(id)) { const t3 = el("text", { class: "sosa", x: BW - 8, y: BH - 8, "text-anchor": "end" }, gb); t3.textContent = "n° " + p.sosa; }
+    else if (p.vivant && !etat.public) { const t3 = el("text", { class: "privee", x: BW - 8, y: BH - 8, "text-anchor": "end" }, gb); t3.textContent = "vivant"; }
+    const tt = el("title", {}, gb); tt.textContent = nomAff(id) + (masque(id) ? "" : " " + ans(p));
+    gb.addEventListener("click", (ev) => { ev.stopPropagation(); if (LIGNEE) aller(nu(id) + "-page"); else if (id !== etat.focus) centrer(id); else if (petit.matches) aller(nu(id) + "-page"); else choisir(id); });
+    gb.addEventListener("dblclick", (ev) => { ev.stopPropagation(); });
+    gb.addEventListener("keydown", (ev) => { if (ev.key === "Enter") LIGNEE ? aller(nu(id) + "-page") : centrer(id); if (ev.key === " ") { ev.preventDefault(); choisir(id); } });
+    boites.push({ id, x, y });
+    if (p.histoire || p.recit) {        // une histoire plus complète se lit derrière cette personne
+      const m = el("g", { class: "marque-histoire", transform: `translate(${BW - 58},-9)` }, gb);
+      el("rect", { width: 54, height: 17, rx: 8.5 }, m);
+      el("text", { x: 27, y: 12.2, "text-anchor": "middle" }, m).textContent = "histoire";
+    }
+    // bascules
+    if (opts.haut) {
+      const n = opts.haut;
+      if (n.lien && (n.pere || n.mere)) bascule(gb, BW / 2, -9, "−", () => { etat.bascUp.set(id, false); dessiner(); });
+      else if (n.aParentsCaches) bascule(gb, BW / 2, -9, "+", () => { etat.bascUp.set(id, true); dessiner(); });
+    }
+    if (opts.bas) {
+      const u = opts.bas;
+      const ouvert = u.familles.some((f) => f.kids.length);
+      if (ouvert) bascule(gb, BW / 2, BH + 9, "−", () => { etat.bascDown.set(id, false); dessiner(); });
+      else if (u.aEnfantsCaches) bascule(gb, BW / 2, BH + 9, "+", () => { etat.bascDown.set(id, true); dessiner(); });
+    } else if (opts.conjoint && enfantsDe(id).length && !masque(id)) {
+      // les enfants du conjoint sont montrés sous la personne centrale ; rien à faire
+    }
+  }
+  function bascule(gb, cx, cy, signe, fn) {
+    const g = el("g", { class: "bascule", transform: `translate(${cx},${cy})` }, gb);
+    el("circle", { r: 8 }, g);
+    const t = el("text", { "text-anchor": "middle", y: 4.5 }, g); t.textContent = signe;
+    const tt = el("title", {}, g); tt.textContent = signe === "+" ? "Ouvrir la branche" : "Fermer la branche";
+    g.addEventListener("click", (ev) => { ev.stopPropagation(); fn(); });
+    g.addEventListener("dblclick", (ev) => ev.stopPropagation());
+  }
+
+  // ------------------------------------------------------------ vue (zoom, déplacement)
+  const svg = $("#svg");
+  function appliquerVue() { monde.setAttribute("transform", `translate(${etat.vue.x},${etat.vue.y}) scale(${etat.vue.k})`); }
+  function centrerSur(wx, wy) {
+    const r = svg.getBoundingClientRect();
+    etat.vue.x = r.width / 2 - wx * etat.vue.k;
+    etat.vue.y = r.height * 0.55 - wy * etat.vue.k;
+    appliquerVue();
+  }
+  function ajuster() {
+    if (!boites.length || !svg.clientWidth) return;
+    const xs = boites.map((b) => b.x), ys = boites.map((b) => b.y);
+    const x0 = Math.min(...xs) - 30, x1 = Math.max(...xs) + BW + 30, y0 = Math.min(...ys) - 30, y1 = Math.max(...ys) + BH + 30;
+    const r = svg.getBoundingClientRect();
+    etat.vue.k = Math.max(0.04, Math.min(1.2, Math.min(r.width / (x1 - x0), r.height / (y1 - y0))));
+    etat.vue.x = (r.width - (x1 - x0) * etat.vue.k) / 2 - x0 * etat.vue.k;
+    etat.vue.y = (r.height - (y1 - y0) * etat.vue.k) / 2 - y0 * etat.vue.k;
+    appliquerVue();
+  }
+  function lisible() {
+    if (etat.vue.k >= 0.6) return;
+    const b = boites.find((x) => x.id === etat.focus); if (!b) return;
+    const r = svg.getBoundingClientRect(); etat.vue.k = 0.6;
+    etat.vue.x = r.width / 2 - (b.x + BW / 2) * 0.6; etat.vue.y = r.height * 0.72 - (b.y + BH / 2) * 0.6;
+    appliquerVue();
+  }
+  function zoomer(f, cx, cy) {
+    const r = svg.getBoundingClientRect();
+    if (cx == null) { cx = r.width / 2; cy = r.height / 2; }
+    const k2 = Math.max(0.12, Math.min(3, etat.vue.k * f));
+    etat.vue.x = cx - (cx - etat.vue.x) * (k2 / etat.vue.k);
+    etat.vue.y = cy - (cy - etat.vue.y) * (k2 / etat.vue.k);
+    etat.vue.k = k2; appliquerVue();
+  }
+  svg.addEventListener("wheel", (ev) => {
+    ev.preventDefault();
+    const r = svg.getBoundingClientRect();
+    zoomer(Math.exp(-ev.deltaY * 0.0015), ev.clientX - r.left, ev.clientY - r.top);
+  }, { passive: false });
+  const pointeurs = new Map(); let pinch = null, glisse = false, debut = null;
+  svg.addEventListener("click", (ev) => { if (glisse) { ev.stopPropagation(); glisse = false; } }, true); // on a glissé, pas touché une personne
+  svg.addEventListener("pointerdown", (ev) => {
+    if (!pointeurs.size) { glisse = false; debut = { x: ev.clientX, y: ev.clientY }; }
+    pointeurs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    svg.classList.add("glisse");
+  });
+  svg.addEventListener("pointermove", (ev) => {
+    if (!pointeurs.has(ev.pointerId)) return;
+    if (!glisse && pointeurs.size < 2 && Math.hypot(ev.clientX - debut.x, ev.clientY - debut.y) < 7) return;
+    if (!glisse) { glisse = true; for (const n of pointeurs.keys()) svg.setPointerCapture(n); }
+    const prev = pointeurs.get(ev.pointerId);
+    pointeurs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pointeurs.size === 2) {
+      const [a, b] = [...pointeurs.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const r = svg.getBoundingClientRect();
+      if (pinch) zoomer(d / pinch, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+      pinch = d;
+    } else {
+      etat.vue.x += ev.clientX - prev.x; etat.vue.y += ev.clientY - prev.y; appliquerVue();
+    }
+  });
+  function finPointeur(ev) { pointeurs.delete(ev.pointerId); if (pointeurs.size < 2) pinch = null; if (!pointeurs.size) svg.classList.remove("glisse"); }
+  svg.addEventListener("pointerup", finPointeur);
+  svg.addEventListener("pointercancel", finPointeur);
+  $("#z-plus").onclick = () => zoomer(1.25);
+  $("#z-moins").onclick = () => zoomer(0.8);
+  $("#z-ajuster").onclick = ajuster;
+
+  // ------------------------------------------------------------ navigation
+  // Une adresse par écran : #G08 (l'arbre autour de lui), #G08-page (sa page), #R188-acte (un acte).
+  // Grand écran : arbre et page côte à côte. Téléphone, même couché : un seul à la fois.
+  const petit = matchMedia("(max-width: 860px), (max-height: 500px)");
+  const nu = (id) => id.replace(/@/g, "");
+  const pile = []; let route = null, place = null;
+  function centrer(id) { aller(nu(id)); }
+  function aller(r, parAdresse) {
+    if (r === route) return;
+    if (route) pile.push({ r: route, y: $("#fiche").scrollTop });
+    if (!parAdresse) try { location.hash = r; } catch (e) { /* sans importance */ }
+    poser(r, 0);
+  }
+  function retour(parAdresse) {
+    const e = pile.pop() || { r: nu(etat.focus), y: 0 };
+    if (!parAdresse) try { history.replaceState(null, "", "#" + e.r); } catch (x) { /* fichier local */ }
+    poser(e.r, e.y);
+  }
+  function poser(r, y) {
+    const m = r.match(/^(.*?)(-page|-acte)?$/), acte = m[2] === "-acte" && S[m[1]] && S[m[1]].lecture;
+    let id = "@" + m[1] + "@"; if (acte) id = etat.focus; else if (!Object.hasOwn(P, id)) id = RACINE;
+    route = r; document.body.dataset.ecran = m[2] ? "page" : "arbre";
+    $("#nav-page").classList.toggle("utile", !!pile.length || !!acte);
+    $("#nav-titre").textContent = acte ? "Acte" : P[id].nom;
+    etat.choisi = id; etat.focus = LIGNEE ? RACINE : id;
+    if (svg.clientWidth && (LIGNEE || place !== id)) placer(id);
+    if (acte) { dejaVues = new Set(); $("#fiche").replaceChildren(charger(S[m[1]].lecture, y)); }
+    else if (petit.matches && !m[2]) { $("#fiche").textContent = ""; carte(id); }
+    else fiche(id, y);
+    $("#fiche").scrollTop = y;
+  }
+  function placer(id) {               // sur téléphone : deux générations au-dessus, une en dessous, à une taille lisible
+    place = id; etat.bascUp.clear(); etat.bascDown.clear();
+    etat.genUp = petit.matches && !LIGNEE ? 2 : 99; etat.genDown = petit.matches ? 1 : 99;
+    $("#gen-up").value = String(etat.genUp); $("#gen-down").value = String(etat.genDown);
+    dessiner(true); ajuster(); if (petit.matches && !LIGNEE) lisible();
+  }
+  function carte(id) {                // téléphone : la personne choisie, sous l'arbre
+    const p = P[id];
+    if (LIGNEE) { $("#carte").replaceChildren(h("div", {}, h("span", {}, "Touchez un nom pour ouvrir sa page."))); return; }
+    $("#carte").replaceChildren(h("div", {}, h("strong", {}, p.nom), h("span", {}, ans(p))),
+      h("button", { onclick: () => aller(nu(id) + "-page") }, "Sa page"));
+  }
+  $("#btn-retour").onclick = () => retour();
+  $("#btn-arbre").onclick = () => aller(LIGNEE ? "arbre" : nu(etat.focus));
+  addEventListener("hashchange", () => {
+    const r = decodeURIComponent(location.hash.slice(1)); if (!r || r === route) return;
+    const o = $("#fiche .lecture"), v = [$("#visio"), o && o.shadowRoot && o.shadowRoot.querySelector("#v")].find((x) => x && x.open);
+    if (v) { v.close(); location.hash = route; return; }   // « retour » du téléphone : ferme d'abord l'image agrandie
+    if (pile.length && pile[pile.length - 1].r === r) retour(true); else aller(r, true);
+  });
+  petit.addEventListener("change", () => { place = null; poser(route, $("#fiche").scrollTop); });
+
+  function choisir(id, sansDessin) {
+    etat.choisi = id;
+    fiche(id);
+    if (!sansDessin) dessiner();
+  }
+
+  // ------------------------------------------------------------ fiche
+  const TYPES = { BIRT: "Naissance", DEAT: "Décès", BURI: "Inhumation", OCCU: "Profession", RESI: "Résidence", MARR: "Mariage" };
+  function lienPersonne(id) {
+    if (!id || !P[id]) return h("span", {}, "inconnu");
+    const a = h("a", { class: "personne", href: "#", title: "Afficher l'arbre de cette personne" }, nomAff(id));
+    a.addEventListener("click", (ev) => { ev.preventDefault(); aller(nu(id) + "-page"); });
+    
+    const x = masque(id) ? "" : ans(P[id]);
+    return h("span", {}, a, x ? " (" + x + ")" : "");
+  }
+  const PROUVE = { acte: 1, officiel: 1, document: 1 };
+  const SITES = [["familysearch.org", "FamilySearch"], ["anom", "ANOM"], ["vaucluse", "Archives de Vaucluse"], ["ladrome", "Archives de la Drôme"], ["gallica", "Gallica"], ["cher", "Archives du Cher"], ["orleans", "Archives d'Orléans"], ["icrc", "le site de la Croix-Rouge (CICR)"], ["cimetierejuif", "le site du cimetière juif de Casablanca"]];
+  function nomSite(u) { const hote = u.split("/")[2] || ""; const s = SITES.find((x) => hote.includes(x[0])); return s ? s[1] : hote.replace(/^www\./, ""); }
+  let dejaVues = new Set(); // images déjà montrées dans la fiche ouverte
+  // Version en ligne (scripts/public.py) : f.img = image servie avec la page, lue dans la visionneuse.
+  function lire(f, titre, txt, url) {
+    const v = $("#visio"), im = h("img", { src: f.img, alt: titre }), cadre = h("div", { class: "cadre" }, im);
+    let z = 1;
+    const zoom = (n) => { const c = cadre, fx = (c.scrollLeft + c.clientWidth / 2) / c.scrollWidth, fy = (c.scrollTop + c.clientHeight / 2) / c.scrollHeight; z = Math.max(1, Math.min(6, n)); im.style.width = z * 100 + "%"; c.scrollLeft = fx * c.scrollWidth - c.clientWidth / 2; c.scrollTop = fy * c.scrollHeight - c.clientHeight / 2; };
+    im.addEventListener("error", () => im.replaceWith(h("p", { class: "note" }, "L'image n'a pas pu être chargée.")));
+    v.replaceChildren(h("div", { class: "outils" }, h("button", { class: "retour", onclick: () => v.close() }, "← Retour"), h("button", { onclick: () => zoom(z / 1.6), "aria-label": "Réduire" }, "−"), h("button", { onclick: () => zoom(z * 1.6), "aria-label": "Agrandir" }, "+")),
+      cadre, h("div", { class: "legende-image" }, h("strong", {}, titre), f.credit ? h("div", { class: "note" }, f.credit) : null, url ? h("div", {}, ext(url, "Voir l'original en ligne (" + nomSite(url) + ")")) : null, texte(txt)));
+    v.showModal();
+  }
+  function boutonImage(f, contenu, titre, txt, url, cl) { return h("button", { class: "voir " + (cl || ""), onclick: () => LU[f.img] ? aller(LU[f.img] + "-acte") : lire(f, titre, txt, url) }, contenu); }
+  function ext(url, txt, cl) { return h("a", { class: cl || "", href: url, target: "_blank", rel: "noopener noreferrer" }, txt); }
+  // Histoires et actes lus mot à mot (version en ligne) : textes chargés à la demande, affichés à la place de la fiche.
+  const LU = {}; for (const s in S) if (S[s].lecture) for (const f of S[s].fichiers) if (f.img) LU[f.img] = s;
+  const textes = new Map(); let arreter = null;
+  function monter(hote, d) {
+    const o = hote.shadowRoot || hote.attachShadow({ mode: "open" });
+    o.replaceChildren($("#lecteur").content.cloneNode(true)); o.querySelector("main").innerHTML = d.corps;
+    if (arreter) arreter();
+    arreter = lecteur(o, d.docs, (id, arbre) => P[id] && aller(arbre && LIGNEE ? "arbre" : nu(id) + (arbre ? "" : "-page")));
+  }
+  function charger(u, y) {
+    const hote = h("div", { class: "lecture" }, h("p", { class: "attente" }, "Chargement…"));
+    const finir = (d) => { monter(hote, d); if (y) $("#fiche").scrollTop = y; };
+    if (textes.has(u)) finir(textes.get(u));
+    else fetch(u).then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); })
+      .then((d) => { textes.set(u, d); if (hote.isConnected) finir(d); })
+      .catch(() => hote.replaceChildren(h("p", { class: "attente" }, "Ce texte n'a pas pu être chargé. "), h("button", { onclick: () => hote.replaceWith(charger(u, y)) }, "Réessayer")));
+    return hote;
+  }
+  // Une preuve : titre de l'acte, liens vers l'original et vers notre copie, vignette.
+  function preuve(s) {
+    const src = S[s];
+    const images = src.montrer ? src.fichiers.filter((f) => /\.(jpe?g|png|webp)$/i.test(f.fichier)) : [];
+    const autres = src.montrer ? src.fichiers.filter((f) => !images.includes(f)) : [];
+    const liens = [];
+    if (src.lecture) liens.push(h("button", { class: "lire-acte", onclick: () => aller(s + "-acte") }, "Lire l'acte surligné"));
+    if (src.url) liens.push(ext(src.url, "original en ligne (" + nomSite(src.url) + ")"));
+    if (!src.lecture) images.forEach((f, i) => liens.push(f.img ? boutonImage(f, images.length > 1 ? "lire l'image " + (i + 1) : "lire l'image", src.titre, src.texte, src.url) : ext(f.url, images.length > 1 ? "image " + (i + 1) : "image")));
+    autres.forEach((f) => liens.push(ext(f.url, f.album ? "document (page " + f.album + " de l'album)" : "document")));
+    (src.transcription || []).forEach((f) => liens.push(ext(f.url, "notre transcription")));
+    let vig = null;
+    if (images.length && !dejaVues.has(s)) {
+      dejaVues.add(s);
+      const img = h("img", { loading: "lazy", referrerpolicy: "no-referrer", alt: src.titre, src: images[0].img || "https://drive.google.com/thumbnail?id=" + encodeURIComponent(images[0].driveId) + "&sz=w400" });
+      vig = images[0].img ? boutonImage(images[0], "", src.titre, src.texte, src.url, "acte-img") : ext(images[0].url, "", "acte-img"); vig.append(img);
+      img.addEventListener("error", () => vig.remove());
+    }
+    return h("div", { class: "preuve" }, vig, h("div", {}, h("span", { class: "titre-acte" }, src.titre),
+      liens.length ? h("div", { class: "liens-acte" }, liens.map((l, i) => h("span", {}, i && !(src.lecture && i === 1) ? " · " : "", l))) : null, src.lecture ? null : texte(src.texte)));
+  }
+  // Aide à la lecture : transcription ou description, jamais une source.
+  function texte(t) { return t ? h("details", {}, h("summary", {}, "Aide à la lecture (notre transcription)"), h("pre", {}, t)) : null; }
+  function sourcesListe(ids) {
+    const l = (ids || []).filter((s) => S[s]);
+    if (!l.length) return null;
+    const forts = l.filter((s) => PROUVE[S[s].niveau]), autres = l.filter((s) => !PROUVE[S[s].niveau]);
+    return h("div", { class: "srcs" }, forts.map(preuve),
+      autres.length ? h("div", {}, forts.length ? "Aussi : " : "Sources : ", autres.map((s, i) => {
+        const src = S[s], u = src.url || (src.montrer && src.fichiers[0] && src.fichiers[0].url);
+        return h("span", {}, i ? " ; " : "", u ? h("a", { href: u, title: src.titre, target: "_blank", rel: "noopener noreferrer" }, src.abbr) : h("abbr", { title: src.titre }, src.abbr));
+      })) : null);
+  }
+  function lienDoc(it) {
+    if (it.img) return boutonImage(it, it.titre, it.titre, it.texte, it.url);
+    const a = h("a", { href: it.url, target: "_blank", rel: "noopener noreferrer" }, it.titre);
+    return a;
+  }
+  function section(titre, ...contenu) {
+    const c = contenu.flat().filter(Boolean);
+    if (!c.length) return null;
+    return [h("h3", {}, titre), ...c];
+  }
+  function fiche(id, y) {
+    const p = P[id];
+    const box0 = $("#fiche"); let cible = box0;
+    const box = { append: (...xs) => cible.append(...xs.flat().filter((x) => x != null && x !== false)), set textContent(v) { box0.textContent = v; } };
+    box.textContent = "";
+    dejaVues = new Set();
+    if (masque(id)) {
+      box.append(h("h2", {}, "Personne vivante"), h("p", { class: "sous" }, "Masquée dans l'aperçu public."));
+      return;
+    }
+    const pastilles = h("div", { class: "pastilles" },
+      p.sosa ? h("span", { class: "pastille sosa", title: "Numéro d'ancêtre" }, "Ancêtre n° " + p.sosa) : null,
+      p.vivant ? h("span", { class: "pastille vivant", title: "À masquer dans une version publiée" }, "Vivant ou peut-être vivant : privé") : null,
+      p.origine ? h("span", { class: "pastille" }, p.origine) : null
+    );
+    const btn = h("button", { class: "centrer", onclick: () => centrer(id) }, "Afficher l'arbre de cette personne");
+    if (p.histoire) {                 // sa page est son histoire ; dates, preuves et documents suivent, repliés
+      const d = h("div", { class: "dedans" });
+      box0.append(charger(p.histoire, y), h("details", { class: "dossier" }, h("summary", {}, "Dates, preuves et documents"), d));
+      cible = d; box.append(pastilles, btn);
+    } else
+    box.append(h("h2", {}, p.nom), p.autresNoms.length ? h("p", { class: "sous" }, p.autresNoms.join(" · ")) : null, p.vie ? h("p", { class: "vie" }, p.vie) : null, pastilles, btn);
+
+    if (p.recit) box.append(ext(p.recit, "Lire son histoire sur le site familial", "histoire"));
+    // faits
+    const faits = p.faits.slice().sort((a, b) => ["BIRT", "OCCU", "RESI", "DEAT", "BURI"].indexOf(a.type) - ["BIRT", "OCCU", "RESI", "DEAT", "BURI"].indexOf(b.type));
+    box.append(...(section("Faits", faits.map((f) => h("div", { class: "fait" },
+      h("span", { class: "quoi" }, TYPES[f.type] || f.type), " ",
+      badge(f.niveau), h("br"),
+      [f.valeur, dateFr(f.date), f.lieu].filter(Boolean).join(" · ") || "(sans date ni lieu)",
+      f.note ? h("div", { class: "note" }, f.note) : null,
+      sourcesListe(f.sources)
+    ))) || []));
+
+    // parents
+    const parts = [];
+    (p.parents || []).forEach((l) => {
+      const bloc = h("div", { class: "lien-par" },
+        !l.principale ? h("div", { class: "note" }, "Autre filiation donnée par un arbre :") : null,
+        l.pere ? h("div", {}, "Père : ", lienPersonne(l.pere), " ", badge(l.niveauPere)) : null,
+        l.mere ? h("div", {}, "Mère : ", lienPersonne(l.mere), " ", badge(l.niveauMere)) : null,
+        l.note ? h("div", { class: "note" }, l.note) : null,
+        sourcesListe(l.sources));
+      parts.push(bloc);
+    });
+    if (!parts.length) parts.push(h("p", { class: "note" }, p.horsArbre ? "Ses parents ne sont pas dans ce petit arbre." : "Aucun parent connu dans l'arbre."));
+    box.append(...section("Parents", parts));
+
+    // unions et enfants
+    const un = p.fams.map((fid) => {
+      const f = F[fid];
+      const conj = f.mari === id ? f.femme : f.mari;
+      const m = f.mariage;
+      return h("div", { class: "lien-par" },
+        h("div", {}, conj ? ["Avec ", lienPersonne(conj), " "] : "Autre parent inconnu ", f.union ? badge(f.union.niveau) : null, f.divorce ? " (divorcés)" : ""),
+        m ? h("div", { class: "note" }, "Mariage : " + ([dateFr(m.date), m.lieu].filter(Boolean).join(", ") || "date inconnue"), " ", badge(m.niveau)) : null,
+        m && m.note && !/donne :|Ancienne valeur|[A-Z]{2}-DOC-|arbre Word/.test(m.note) ? h("div", { class: "note" }, m.note) : null,
+        m ? sourcesListe(m.sources) : null,
+        f.union && f.union.note ? h("div", { class: "note" }, f.union.note) : null,
+        f.union ? sourcesListe(f.union.sources.filter((s) => !m || !(m.sources || []).includes(s))) : null,
+        f.enfants.length ? h("ul", {}, f.enfants.map((c) => {
+          const l = (P[c].parents || []).find((x) => x.famille === fid) || {};
+          const lv = f.mari === id ? l.niveauPere : l.niveauMere;
+          return h("li", {}, lienPersonne(c), " ", badge(lv));
+        })) : null);
+    });
+    box.append(...(section("Unions et enfants", un) || []));
+
+    // frères et sœurs
+    const lp = lienPrincipal(id);
+    if (lp) {
+      const fr = F[lp.famille].enfants.filter((c) => c !== id);
+      if (fr.length) box.append(...section("Frères et sœurs", h("ul", {}, fr.map((c) => h("li", {}, lienPersonne(c))))));
+    }
+
+    // photos
+    const ph = p.photos.filter((x) => !x.geni);
+    const geni = p.photos.filter((x) => x.geni);
+    if (ph.length || geni.length) {
+      box.append(...section("Photos",
+        ph.length ? h("div", { class: "vignettes" }, ph.map((x) => {
+          const a = x.img ? boutonImage(x, "", x.titre, "", "", "vignette") : h("a", { class: "vignette", href: x.url, target: "_blank", rel: "noopener noreferrer", title: x.fichier });
+          const img = h("img", { loading: "lazy", referrerpolicy: "no-referrer", alt: x.titre, src: x.img || "https://drive.google.com/thumbnail?id=" + encodeURIComponent(x.driveId) + "&sz=w240" });
+          img.addEventListener("error", () => { img.replaceWith(h("span", { class: "sans-image" }, "Ouvrir dans Drive")); });
+          a.append(img, h("span", {}, (x.piste ? "Piste : " : "") + x.titre));
+          return a;
+        })) : null,
+        geni.length ? h("ul", {}, geni.map((x) => h("li", {}, h("a", { href: x.url, target: "_blank", rel: "noopener noreferrer" }, x.titre), h("span", { class: "note" }, " — " + x.note)))) : null
+      ));
+    }
+    // documents
+    if (p.documents.length) {
+      box.append(...section("Documents", h("ul", {}, p.documents.map((x) => h("li", {}, x.piste ? "Piste : " : "", lienDoc(x), texte(x.texte))))));
+    }
+    // branches fantômes
+    if (p.candidats) {
+      const c = p.candidats;
+      box.append(...section("Branches fantômes", h("p", {}, h("b", {}, c.question)),
+        ...c.candidats.map((x) => h("div", { class: "fantome" + (x.statut === "écarté" ? " ecarte" : "") },
+          h("b", {}, x.nom), " (" + x.statut + (x.dessine ? ", dessiné dans l'arbre" : "") + ")",
+          h("div", {}, "Pour : " + x.pour), h("div", {}, "Contre : " + x.contre))),
+        c.fusion ? h("p", {}, "Où ces branches se rejoignent : " + c.fusion) : null,
+        h("p", {}, "Ce qui trancherait : " + c.trancherait)));
+    }
+    // pistes
+    if (p.pistes.length) box.append(...section("Pistes à recouper", p.pistes.map((x) => h("div", { class: "piste" }, x.texte, " ", sourcesListe(x.sources)))));
+    // notes
+    if (p.notes.length) {
+      box.append(...section("Notes", p.notes.map((n) => h("details", {}, h("summary", {}, n.slice(0, 90) + (n.length > 90 ? "…" : "")), h("pre", {}, n)))));
+    }
+    // sources
+    if (p.sources.length) {
+      box.append(...section("Toutes les sources", h("ul", {}, p.sources.map((s) => {
+        const src = S[s]; if (!src) return null;
+        return h("li", {}, badge(src.niveau), " ", h("strong", {}, src.abbr), " : ", src.titre,
+          src.url ? [" ", h("a", { href: src.url, target: "_blank", rel: "noopener noreferrer" }, "page en ligne")] : null,
+          src.fichiers.length && !src.fichiers[0].img ? h("ul", {}, src.fichiers.map((f) => h("li", {}, lienDoc(f)))) : null);
+      }))));
+    }
+  }
+
+  // ------------------------------------------------------------ recherche
+  const index = Object.values(P).map((p) => ({ id: p.id, cle: sansAccent([p.nom].concat(p.autresNoms).join(" ")) }));
+  const q = $("#q"), sug = $("#suggestions");
+  let choixSug = -1, resultats = [];
+  function chercher() {
+    const t = sansAccent(q.value.trim());
+    if (t.length < 2) { sug.hidden = true; return; }
+    const mots = t.split(/\s+/);
+    resultats = index.filter((e) => mots.every((m) => e.cle.includes(m)) && !masque(e.id))
+      .sort((a, b) => (P[b.id].sosa ? 1 : 0) - (P[a.id].sosa ? 1 : 0) || P[a.id].nom.localeCompare(P[b.id].nom))
+      .slice(0, 30);
+    sug.textContent = ""; choixSug = -1;
+    resultats.forEach((r, i) => {
+      const p = P[r.id];
+      const li = h("li", { role: "option" }, h("span", {}, p.nom), h("span", { class: "ans" }, [ans(p), p.sosa ? "n° " + p.sosa : ""].filter(Boolean).join(" · ")));
+      li.addEventListener("mousedown", (ev) => { ev.preventDefault(); prendre(i); });
+      sug.append(li);
+    });
+    sug.hidden = !resultats.length;
+  }
+  function prendre(i) { const r = resultats[i]; if (!r) return; sug.hidden = true; q.value = petit.matches ? "" : P[r.id].nom; q.blur(); aller(nu(r.id) + "-page"); }
+  q.addEventListener("input", chercher);
+  q.addEventListener("keydown", (ev) => {
+    const lis = [...sug.children];
+    if (ev.key === "ArrowDown") { choixSug = Math.min(lis.length - 1, choixSug + 1); ev.preventDefault(); }
+    else if (ev.key === "ArrowUp") { choixSug = Math.max(0, choixSug - 1); ev.preventDefault(); }
+    else if (ev.key === "Enter") { prendre(choixSug >= 0 ? choixSug : 0); return; }
+    else if (ev.key === "Escape") { sug.hidden = true; return; }
+    lis.forEach((li, i) => li.setAttribute("aria-selected", i === choixSug));
+  });
+  q.addEventListener("blur", () => setTimeout(() => (sug.hidden = true), 150));
+
+  // ------------------------------------------------------------ légende et contrôles
+  function legende() {
+    const L = $("#legende"); L.textContent = "";
+    L.append(h("h3", {}, "Certitude des liens"));
+    for (const c in CLASSES) {
+      const k = Object.keys(NIV).find((x) => NIV[x].classe === c); if (!k) continue;
+      const s = document.createElementNS(SVGNS, "svg"); s.setAttribute("width", "56"); s.setAttribute("height", "12");
+      el("path", { d: "M2,6 L54,6", class: "lien", ...trace(k) }, s);
+      L.append(h("div", { class: "ligne" }, s, h("div", {}, h("strong", {}, CLASSES[c].nom), h("small", {}, CLASSES[c].dit))));
+    }
+    L.append(h("p", {}, h("small", {}, "Étiquette « histoire » : la vie de cette personne est racontée. Boîte grise à bord pointillé : personne connue seulement par un arbre en ligne. Date en italique : reprise d'un arbre en ligne. « av. » : mort avant cette année ; « v. » : vers.")));
+  }
+  legende();
+  for (const b of [$("#btn-legende"), $("#btn-cle")]) b.onclick = () => { const L = $("#legende"); L.hidden = !L.hidden; for (const x of [$("#btn-legende"), $("#btn-cle")]) x.setAttribute("aria-expanded", !L.hidden); };
+  $("#legende").onclick = () => $("#btn-cle").click();
+  $("#btn-k").onclick = () => centrer(RACINE);
+  $("#btn-p").onclick = () => centrer(D.meta.racine2);
+  function toutOuvrir(ouvrir) {
+    etat.genUp = ouvrir ? 99 : 2; etat.genDown = ouvrir ? 99 : 1;
+    $("#gen-up").value = String(etat.genUp); $("#gen-down").value = String(etat.genDown);
+    etat.bascUp.clear(); etat.bascDown.clear();
+    dessiner(); ajuster();
+  }
+  $("#btn-ouvrir").onclick = () => toutOuvrir(true);
+  $("#btn-fermer").onclick = () => toutOuvrir(false);
+  $("#gen-up").onchange = (ev) => { etat.genUp = +ev.target.value; etat.bascUp.clear(); dessiner(); ajuster(); };
+  $("#gen-down").onchange = (ev) => { etat.genDown = +ev.target.value; etat.bascDown.clear(); dessiner(); ajuster(); };
+  svg.addEventListener("click", () => {});
+
+  // ------------------------------------------------------------ démarrage
+  let largeur = innerWidth;
+  window.addEventListener("resize", () => { appliquerVue(); if (innerWidth !== largeur) { largeur = innerWidth; ajuster(); if (petit.matches && !LIGNEE) lisible(); } });
+  $("#btn-options").onclick = (ev) => { const o = $("#barre").classList.toggle("ouverte"); ev.currentTarget.setAttribute("aria-expanded", o); };
+  poser(decodeURIComponent(location.hash.replace(/^#(p=)?/, "")) || D.meta.accueil || nu(RACINE), 0);
+  try { history.replaceState(null, "", "#" + route); } catch (e) { /* fichier local */ }   // le bouton Précédent du téléphone revient ainsi à la première page
+  window.__arbre = { etat, P, F, centrer, choisir, dessiner, boites: () => boites };
+})();
+
+</script>
+</body>
+</html>
