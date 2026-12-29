@@ -7,11 +7,11 @@
 <title>Hilarion, enfant trouvé, 1776</title><meta name="description" content="Sept générations, d&#x27;un bébé abandonné à Carpentras jusqu&#x27;à Dominique, avec les actes originaux en latin et en français."><meta property="og:type" content="article"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://famille.karsenti.fr/hilarion/"><meta property="og:title" content="Hilarion, enfant trouvé, 1776"><meta property="og:description" content="Sept générations, d&#x27;un bébé abandonné à Carpentras jusqu&#x27;à Dominique, avec les actes originaux en latin et en français."><meta property="og:image" content="https://famille.karsenti.fr/hilarion/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Acte de baptême de Hilarion, en latin, 23 octobre 1776"><style>.controles>:not(#btn-legende),.bascule,#btn-options,#barre .recherche,#z-plus,#z-moins{display:none!important}#barre .titre{display:flex!important;flex:1}#barre .titre a{font-size:14px;color:var(--accent)}#barre{gap:8px 14px}</style>
 <style>
 :root {
-  --fond: #f6f4ef;
+  --fond: #ffffff;
   --papier: #ffffff;
   --encre: #22262b;
   --gris: #6b7078;
-  --trait: #d9d5cc;
+  --trait: #dadee1;
   --accent: #2459a8;
   --ligne-directe: #b8860b;
   --homme: #5b7fb8;
@@ -54,7 +54,7 @@ main { flex: 1; display: flex; min-height: 0; }
 .boite.directe rect.fond { stroke: var(--ligne-directe); stroke-width: 1.6; }
 .boite.choisie rect.fond { stroke: var(--accent); stroke-width: 3; }
 .boite.focus rect.fond { fill: #fffbea; }
-.boite.vivant rect.fond { fill: #fbfaf7; }
+.boite.vivant rect.fond { fill: #fafbfb; }
 .boite .bande-M { fill: var(--homme); }
 .boite .bande-F { fill: var(--femme); }
 .boite .bande-U { fill: var(--inconnu); }
@@ -80,7 +80,7 @@ main { flex: 1; display: flex; min-height: 0; }
 #nav-titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-weight: 600; }
 #btn-arbre, #carte { display: none; }
 #fiche { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px 40px; font-size: 14px; line-height: 1.45; }
-#fiche::after { content: "© 2026 Pascal Karsenti. Texte sous licence CC BY-NC 4.0. Photographies de famille : tous droits réservés."; display: block; margin-top: 32px; padding: 12px 20px 24px; border-top: 1px solid #d9d5cc; font: 13px/1.5 system-ui, sans-serif; color: var(--gris); }
+#fiche::after { content: "© 2026 Pascal Karsenti. Texte sous licence CC BY-NC 4.0. Photographies de famille : tous droits réservés."; display: block; margin-top: 32px; padding: 12px 20px 24px; border-top: 1px solid #dadee1; font: 13px/1.5 system-ui, sans-serif; color: var(--gris); }
 #fiche .vide { color: var(--gris); }
 #fiche h2 { margin: 0 0 4px; font-size: 20px; }
 #fiche h3 { margin: 18px 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--gris); }
@@ -138,7 +138,7 @@ main { flex: 1; display: flex; min-height: 0; }
 #visio .cadre img { width: 100%; display: block; }
 #visio .legende-image { background: var(--papier); padding: 10px 14px 14px; max-height: 34dvh; overflow: auto; font-size: 15px; }
 #visio pre { white-space: pre-wrap; font: inherit; }
-#fiche:has(> .lecture) { padding: 0; background: #f6f2ea; }
+#fiche:has(> .lecture) { padding: 0; background: #ffffff; }
 #fiche .attente { padding: 20px 20px 0; }
 #fiche .dossier { margin: 0; padding: 0 20px 40px; border-top: 1px solid var(--trait); background: var(--papier); }
 #fiche .dossier > summary { min-height: 56px; display: flex; align-items: center; font-weight: 600; font-size: 16px; }
@@ -221,7 +221,7 @@ main { flex: 1; display: flex; min-height: 0; }
   </section>
 </main>
 <template id="lecteur"><style>
-:root,:host{--encre:#25221d;--doux:#6b6358;--fond:#f6f2ea;--carte:#fffdf8;--trait:#d9d0c0;--accent:#8a3b24;--p:#a84a00;--d:#1d4e89;--l:#25683f;--zp:#ff9d3b;--zd:#6fb1ee;--zl:#79cc8b}
+:root,:host{--encre:#1d232a;--doux:#5b6570;--fond:#ffffff;--carte:#f3f4f5;--trait:#dadee1;--accent:#8a3b24;--p:#a84a00;--d:#1d4e89;--l:#25683f;--zp:#ff9d3b;--zd:#6fb1ee;--zl:#79cc8b}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}:host{display:block}body,:host{margin:0;background:var(--fond);color:var(--encre);font:18px/1.6 Georgia,"Iowan Old Style",serif}
 header,.ch,footer{max-width:680px;margin:auto;padding:0 20px}header{padding-top:44px}h1{font-size:40px;line-height:1.1;margin:.1em 0;font-weight:500}h2{font-size:27px;line-height:1.2;margin:0 0 .3em;font-weight:500}h3{font-size:20px;margin:1.6em 0 .4em}h4{margin:1em 0 .2em}
 p{margin:.7em 0}a{color:var(--accent)}small,.fam,.an,.dates,.su,.aide,footer,summary,button,.lang,table{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -236,7 +236,7 @@ b.p{color:var(--p)}b.d{color:var(--d)}b.l{color:var(--l)}.cle{font:600 14px syst
 .lig{list-style:none;padding:0}.lig li{padding:6px 0 6px 18px;border-left:2px solid var(--accent)}.verdict{font-size:23px;color:#8a5a00;margin:.2em 0}.arg{padding-left:20px}.arg li{margin:.7em 0}.arg small{white-space:nowrap}footer{color:var(--doux);font-size:14px;margin:56px auto 40px}
 #v{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#1b1916;color:#fff}#v[open]{display:flex;flex-direction:column}#scene{flex:1;min-height:0;touch-action:none;overflow:hidden;position:relative}#scene svg{width:100%;height:100%;display:block}#scene .sur polygon{opacity:.22;transition:opacity .3s}#scene .sur polygon.on{opacity:.8}
 #bas{background:var(--carte);color:var(--encre);padding:14px 18px calc(14px + env(safe-area-inset-bottom));max-height:46%;overflow:auto}#mots{font-style:italic;margin:0;font-size:18px;line-height:1.4}#sens{margin:.4em 0 .8em;line-height:1.45}.nav{display:flex;gap:8px;align-items:center;font-family:system-ui}.nav span{flex:1;text-align:center;font-size:15px;color:var(--doux)}
-.haut{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;z-index:2;display:flex;gap:8px}#fer{margin-right:auto}#v .haut button{background:#fffdf8;border-color:#fffdf8;font-size:15px;padding:0 12px}
+.haut{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;z-index:2;display:flex;gap:8px}#fer{margin-right:auto}#v .haut button{background:#f3f4f5;border-color:#f3f4f5;font-size:15px;padding:0 12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@container(max-width:560px){.pr thead{display:none}.pr tr{display:block;padding:10px 0;border-bottom:1px solid var(--trait)}.pr th,.pr td{display:block;border:0;padding:1px 0;font-size:15px}.pr td[data-l]:before{content:attr(data-l)" : ";color:var(--doux)}}@media print{.act,#v{display:none}}
 :host header{padding-top:18px}:host .ch{margin-top:44px}:host footer{margin:40px auto 24px}
 .gen>div>:first-child{margin-top:.4em}.gen{border-bottom:1px solid var(--trait)}
