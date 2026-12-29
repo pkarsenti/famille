@@ -1,0 +1,45 @@
+﻿# Essai du lecteur Solitreo-HTR, 28 décembre 2026
+Modèle github.com/benadond/Solitreo-HTR (Kraken 7.1.1, sortie en lettres latines), sans son modèle de langue. Script : `lire-solitreo.py`. Une seule passe par image. Mêmes découpes que pour HebVL.
+
+| Signature | Lecture libre | Nom selon l'acte |
+|---|---|---|
+| Isaac 1871 | a arsiente | Karsenti |
+| Isaac 1872 | kavsiente | Karsenti |
+| Isaac 1874 | k adsiente | Karsenti |
+| Joseph 1870 | krsite | Karsenti |
+| Aron 1855 | (sisto | Karsenti |
+| Chemouil 1855 | sute | Karsenti |
+
+Les trois signatures d'Isaac donnent « -siente », les trois autres non.
+
+## Limites
+- Le modèle écrit en lettres latines : il ne compte pas les yods. « ie » s'accorde avec deux yods mais ne les prouve pas.
+- « -iente » est une terminaison courante du judéo-espagnol sur lequel il est entraîné (« prezente », « siguiente ») : il peut y être porté.
+- Les trois images d'Isaac sont de la même main : ce ne sont pas trois confirmations indépendantes.
+- Comparaison chiffrée non valable : la liste « un yod » contenait « karsinte », la liste « deux yods » ne contenait pas « karsiente ». Écarts obtenus (deux moins un) : Isaac -1,7 / 0,5 / -6,0 ; Joseph -12,1 ; Aron -9,9 ; Chemouil -11,0. À refaire avec des listes équivalentes.
+- Neuf signatures prises au hasard : n6 est presque juste (« a Haim k Sdon », acte : Haïm ben Sadoun ; Claude avait lu Soussan). n8 (« a alikad ne aian », acte : Liaou ben Ayoun) et n4 (« aa Haikota », acte : Haïm Moutoute) ont des ressemblances partielles, vues seulement après coup, acte en main. Les six autres, et celle de Samuel, sont inutilisables.
+
+## Second passage, listes équivalentes (28 décembre 2026)
+Script `lire-solitreo-2.py`, réponses `reponses-solitreo.json`. Huit versions de chaque image ; huit paires de graphies identiques au « e » près (kar/k/kr/ka + sinti/sienti, sinte/siente). Écart = meilleure graphie en « ie » moins meilleure graphie en « i ».
+
+| Signature | Lectures libres avec « ie » | Écart médian | Écarts extrêmes |
+|---|---|---|---|
+| Isaac 1871 | 8 sur 8 | +5,3 | 3,8 à 7,0 |
+| Isaac 1872 | 8 sur 8 | +3,4 | 3,1 à 7,0 |
+| Isaac 1874 | 8 sur 8 | +2,0 | 0,9 à 7,8 |
+| Joseph 1870 | 0 sur 8 | -5,1 | -6,3 à -2,1 |
+| Aron 1855 | 0 sur 8 | -6,7 | -7,6 à -3,3 |
+| Chemouil 1855 | 0 sur 8 | -8,4 | -9,3 à -5,3 |
+
+Les huit versions d'une image ne sont pas huit témoignages : l'essai montre que le résultat ne tient pas à un détail de la découpe. Le cas le plus faible est 1874. Les autres limites ci-dessus restent valables. Aucun lecteur humain n'a passé l'essai.
+
+## Contrôle : Judas Pariente (28 décembre 2026)
+Script `lire-solitreo-controle.py`, réponses `reponses-solitreo-controle.json`, planche `planche-pariente-isaac.png`. Attendu avant l'essai : « -ie- » dans Pariente, pas dans Hassan.
+
+| Signature | Lectures avec « ie » | Écart médian |
+|---|---|---|
+| Pariente 1864 | 3 sur 8 (« Parint », « Parienth ») | -0,3 |
+| Pariente 1879 | 0 sur 8 | -3,7 |
+| Hassan 1864 | 0 sur 8 | -5,0 |
+
+L'attendu n'est pas atteint. Le modèle n'ajoute pas « ie » partout, mais il le manque alors que les deux yods sont visibles. Un « ie » lu compte ; son absence ne prouve pas un seul yod. À l'œil, les deux traits de Pariente et d'Isaac sont nets, et Joseph n'en a qu'un. Aron et Chemouil : traits liés, moins sûr.

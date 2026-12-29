@@ -1,0 +1,22 @@
+﻿# Relevé des signatures en hébreu : règles fixées avant l'ouverture des actes
+Écrit le 28 décembre 2026. Déjà vus à cette date : les trois signatures d'Isaac, Joseph 1870, Aron et Chemouil 1855, Judas Pariente 1864 et 1879. Tout le reste est ouvert après.
+
+## Questions
+1. Entre le s et le n, les Karsenti d'Algérie écrivent-ils un yod ou deux ?
+2. Les hommes dont le nom contient *ié* (Pariente) écrivent-ils deux yods ?
+
+## Corpus
+- Tous les actes de mariage de l'index des ANOM au nom de Karsenti et de ses variantes (Karsenty, Karsinti, Karsinty, Carsenti, Carsienti), à Oran et à Tlemcen, de 1850 à 1880.
+- Tous les mariages Pariente à Oran, de 1850 à 1885.
+- Chaque acte ouvert est noté, même sans signature en hébreu, même illisible, même si l'image manque.
+- Une signature compte si l'acte ou une mention désigne le signataire.
+
+## Codage
+- « 1 », « 2 », « indéterminé » (traits liés, tache, coupe) ou « absent », d'après l'image seule.
+- Une seconde lecture est faite par une autre IA, sur des images mélangées, numérotées, sans nom ni date. La question est : combien de petits traits séparés avant la grande courbe ?
+- Un homme compte une fois, même s'il signe plusieurs actes.
+
+## Ce qui contredirait la thèse
+- Des Karsenti sans lien avec Isaac qui écrivent deux yods ne la contredisent pas : ils la renforcent.
+- Des Pariente qui n'écrivent qu'un yod l'affaiblissent : un seul yod pourrait alors noter *ié*, et l'écart entre Isaac et les autres ne prouverait plus une autre prononciation.
+- Le résultat est publié dans tous les cas.

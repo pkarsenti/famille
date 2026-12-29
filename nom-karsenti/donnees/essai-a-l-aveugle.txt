@@ -1,0 +1,35 @@
+﻿# Essai à l'aveugle : résultats
+Tlemcen, 1854 et 1855. Clé : les noms écrits en français par l'employé dans le même acte. La signature est attribuée au nom de l'acte qui lui correspond le mieux.
+
+| Image | Nom dans l'acte | Claude | HebVL (6 réponses) |
+|---|---|---|---|
+| n1 | Aiouch El Koubi | faux (« Isaac ? ») | nom presque juste (אלקוב), prénom faux |
+| n2 | Makhlouf El Koubi | prénom juste, nom approché (Nakoubi) | nom approché (נקובי), prénom faux |
+| n3 | Salem ben Ichou (et Mouchi Charbit) | Salem juste, nom incomplet ; second homme non lu | rien |
+| n4 | Haïm Moutoute | prénom juste, nom faux (Kemoun) | prénom juste, nom faux |
+| n5 | Fredja Guanancia | non lu | rien |
+| n6 | Haïm ben Sadoun | prénom juste, nom faux (Soussan), donné comme sûr | une réponse proche de Sadoun sur 6 |
+| n7 | Liaou ben Kemoun | nom juste (mais déjà aperçu), prénom faux (Jacob), donné comme sûr | יאו, proche de Liaou ; nom non lu |
+| n8 | Liaou ben Ayoun | prénom juste (Eliahou), nom faux ; « Hayoun » en second choix | prénom approché |
+| n9 | Meyer Attia | faux | rien |
+
+Claude : 5 prénoms justes sur 9 ; aucun nom de famille juste, sauf Kemoun, qui était déjà connu. HebVL : 1 prénom juste et constant, 2 noms de famille approchés.
+Conclusion : aucun des deux ne lit de façon sûre un nom de famille inconnu dans cette écriture. Claude s'est trompé deux fois en se disant sûr.
+
+----------
+
+# Essai à l'aveugle : réponses de Claude, écrites avant d'ouvrir les actes
+28 décembre 2026. Pages tirées au hasard (graine 20261228) : ANOM, registres ALGEC001240 (Tlemcen) et ALGEC000933 (Oran). Seules les zones de signature ont été regardées. Pages retenues : 001240_0369, 0415, 0421.
+Réserve : n7, « ben Kemoun » avait été aperçu en français dans un autre acte du même registre.
+
+| Image | Lecture | Nom proposé | Confiance |
+|---|---|---|---|
+| n1 | [?]ינא [?] יצח[?] | Isaac ? reste illisible | faible |
+| n2 | ע"ה מכלוף נקובי ou יעקובי | Makhlouf Nakoubi ou Yacoubi | prénom forte, nom moyenne |
+| n3 | סאלם ן' יצ[?] ; seconde signature illisible | Salem ben Its… | moyenne |
+| n4 | ע"ה חיים כ[?]מון | Haïm Kemoun ou Kanoun | prénom forte, nom faible |
+| n5 | illisible | aucun | nulle |
+| n6 | ע"ה חיים ן' סוסאן ou שושן | Haïm ben Soussan | forte |
+| n7 | יעקב ן' כמון | Jacob ben Kemoun | forte (réserve ci-dessus) |
+| n8 | ע"ה אליהו ן' חיים | Eliahou ben Haïm, sinon Hayoun | moyenne |
+| n9 | ע"ה מורד[?] קיי[?] | Mardochée K… | faible |
