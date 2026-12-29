@@ -2,39 +2,40 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Méthode et sources</title>
 <meta name="claude:search" content="Guide en français de la méthode et des sources d'un arbre généalogique : ce qui compte comme preuve, comment séparer deux homonymes, où sont les archives, comment les erreurs sont corrigées. On y suit une démonstration complète avec des extraits d'actes du XVIe siècle surlignés. Page longue, lisible sur téléphone.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0b13);--ink:light-dark(#22101a,#f6e9ef);--mut:light-dark(#6b4d5b,#c9a9b7);--vin:light-dark(#4a1030,#34091f);--sur:#ff8fb1;--doux:light-dark(#fbe9ef,#2b1420);--trait:light-dark(#e3c6d1,#5a3346);--lien:light-dark(#9c1549,#ff9dbb)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#f6f7f8;--ink:#1d232a;--mut:#5b6570;--sur:#ffc65c;--trait:#e1e4e6;--lien:#1f4e8c;--titre:"Playfair Display",Georgia,serif}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(34px,6vw,54px);margin:0 0 14px}h2{font-size:clamp(28px,4.4vw,40px);margin:0 0 18px}
-h3{font-size:19px;line-height:1.3;margin:30px 0 6px}p{margin:0 0 14px;max-width:68ch}a{color:var(--lien)}
-.b{padding:clamp(34px,5vw,64px) max(5vw,18px)}.b>*{max-width:1080px;margin-inline:auto}
-.vin{background:var(--vin);color:#fff}.vin a{color:#ffc2d4}.vin p{max-width:62ch;margin-inline:0}.doux{background:var(--doux)}
-header .grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
-figure{margin:0}.im{position:relative;background:#fff;overflow:hidden;border-radius:3px}.im img{display:block;width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--titre);font-weight:600;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px);margin:0 0 18px}h2{font-size:clamp(27px,3vw,36px);margin:0 0 16px}
+h3{font-size:19px;line-height:1.3;margin:30px 0 6px}p{margin:0 0 14px;max-width:68ch}a{color:var(--lien);text-underline-offset:3px}
+.b{padding:clamp(34px,4.5vw,56px) 28px}.b>*{max-width:1024px;margin-inline:auto}
+.b.vin,.b.doux{background:#fff}header.b.vin{background:none;padding-top:30px}.vin p{max-width:62ch;margin-inline:0}
+header .grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+figure{margin:0}.im{position:relative;background:#fff;overflow:hidden;box-shadow:0 2px 14px rgba(20,30,40,.12)}.im img{display:block;width:100%}
 .im i{position:absolute;background:var(--sur);mix-blend-mode:multiply;border-radius:4px;transform:rotate(-1.2deg)}
-figcaption{font-size:14.5px;line-height:1.45;margin-top:8px}.vin figcaption{color:#f3cfdb}
-nav{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,18px);border-bottom:1px solid var(--trait)}
-nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--trait);border-radius:99px;padding:10px 16px;font-size:15px}
-.barre{display:flex;height:54px;margin:20px 0 14px;gap:3px}.barre b{display:block}
-.p1{background:#b3154f}.p2{background:#ff8fb1}.p3{background:light-dark(#8b7480,#a58c99)}.p4{background:light-dark(#22101a,#f6e9ef)}
-.cle{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px}.cle div{border-top:6px solid;padding-top:8px}
-.cle strong{display:block;font:400 34px/1.1 Gloock,serif}.cle .p1,.cle .p2,.cle .p3,.cle .p4{background:none}
-.cle .p1{border-color:#b3154f}.cle .p2{border-color:#ff8fb1}.cle .p3{border-color:light-dark(#8b7480,#a58c99)}.cle .p4{border-color:light-dark(#22101a,#f6e9ef)}
+figcaption{font-size:14.5px;line-height:1.45;margin-top:10px;color:var(--mut)}
+nav[aria-label=Parties]{display:flex;gap:8px;overflow-x:auto;max-width:1080px;margin:0 auto;padding:4px 28px 26px;scrollbar-width:none}
+nav[aria-label=Parties] a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--trait);border-radius:4px;padding:9px 14px;font-size:15px;font-weight:600}nav[aria-label=Parties] a:hover{border-color:var(--ink)}
+.barre{display:flex;height:44px;margin:20px auto 14px;gap:3px}.barre b{display:block}
+.p1{background:#1f7a3a}.p2{background:#2f7fc1}.p3{background:#9aa3ab}.p4{background:#1d232a}
+.cle{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px}.cle div{background:none;border-top:5px solid;padding-top:8px}
+.cle strong{display:block;font:600 34px/1.15 var(--titre)}
+.cle .p1{border-color:#1f7a3a}.cle .p2{border-color:#2f7fc1}.cle .p3{border-color:#9aa3ab}.cle .p4{border-color:#1d232a}
 table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--trait)}
-ol.pas{list-style:none;padding:0;margin:0;display:grid;gap:30px}ol.pas>li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;border-top:1px solid var(--trait);padding-top:18px}
-ol.pas time{font:400 30px/1.1 Gloock,serif;color:var(--lien)}ol.pas .im{margin:12px 0 0;max-width:760px}
+ol.pas{list-style:none;padding:0;margin:0 auto;display:grid;gap:30px}ol.pas>li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;border-top:1px solid var(--trait);padding-top:18px}
+ol.pas time{font:600 28px/1.15 var(--titre)}ol.pas .im{margin:12px 0 0;max-width:760px}
 .cas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 44px}.cas h3{margin-top:18px}
 ul{padding-left:20px;margin:0 0 14px;max-width:72ch}li{margin-bottom:7px}ol.pas li{margin:0}
-.res{font-weight:700}
-nav{scrollbar-width:none}@media(min-width:900px){nav{flex-wrap:wrap}}
-@media(max-width:760px){header .grille,.cas{grid-template-columns:minmax(0,1fr)}ol.pas>li{grid-template-columns:minmax(0,1fr);gap:4px}
+.res{font-weight:700}a:focus-visible{outline:3px solid #1f4e8c;outline-offset:3px}
+@media(min-width:900px){nav[aria-label=Parties]{flex-wrap:wrap}}
+@media(max-width:760px){.b{padding-inline:18px}nav[aria-label=Parties]{padding-inline:18px}header .grille,.cas{grid-template-columns:minmax(0,1fr)}ol.pas>li{grid-template-columns:minmax(0,1fr);gap:4px}
 .stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--trait)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+.haut{max-width:1080px;margin:0 auto;padding:14px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 26px}.haut a{color:inherit;text-decoration:none;font-weight:600;font-size:16px;padding:10px 0;border-bottom:2px solid transparent}.haut a:hover,.haut a[aria-current]{border-color:currentColor}
+@media(max-width:760px){.haut{gap:0 18px;padding:10px 18px}.haut a{font-size:15px}}
 </style></head><body>
-<div class="site" style="max-width:1100px;margin:0 auto;padding:10px 20px;font:15px/2 system-ui,sans-serif"><a href="../">Accueil</a> · <a href="../histoires/">Histoires</a> · <a href="../arbres/">Arbres</a> · <a href="../documents/">Documents et recherches</a></div>
+<nav class="haut" aria-label="Parties du site"><a href="../">Accueil</a><a href="../histoires/">Histoires</a><a href="../arbres/">Arbres</a><a href="../documents/" aria-current="true">Documents et recherches</a></nav>
 <header class="b vin"><div class="grille">
 <div><h1>D'où viennent les noms de cet arbre</h1>
 <p>Nous avons construit cet arbre à partir de registres de paroisse, d'actes de notaire et de papiers de famille. Pour chaque ancêtre, vous pouvez voir quel document le relie à ses parents et si ce lien est sûr ou seulement probable.</p>
