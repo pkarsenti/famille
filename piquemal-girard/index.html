@@ -197,7 +197,7 @@ details.tree p.dnote,.dnote{font-size:13px;line-height:1.45;color:var(--mute);ma
  <path d="M0-36 5 0 0 36-5 0Z" style="fill:var(--ink)"/><path d="M0-36 5 0H-5Z" style="fill:var(--p)"/><path d="M-36 0 0 4 36 0 0-4Z" style="fill:var(--mute)" opacity=".8"/>
  <text y="-31" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" style="fill:var(--ink)" dy="-3">N</text>
 </svg>
-<header class="brand"><h1 id="ttl" class="vh"></h1><a href="../" id="home"></a><span class="sep">·</span><button id="srcb"></button><span class="sep">·</span><a href="texte.html" id="txtv">Texte</a></header>
+<header class="brand"><h1 id="ttl" class="vh"></h1><a href="../histoires/" id="home"></a><span class="sep">·</span><button id="srcb"></button><span class="sep">·</span><a href="texte.html" id="txtv">Texte</a></header>
 <div class="srcs" id="srcs" role="dialog" aria-modal="true"><div class="in"><button id="srcx" aria-label="Fermer / Close">×</button><div id="srct"></div></div></div>
 <div class="lang" role="group" aria-label="Langue / Language"><button id="bfr" aria-pressed="true">FR</button><button id="ben" aria-pressed="false">EN</button></div>
 <div class="chap" id="chap" aria-hidden="true"><div><small id="chs"></small><b id="cht"></b><span id="chd"></span></div></div>
@@ -604,7 +604,7 @@ srcs.addEventListener('click',e=>{if(e.target===srcs)srcs.classList.remove('on')
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){srcs.classList.remove('on');const t=document.querySelector('.vw.theater');if(t)t.querySelector('.fsb').click()}});
 function setLang(l,save){lang=l;document.documentElement.lang=l;document.getElementById('bfr').setAttribute('aria-pressed',l==='fr');document.getElementById('ben').setAttribute('aria-pressed',l==='en');
  document.getElementById('ttl').textContent=l==='fr'?'Raymond et Louis, deux vies croisées':'Raymond and Louis, two lives that crossed';
- document.getElementById('home').textContent=l==='fr'?'← Histoires de famille':'← Family stories';document.getElementById('srcb').textContent='Sources';const tv=document.getElementById('txtv');tv.textContent=l==='fr'?'Version texte':'Text version';tv.href=l==='fr'?'texte.html':'text.html';
+ document.getElementById('home').textContent=l==='fr'?'← Histoires':'← Stories';document.getElementById('srcb').textContent='Sources';const tv=document.getElementById('txtv');tv.textContent=l==='fr'?'Version texte':'Text version';tv.href=l==='fr'?'texte.html':'text.html';
  document.title=document.getElementById('ttl').textContent;
  document.getElementById('lbo').textContent=l==='fr'?'Ouvrir en grand ↗':'Open full size ↗';
  document.getElementById('lbh').textContent=l==='fr'?'Cliquer sur l’image pour zoomer':'Click the image to zoom';
