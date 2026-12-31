@@ -1220,7 +1220,8 @@ window.ARBRE = {"meta":{"titre":"De Meyer à Gérard","date":"2026-12-28","racin
       box.append(...section("Toutes les sources", h("ul", {}, p.sources.map((s) => {
         const src = S[s]; if (!src) return null;
         return h("li", {}, badge(src.niveau), " ", h("strong", {}, src.abbr), " : ", src.titre,
-          src.url ? [" ", h("a", { href: src.url, target: "_blank", rel: "noopener noreferrer" }, "page en ligne")] : null,
+          src.lecture ? [" ", h("button", { class: "voir", onclick: () => aller(s + "-acte") }, "notre copie, avec sa transcription")] : src.montrer ? src.fichiers.filter((f) => f.img).map((f, i, l) => [" ", boutonImage(f, l.length > 1 ? "notre copie, image " + (i + 1) : "notre copie", src.titre, src.texte, src.url)]) : null,
+          src.url ? [" · ", h("a", { href: src.url, target: "_blank", rel: "noopener noreferrer" }, "original en ligne (" + nomSite(src.url) + ")")] : null,
           src.fichiers.length && !src.fichiers[0].img ? h("ul", {}, src.fichiers.map((f) => h("li", {}, lienDoc(f)))) : null);
       }))));
     }
